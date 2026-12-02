@@ -373,7 +373,9 @@ function save() {
 const adsOf = (pid, status) => db.ads.filter(a => a.productId === pid && (!status || a.status === status));
 const adById = id => db.ads.find(a => a.id === id);
 const startOf = a => a.postedAt || a.createdAt;
-const endOf = a => a.status === 'archiv' ? (a.removedAt || a.updatedAt) : null;
+// When a listing was only seen missing between two visits, its end counts as the middle of that window
+const windowed = a => !!(a.removedApprox && a.lastSeenAt && a.removedAt);
+const endOf = a => a.status !== 'archiv' ? null : windowed(a) ? new Date((new Date(a.lastSeenAt).getTime() + new Date(a.removedAt).getTime()) / 2).toISOString() : (a.removedAt || a.updatedAt);
 const standzeit = a => dayDiff(startOf(a), endOf(a) || new Date());
 const addLog = (a, type, text, at) => a.log.push({ at: at || nowIso(), type, text });
 function priceAt(a, day) {
@@ -430,6 +432,9 @@ function fieldsFor(p) {
 // Claude schreibt die Angaben von Kleinanzeigen in erfasst/<produkt>.json.
 // Was dort neu ist, landet im Tab „Erfassen“; spätere Abrufe („checks“)
 // tragen Preisänderungen ein und melden, wenn ein Inserat nicht mehr online ist.
+// Ein Eintrag kann bekannte frühere Preise mitbringen („prices“) und schon als
+// verschwunden markiert sein (status „archiv“ mit lastSeenAt = zuletzt online
+// gesehen, removedAt = erstmals nicht mehr gefunden, removedApprox = dazwischen).
 const feeds = {};
 async function loadFeed(p) {
   try {
@@ -564,10 +569,10 @@ function tabHub(p) {
   const logs = all.flatMap(a => a.log.map(l => ({ ...l, title: a.title }))).sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 6);
   return `${ib ? `<a class="row sec" style="--c:var(--blue);margin:0 0 12px" data-tab href="#/p/${p.id}/erfassen"><b>${ib === 1 ? 'Ein neues Inserat' : ib + ' neue Inserate'} von Claude erfasst</b><span>Im Tab „Erfassen“ prüfen und übernehmen</span></a>` : ''}
     <div class="tiles">
-      <div class="tile"><span>Online</span><b>${on.length}</b><small>${all.filter(a => dayDiff(a.createdAt, new Date()) < 7).length} neu in 7 Tagen</small></div>
+      <div class="tile"><span>Online</span><b>${on.length}</b><small>${on.filter(a => dayDiff(startOf(a), new Date()) < 7).length} neu in 7 Tagen</small></div>
       <div class="tile"><span>Archiv</span><b>${ar.length}</b><small>aus dem Markt</small></div>
       <div class="tile"><span>Median online</span><b>${eur(med)}</b><small>${prices.length ? `${eur(Math.min(...prices))} bis ${eur(Math.max(...prices))}` : 'keine Preise'}</small></div>
-      <div class="tile"><span>Ø Standzeit</span><b>${stSet.length ? days(Math.round(mean(stSet.map(standzeit)))) : '–'}</b><small>${ar.length ? 'bis aus dem Markt' : 'bisher, noch online'}</small></div>
+      <div class="tile"><span>Standzeit</span><b>${stSet.length ? days(Math.round(median(stSet.map(standzeit)))) : '–'}</b><small>${ar.length ? (ar.some(windowed) ? 'Median im Archiv, geschätzt' : 'Median im Archiv') : 'Median, noch online'}</small></div>
     </div>
     ${on.length ? `<div class="card"><div class="chead"><div><div class="ctitle">Angebotspreise</div><div class="cnum">${eur(med)}${drops ? `<span class="pill green">${drops} gesenkt</span>` : ''}</div></div></div>
       ${chartBars(sorted, med)}<div class="cfoot"><span>günstigstes links</span><span>${on.length > 1 ? 'Linie = Median' : ''}</span></div></div>` : ''}
@@ -593,7 +598,7 @@ function adTags(p, a) {
 function adCard(p, a) {
   const arch = a.status === 'archiv', diff = a.price - a.prices[0].price;
   const meta = arch
-    ? `${esc(a.place || 'Ort unbekannt')} · raus seit ${dDate(a.removedAt)} · Standzeit ${days(standzeit(a))}`
+    ? `${esc(a.place || 'Ort unbekannt')} · ${windowed(a) ? `raus zwischen ${dShort(a.lastSeenAt)} und ${dShort(a.removedAt)} · Standzeit etwa ${days(standzeit(a))}` : `raus seit ${dDate(a.removedAt)} · Standzeit ${days(standzeit(a))}`}`
     : `${esc(a.place || 'Ort unbekannt')} · online seit ${days(standzeit(a))}${a.postedApprox ? ' (geschätzt)' : ''} · erfasst ${dShort(a.createdAt)}`;
   return `<article class="card ad">
     ${a.feedOffline && !arch ? `<div class="note-bar">Abruf vom ${dShort(a.feedOffline)}: nicht mehr online.</div>` : ''}
@@ -607,12 +612,12 @@ function adCard(p, a) {
         : `<button class="btn sm ghost" data-act="price" data-id="${esc(a.id)}">Preis</button><button class="btn sm ghost" data-act="edit" data-id="${esc(a.id)}">Ändern</button><button class="btn sm ghost" data-act="archive" data-id="${esc(a.id)}">Archiv</button>`}
     </div></article>`;
 }
-const SORTS = [['neu', 'Neu erfasst'], ['preis', 'Preis'], ['stand', 'Standzeit'], ['offen', 'Offene Kriterien']];
+const SORTS = [['online', 'Neu online'], ['preis', 'Preis'], ['stand', 'Standzeit'], ['offen', 'Offene Kriterien'], ['neu', 'Neu erfasst']];
 function tabInserate(p) {
   const on = adsOf(p.id, 'online');
   if (!on.length) return `<div class="card empty"><b>Keine Inserate online</b>Übernimm Inserate im Tab „Erfassen“.</div>`;
-  const s = db.ui.sort || 'neu';
-  const by = { neu: (a, b) => new Date(b.createdAt) - new Date(a.createdAt), preis: (a, b) => a.price - b.price, stand: (a, b) => standzeit(b) - standzeit(a), offen: (a, b) => openCount(p, b) - openCount(p, a) }[s];
+  const s = db.ui.sort || 'online';
+  const by = { online: (a, b) => new Date(startOf(b)) - new Date(startOf(a)), neu: (a, b) => new Date(b.createdAt) - new Date(a.createdAt), preis: (a, b) => a.price - b.price, stand: (a, b) => standzeit(b) - standzeit(a), offen: (a, b) => openCount(p, b) - openCount(p, a) }[s];
   return `<div class="chips scroll" style="margin-bottom:12px">${SORTS.map(o => `<button class="chip ${o[0] === s ? 'on' : ''}" data-act="sort" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
     <div class="stack">${[...on].sort(by).map(a => adCard(p, a)).join('')}</div>`;
 }
@@ -667,7 +672,8 @@ function tabAnalyse(p) {
 function tabErfassen(p) {
   const ib = inbox(p), f = feeds[p.id];
   return `<div class="card"><div class="chead"><div><div class="ctitle">Von Claude erfasst</div><div class="cnum">${ib.length} offen</div></div><button class="btn sm ghost" data-act="reload">Neu laden</button></div>
-      ${ib.length ? `<div class="stack">${ib.map(a => `<div class="row" style="--c:var(--blue)"><b>${esc(a.title)}</b><span>${eur(a.price)} · ${esc(a.place || 'Ort unbekannt')} · online seit ${dDate(a.postedAt)}</span>
+      ${ib.length > 1 ? `<button class="btn block" style="margin-bottom:10px" data-act="adoptall">Alle ${ib.length} übernehmen</button><p class="lbl" style="margin-bottom:14px">Was im Anzeigentext steht, ist schon eingetragen. Was du auf den Fotos siehst, ergänzt du später je Inserat unter „Ändern“.</p>` : ''}
+      ${ib.length ? `<div class="stack">${ib.map(a => `<div class="row" style="--c:var(${a.status === 'archiv' ? '--purple' : '--blue'})"><b>${esc(a.title)}</b><span>${eur(a.price)} · ${esc(a.place || 'Ort unbekannt')} · ${a.status === 'archiv' ? `nicht mehr online, zuletzt gesehen ${dShort(a.lastSeenAt)}` : `online seit ${dDate(a.postedAt)}`}</span>
         <div class="acts" style="margin-top:11px"><button class="btn sm" data-act="adopt" data-id="${esc(a.id)}">Übernehmen</button><button class="btn sm ghost" data-act="dismiss" data-id="${esc(a.id)}">Verwerfen</button></div></div>`).join('')}</div>`
         : `<p class="empty" style="padding:8px 0 4px">Nichts offen. Schick Claude im Chat einen Anzeigen-Link, die Daten erscheinen dann hier.</p>`}
       <div class="cfoot" style="margin-top:14px"><span>${f?.error ? 'Abruf fehlgeschlagen' : f?.updatedAt ? 'Stand der Erfassung: ' + dTime(f.updatedAt) : 'Lädt …'}</span></div></div>
@@ -712,6 +718,8 @@ function newDraft(p, src) {
     shipping: s.shipping || '', shippingNote: s.shippingNote || '', securePay: s.securePay || '', sellerType: s.sellerType || '', sellerSince: s.sellerSince || '',
     sellerBadges: (s.sellerBadges || []).join(', '), sellerAds: s.sellerAds ?? '', photos: s.photos ?? '', summary: s.summary || '',
     criteria: JSON.parse(JSON.stringify(s.criteria || {})), note: '', capturedAt: s.capturedAt || nowIso(), capturedBy: src ? 'claude' : 'ich',
+    history: Array.isArray(s.prices) && s.prices.length ? s.prices.map(e => ({ price: e.price, at: e.at, note: e.note || '' })).sort((x, y) => new Date(x.at) - new Date(y.at)) : null,
+    gone: s.status === 'archiv' ? { removedAt: s.removedAt || s.capturedAt || nowIso(), lastSeenAt: s.lastSeenAt || null, removedApprox: !!s.removedApprox, removedReason: s.removedReason || 'weg' } : null,
   };
 }
 function critRow(c, d) {
@@ -732,8 +740,10 @@ const SHEETS = {
     return `${head(sheet.isNew ? 'Inserat erfassen' : 'Inserat')}
     <div class="sheet-body">
       ${d.capturedBy === 'claude' && sheet.isNew ? `<p class="lbl">Claude hat die Angaben von Kleinanzeigen am ${dTime(d.capturedAt)} eingetragen. Ergänze, was du auf den Fotos siehst.</p>` : ''}
+      ${sheet.isNew && d.gone ? `<p class="lbl">Nicht mehr online: ${d.gone.lastSeenAt ? `zuletzt gesehen am ${dDate(d.gone.lastSeenAt)}, am ${dDate(d.gone.removedAt)} nicht mehr gefunden` : `am ${dDate(d.gone.removedAt)} nicht mehr gefunden`}. Das Inserat landet im Archiv.</p>` : ''}
       ${inp('title', 'Titel', d.title)}
-      ${sheet.isNew ? `<div class="two">${inp('price', 'Preis in €', d.price, 'inputmode="numeric"')}${inp('oldPrice', 'Vorher (falls gesenkt)', d.oldPrice, 'inputmode="numeric"')}</div>` : ''}
+      ${sheet.isNew ? (d.history ? `${inp('price', d.gone ? 'Letzter Preis in €' : 'Preis in €', d.price, 'inputmode="numeric"')}<div class="meta-list" style="margin-bottom:16px">${[...d.history].reverse().map(e => `<div><span>${dDate(e.at)}${e.note ? ' · ' + esc(e.note) : ''}</span><span>${eur(e.price)}</span></div>`).join('')}</div>`
+        : `<div class="two">${inp('price', 'Preis in €', d.price, 'inputmode="numeric"')}${inp('oldPrice', 'Vorher (falls gesenkt)', d.oldPrice, 'inputmode="numeric"')}</div>`) : ''}
       <details class="fold" ${kaOpen ? 'open' : ''} data-keep="kaOpen"><summary><h3>Angaben von Kleinanzeigen</h3></summary>
         ${inp('url', 'Link', d.url, 'type="url" inputmode="url"')}
         <div class="field"><span class="flabel">Preisart</span>${segF('priceType', d.priceType, [['fest', 'Festpreis'], ['vb', 'VB'], ['', '?']])}</div>
@@ -757,8 +767,8 @@ const SHEETS = {
           <div><span>Daten abgerufen (${a.capturedBy === 'claude' ? 'Claude' : 'ich'})</span><span>${dTime(a.capturedAt)}</span></div>
           <div><span>Online seit${a.postedApprox ? ' (geschätzt)' : ''}</span><span>${dDate(a.postedAt)}</span></div>
           <div><span>Zuletzt geändert</span><span>${dTime(a.updatedAt)}</span></div>
-          ${a.lastSeenAt ? `<div><span>Zuletzt online gesehen</span><span>${dTime(a.lastSeenAt)}</span></div>` : ''}
-          ${a.removedAt ? `<div><span>Aus dem Markt</span><span>${dTime(a.removedAt)}</span></div>` : ''}</div>
+          ${a.lastSeenAt ? `<div><span>Zuletzt online gesehen</span><span>${windowed(a) ? dDate(a.lastSeenAt) : dTime(a.lastSeenAt)}</span></div>` : ''}
+          ${a.removedAt ? `<div><span>${windowed(a) ? 'Nicht mehr gefunden am' : 'Aus dem Markt'}</span><span>${windowed(a) ? dDate(a.removedAt) : dTime(a.removedAt)}</span></div>` : ''}</div>
         <h3>Preise</h3><div class="meta-list">${[...a.prices].sort((x, y) => new Date(y.at) - new Date(x.at)).map(e => `<div><span>${dDate(e.at)}${e.note ? ' · ' + esc(e.note) : ''}</span><span>${eur(e.price)}</span></div>`).join('')}</div>
         <h3>Protokoll</h3><div class="rows">${[...a.log].sort((x, y) => new Date(y.at) - new Date(x.at)).map(l => `<div class="row" style="--c:${LOGC[l.type] || '#8a8a92'}"><b>${esc(l.text)}</b><span>${dTime(l.at)}</span></div>`).join('')}</div>` : ''}
     </div>
@@ -803,24 +813,44 @@ function render() {
 const toNum = v => { const n = parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return isNaN(n) ? null : n; };
 const curP = () => P(route.pid);
 
+const draftFields = d => ({ url: d.url.trim(), title: d.title.trim(), priceType: d.priceType, place: d.place.trim(), postedAt: d.postedAt, postedApprox: d.postedApprox, kaCondition: d.kaCondition.trim(), shipping: d.shipping, shippingNote: d.shippingNote.trim(), securePay: d.securePay, sellerType: d.sellerType, sellerSince: d.sellerSince, sellerBadges: d.sellerBadges.split(',').map(s => s.trim()).filter(Boolean), sellerAds: toNum(d.sellerAds), photos: toNum(d.photos), summary: d.summary.trim(), note: d.note.trim() });
+// Turns a draft into a stored listing. Returns a short message instead when something is missing.
+function buildAd(d) {
+  const p = P(d.productId), price = toNum(d.price), old = toNum(d.oldPrice);
+  if (!d.title.trim()) return 'Titel fehlt';
+  if (price == null) return 'Preis fehlt';
+  const id = d.id || (d.url.match(/\/(\d{6,})-/) || [])[1] || 'm' + Date.now();
+  if (adById(id)) return 'Dieses Inserat ist schon erfasst';
+  const now = nowIso(), by = d.capturedBy, start = d.postedAt ? new Date(d.postedAt + 'T12:00:00').toISOString() : d.capturedAt;
+  let prices;
+  if (d.history) {
+    prices = d.history.map(e => ({ price: e.price, at: e.at, by, ...(e.note ? { note: e.note } : {}) }));
+    if (prices[prices.length - 1].price !== price) prices.push({ price, at: d.capturedAt, by });
+  } else prices = old != null && old !== price
+    ? [{ price: old, at: start, by, note: 'laut Anzeige vorher' }, { price, at: d.capturedAt, by, note: 'Datum der Änderung unbekannt' }]
+    : [{ price, at: start, by }];
+  const a = { id, productId: p.id, ...draftFields(d), price, prices, criteria: d.criteria, status: 'online', capturedAt: d.capturedAt, capturedBy: by, createdAt: now, updatedAt: now, lastSeenAt: d.capturedAt, log: [] };
+  if (by === 'claude') a.feedApplied = d.capturedAt;
+  for (let i = 1; i < prices.length; i++) addLog(a, prices[i].price < prices[i - 1].price ? 'preis-runter' : 'preis-hoch', `Preis ${eur(prices[i - 1].price)} → ${eur(prices[i].price)}`, prices[i].at);
+  if (d.gone) {
+    Object.assign(a, { status: 'archiv', removedAt: d.gone.removedAt, removedApprox: d.gone.removedApprox, removedReason: d.gone.removedReason, lastSeenAt: d.gone.lastSeenAt });
+    addLog(a, 'archiv', windowed(a) ? `Aus dem Markt zwischen ${dShort(a.lastSeenAt)} und ${dShort(a.removedAt)}` : `Aus dem Markt: ${(REASONS.find(r => r[0] === a.removedReason) || [, a.removedReason])[1]}`, endOf(a));
+  }
+  addLog(a, 'erfasst', `Erfasst mit ${eur(price)}`, now);
+  return a;
+}
 function saveDraft() {
-  const d = sheet.draft, p = P(d.productId), price = toNum(d.price), old = toNum(d.oldPrice);
-  if (!d.title.trim()) return toast('Titel fehlt');
-  const fields = { url: d.url.trim(), title: d.title.trim(), priceType: d.priceType, place: d.place.trim(), postedAt: d.postedAt, postedApprox: d.postedApprox, kaCondition: d.kaCondition.trim(), shipping: d.shipping, shippingNote: d.shippingNote.trim(), securePay: d.securePay, sellerType: d.sellerType, sellerSince: d.sellerSince, sellerBadges: d.sellerBadges.split(',').map(s => s.trim()).filter(Boolean), sellerAds: toNum(d.sellerAds), photos: toNum(d.photos), summary: d.summary.trim(), note: d.note.trim() };
+  const d = sheet.draft, p = P(d.productId);
   if (sheet.isNew) {
-    if (price == null) return toast('Preis fehlt');
-    const id = d.id || (d.url.match(/\/(\d{6,})-/) || [])[1] || 'm' + Date.now();
-    if (adById(id)) return toast('Dieses Inserat ist schon erfasst');
-    const now = nowIso(), start = d.postedAt ? new Date(d.postedAt + 'T12:00:00').toISOString() : d.capturedAt;
-    const prices = old != null && old !== price
-      ? [{ price: old, at: start, by: d.capturedBy, note: 'laut Anzeige vorher' }, { price, at: d.capturedAt, by: d.capturedBy, note: 'Datum der Änderung unbekannt' }]
-      : [{ price, at: start, by: d.capturedBy }];
-    const a = { id, productId: p.id, ...fields, price, prices, criteria: d.criteria, status: 'online', capturedAt: d.capturedAt, capturedBy: d.capturedBy, createdAt: now, updatedAt: now, lastSeenAt: d.capturedAt, log: [] };
-    addLog(a, 'erfasst', `Erfasst mit ${eur(price)}`, now);
-    db.ads.push(a); db.pasted = db.pasted.filter(x => String(x.id) !== id);
-    save(); closeSheet(); history.replaceState(null, '', `#/p/${p.id}/inserate`); route = parse(); render(); toast('Inserat übernommen');
+    const a = buildAd(d);
+    if (typeof a === 'string') return toast(a);
+    db.ads.push(a); db.pasted = db.pasted.filter(x => String(x.id) !== a.id);
+    save(); if (feeds[p.id]) applyChecks(p);
+    closeSheet(); history.replaceState(null, '', `#/p/${p.id}/${a.status === 'archiv' ? 'archiv' : 'inserate'}`); route = parse(); render(); toast(a.status === 'archiv' ? 'Im Archiv abgelegt' : 'Inserat übernommen');
     return;
   }
+  if (!d.title.trim()) return toast('Titel fehlt');
+  const fields = draftFields(d);
   const a = adById(d.id), changes = [];
   const names = { title: 'Titel', place: 'Ort', postedAt: 'Online seit', priceType: 'Preisart', shipping: 'Versand', securePay: 'Sicher bezahlen', sellerType: 'Verkäufer', note: 'Notiz', url: 'Link' };
   for (const k in names) if ((a[k] || '') !== (fields[k] || '')) changes.push(k === 'note' ? 'Notiz geändert' : `${names[k]}: ${a[k] || 'leer'} → ${fields[k] || 'leer'}`);
@@ -841,6 +871,15 @@ const ACT = {
   anf: t => { const f = anState(curP()).filters, k = t.dataset.k, v = t.dataset.v; f[k] = (f[k] || []).includes(v) ? f[k].filter(x => x !== v) : [...(f[k] || []), v]; save(); render(); },
   anreset: () => { anState(curP()).filters = {}; save(); render(); },
   adopt: t => { const src = inbox(curP()).find(a => a.id === t.dataset.id); if (src) openSheet({ type: 'edit', isNew: true, draft: newDraft(curP(), src) }); },
+  adoptall: () => {
+    const p = curP(); let n = 0, gone = 0;
+    for (const src of inbox(p)) { const a = buildAd(newDraft(p, src)); if (typeof a === 'string') continue; db.ads.push(a); n++; if (a.status === 'archiv') gone++; }
+    if (!n) return toast('Nichts übernommen');
+    db.pasted = db.pasted.filter(x => !adById(String(x.id)));
+    save(); if (feeds[p.id]) applyChecks(p);
+    history.replaceState(null, '', `#/p/${p.id}/hub`); route = parse(); render(); window.scrollTo(0, 0);
+    toast(gone ? `${n} übernommen, davon ${gone} im Archiv` : `${n} übernommen`);
+  },
   dismiss: t => { db.dismissed.push(t.dataset.id); save(); render(); toast('Verworfen'); },
   manual: () => { const url = $('#new-url').value.trim(); openSheet({ type: 'edit', isNew: true, draft: { ...newDraft(curP()), url } }); },
   paste: () => {
@@ -867,11 +906,11 @@ const ACT = {
   archive: t => openSheet({ type: 'archive', id: t.dataset.id, reason: 'weg', date: ymd(new Date()) }),
   savearchive: () => {
     const a = adById(sheet.id), at = stamp(sheet.date);
-    a.status = 'archiv'; a.removedAt = at; a.removedReason = sheet.reason; a.updatedAt = nowIso(); delete a.feedOffline;
+    a.status = 'archiv'; a.removedAt = at; a.removedApprox = false; a.removedReason = sheet.reason; a.updatedAt = nowIso(); delete a.feedOffline;
     addLog(a, 'archiv', `Aus dem Markt: ${REASONS.find(r => r[0] === sheet.reason)[1]}`, at);
     save(); closeSheet(); render(); toast('Im Archiv');
   },
-  restore: t => { const a = adById(t.dataset.id); a.status = 'online'; a.removedAt = null; a.removedReason = null; a.updatedAt = nowIso(); addLog(a, 'zurueck', 'Zurück in „Inserate“'); save(); render(); toast('Zurückgeholt'); },
+  restore: t => { const a = adById(t.dataset.id); a.status = 'online'; a.removedAt = null; a.removedApprox = false; a.removedReason = null; a.updatedAt = nowIso(); addLog(a, 'zurueck', 'Zurück in „Inserate“'); save(); render(); toast('Zurückgeholt'); },
   askdelete: t => { const id = t.dataset.id; openSheet({ type: 'confirm', title: 'Endgültig löschen?', text: 'Das Inserat verschwindet mit Preisen und Protokoll aus der Datenbank. Das lässt sich nicht rückgängig machen.', yes: 'Löschen', run: () => { db.ads = db.ads.filter(a => a.id !== id); db.dismissed.push(id); } }); },
   confirmed: () => { sheet.run(); save(); closeSheet(); render(); },
   export: () => {
