@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tracker">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <title>Kleinanzeigen-Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      /* Near-black ground; cards one step lighter, controls two, pressed three */
+      --bg: #0b0b0c;
+      --card: #17171a;
+      --card2: #212124;
+      --card3: #2d2d31;
+      --ink: #f5f5f7;
+      --muted: #a1a1a8;
+      --faint: #6f6f77;
+      --green: #a8e810;
+      --blue: #2f6bff;
+      --purple: #b65cf6;
+      --orange: #f58a2c;
+      --red: #ff6464;
+      --ease-out: cubic-bezier(.23, 1, .32, 1);
+      --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased; min-height: 100dvh; overscroll-behavior-y: none;
+      font-size: 15px; line-height: 1.4;
+    }
+    button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    input, select, textarea { font: inherit; color: inherit; }
+    b { font-weight: 600; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .wrap {
+      max-width: 560px; margin: 0 auto;
+      padding: calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 48px);
+    }
+
+    /* ── Start ─────────────────────────────────────────── */
+    .top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 26px; }
+    h1 { font-size: 42px; line-height: 1; letter-spacing: -.04em; font-weight: 700; margin: 4px 0 10px; }
+    .sub { color: var(--muted); font-size: 17px; margin: 0; }
+    .hint { color: var(--faint); font-size: 13.5px; text-align: center; margin: 22px 0 0; }
+    .stack { display: grid; gap: 12px; }
+
+    .card { background: var(--card); border-radius: 22px; padding: 18px; display: block; }
+    .pressable { transition: transform 160ms var(--ease-out); }
+    .pressable:active { transform: scale(.985); }
+
+    .iconbtn {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--card); flex: none;
+      display: grid; place-items: center; color: var(--ink);
+      transition: transform 140ms var(--ease-out), background-color 140ms ease;
+    }
+    .iconbtn:active { transform: scale(.94); background: var(--card2); }
+    .iconbtn svg { width: 19px; height: 19px; }
+
+    .prod-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .prod-cat { color: var(--faint); font-size: 12.5px; letter-spacing: .02em; margin-bottom: 4px; }
+    .prod-name { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+    .prod-sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0 14px; }
+    .kpis span { display: block; color: var(--faint); font-size: 12.5px; }
+    .kpis b { font-size: 22px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .spark { display: block; width: 100%; height: 44px; }
+
+    .pill { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .pill.blue { background: var(--blue); color: #fff; }
+    .pill.green { background: rgba(168, 232, 16, .14); color: var(--green); }
+    .pill.orange { background: rgba(245, 138, 44, .16); color: var(--orange); }
+
+    /* ── Produkt ───────────────────────────────────────── */
+    .phead { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .ptitle { flex: 1; min-width: 0; }
+    .ptitle b { display: block; font-size: 21px; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ptitle span { color: var(--muted); font-size: 13.5px; }
+
+    .tabs {
+      display: flex; gap: 2px; background: var(--card); padding: 4px; border-radius: 15px;
+      overflow-x: auto; scrollbar-width: none; margin-bottom: 14px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 1 1 auto; text-align: center; padding: 9px 6px; border-radius: 11px;
+      font-size: 13.5px; font-weight: 500; color: var(--muted); white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .tab.on { background: var(--card3); color: var(--ink); }
+    .tab i { font-style: normal; font-size: 11px; margin-left: 5px; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--muted); }
+    .tab i.blue { background: var(--blue); color: #fff; }
+
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .tile { background: var(--card); border-radius: 20px; padding: 15px 16px; }
+    .tile span { display: block; color: var(--muted); font-size: 13px; }
+    .tile b { display: block; font-size: 28px; letter-spacing: -.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .tile small { display: block; color: var(--faint); font-size: 12px; margin-top: 2px; }
+
+    .chead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .ctitle { color: var(--muted); font-size: 14px; }
+    .cnum { font-size: 26px; font-weight: 600; letter-spacing: -.03em; margin-top: 2px; display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+    .chart { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart text { font: 500 10px Inter, sans-serif; fill: var(--faint); }
+    .chart g[data-act] { cursor: pointer; }
+    .cfoot { display: flex; justify-content: space-between; color: var(--faint); font-size: 11.5px; margin-top: 6px; }
+
+    .seg { display: inline-flex; background: var(--card2); padding: 3px; border-radius: 11px; gap: 2px; }
+    .seg button { padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 500; color: var(--muted); transition: background-color 140ms ease, color 140ms ease; }
+    .seg button.on { background: var(--card3); color: var(--ink); }
+    .seg.wide { display: flex; }
+    .seg.wide button { flex: 1; padding: 9px 8px; font-size: 13.5px; }
+
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chips.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px; }
+    .chips.scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 9px 15px; border-radius: 999px; background: var(--card2); color: var(--muted);
+      font-size: 14px; font-weight: 500; white-space: nowrap; flex: none;
+      transition: transform 140ms var(--ease-out), background-color 140ms ease, color 140ms ease;
+    }
+    .chip:active { transform: scale(.96); }
+    .chip.on { background: #fff; color: #0b0b0c; }
+    .chip small { opacity: .6; margin-left: 4px; font-size: 12px; }
+    .chip.sm { padding: 6px 11px; font-size: 12.5px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: #fff; color: #0b0b0c; border-radius: 999px; padding: 13px 22px;
+      font-size: 15px; font-weight: 600; white-space: nowrap;
+      transition: transform 150ms var(--ease-out), opacity 150ms ease;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn.ghost { background: var(--card2); color: var(--ink); }
+    .btn.danger { background: rgba(255, 100, 100, .14); color: var(--red); }
+    .btn.sm { padding: 9px 14px; font-size: 13.5px; font-weight: 500; }
+    .btn.block { display: flex; width: 100%; }
+
+    .lbl { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+    .sec { margin-top: 12px; }
+    .empty { color: var(--muted); text-align: center; padding: 26px 8px; font-size: 14.5px; }
+    .empty b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+    .empty .btn { margin-top: 16px; }
+
+    /* Rows with a coloured bar on the left, tinted like calendar entries */
+    .rows { display: grid; gap: 8px; }
+    .row {
+      position: relative; padding: 11px 14px 11px 22px; border-radius: 14px;
+      background: color-mix(in srgb, var(--c, #888) 13%, var(--card)); display: block;
+    }
+    .row::before { content: ""; position: absolute; left: 10px; top: 11px; bottom: 11px; width: 3px; border-radius: 3px; background: var(--c, #888); }
+    .row b { display: block; font-size: 14.5px; font-weight: 500; }
+    .row span { color: var(--muted); font-size: 12.5px; }
+
+    /* ── Inserat ───────────────────────────────────────── */
+    .ad { position: relative; }
+    .ad-title { font-size: 16px; font-weight: 600; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ad-price { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 4px; flex-wrap: wrap; }
+    .ad-price b { font-size: 30px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .ad-price span { color: var(--muted); font-size: 13px; }
+    .ad-meta { color: var(--muted); font-size: 13px; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 14px; }
+    .tag { font-size: 12px; padding: 4px 9px; border-radius: 8px; background: var(--card2); color: var(--ink); white-space: nowrap; }
+    .tag.ok { color: var(--green); background: rgba(168, 232, 16, .1); }
+    .tag.no { color: var(--red); background: rgba(255, 100, 100, .1); }
+    .tag.q { color: var(--faint); }
+    .acts { display: flex; gap: 6px; }
+    .ad .acts .btn { flex: 1; padding: 10px 4px; font-size: 13px; }
+    .note-bar { background: rgba(245, 138, 44, .12); color: var(--orange); font-size: 13px; border-radius: 12px; padding: 9px 12px; margin: 0 0 12px; }
+
+    /* ── Analyse ───────────────────────────────────────── */
+    .hbar { display: grid; grid-template-columns: minmax(88px, 34%) 1fr auto; gap: 10px; align-items: center; padding: 7px 0; font-size: 13.5px; }
+    .hbar .track { height: 10px; border-radius: 999px; background: var(--card2); overflow: hidden; }
+    .hbar .fill { height: 100%; border-radius: 999px; background: var(--green); }
+    .hbar .v { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hbar .v small { color: var(--faint); margin-left: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
+    .stats span { display: block; color: var(--faint); font-size: 12px; }
+    .stats b { font-size: 19px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .trow { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--card2); font-size: 14px; width: 100%; text-align: left; }
+    .trow:first-of-type { border-top: 0; }
+    .trow em { font-style: normal; color: var(--muted); font-size: 12.5px; display: block; }
+    .trow .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    details.card > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 500; }
+    details.card > summary::-webkit-details-marker { display: none; }
+    details.card > summary::after { content: "＋"; color: var(--muted); }
+    details.card[open] > summary::after { content: "－"; }
+    .frow { margin-top: 16px; }
+
+    /* ── Sheet ─────────────────────────────────────────── */
+    #sheet-root .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); opacity: 0; transition: opacity 200ms ease; z-index: 40; }
+    #sheet-root.open .backdrop { opacity: 1; }
+    .sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; margin: 0 auto; max-width: 560px;
+      background: #131315; border-radius: 28px 28px 0 0; max-height: 93dvh; display: flex; flex-direction: column;
+      transform: translateY(100%); transition: transform 200ms var(--ease-out);
+    }
+    #sheet-root.open .sheet { transform: none; transition: transform 340ms var(--ease-drawer); }
+    .grab { width: 38px; height: 5px; border-radius: 5px; background: var(--card3); margin: 9px auto 0; flex: none; }
+    .sheet-inner { display: flex; flex-direction: column; min-height: 0; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px 10px; flex: none; }
+    .sheet-head b { font-size: 20px; letter-spacing: -.02em; }
+    .sheet-body { overflow-y: auto; padding: 4px 20px 20px; -webkit-overflow-scrolling: touch; }
+    .sheet-foot { padding: 12px 20px calc(env(safe-area-inset-bottom) + 14px); flex: none; display: flex; gap: 10px; border-top: 1px solid var(--card2); }
+    .sheet-foot .btn { flex: 1; }
+    .sheet h3 { font-size: 13px; font-weight: 500; color: var(--faint); letter-spacing: .04em; text-transform: uppercase; margin: 22px 0 10px; }
+
+    .field { margin-bottom: 12px; }
+    .field label, .flabel { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .field input, .field textarea, .field select {
+      width: 100%; background: var(--card2); border: 1px solid transparent; border-radius: 13px;
+      padding: 12px 14px; font-size: 16px; outline: none; transition: border-color 140ms ease;
+    }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .field input:focus, .field textarea:focus { border-color: #4a4a52; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .check { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13.5px; margin: -4px 0 12px; }
+    .check input { width: 18px; height: 18px; accent-color: var(--green); }
+
+    .crit { padding: 13px 0; border-top: 1px solid var(--card2); }
+    .crit:first-of-type { border-top: 0; }
+    .crit-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .crit-top > div:first-child { min-width: 0; }
+    .crit-top small { display: block; color: var(--faint); font-size: 12px; }
+    .tri { display: inline-flex; background: var(--card2); padding: 3px; border-radius: 11px; gap: 2px; flex: none; }
+    .tri button { min-width: 46px; padding: 7px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 500; color: var(--muted); transition: background-color 140ms ease, color 140ms ease; }
+    .tri button.on { background: var(--card3); color: var(--ink); }
+    .tri button.on.ja { background: rgba(168, 232, 16, .16); color: var(--green); }
+    .tri button.on.nein { background: rgba(255, 100, 100, .16); color: var(--red); }
+    .crit .chips { margin-top: 10px; }
+    .src { display: flex; align-items: center; gap: 6px; margin-top: 9px; color: var(--faint); font-size: 12px; }
+    .meta-list { color: var(--muted); font-size: 13px; display: grid; gap: 5px; }
+    .meta-list div { display: flex; justify-content: space-between; gap: 12px; }
+    .meta-list span:last-child { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+    details.fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary h3 { margin-bottom: 10px; }
+    details.fold > summary::after { content: "anzeigen"; color: var(--muted); font-size: 12.5px; margin-top: 12px; }
+    details.fold[open] > summary::after { content: "ausblenden"; }
+
+    #toast {
+      position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 26px); z-index: 60;
+      transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+      background: #fff; color: #0b0b0c; font-size: 14px; font-weight: 500; padding: 11px 18px; border-radius: 999px;
+      transition: opacity 180ms ease, transform 220ms var(--ease-out); max-width: 88vw; text-align: center;
+    }
+    #toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .chip:not(.on):hover, .btn.ghost:hover, .iconbtn:hover { background: var(--card3); }
+      .tab:not(.on):hover { color: var(--ink); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sheet, #sheet-root.open .sheet { transition: opacity 160ms ease; transform: none; opacity: 0; }
+      #sheet-root.open .sheet { opacity: 1; }
+      .pressable:active, .btn:active, .chip:active, .iconbtn:active { transform: none; }
+      #toast { transition: opacity 160ms ease; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+// ── Produkte ───────────────────────────────────────────────────────────────
+// Jedes Produkt bringt seine eigenen Kriterien mit. Analyse, Formular und
+// Karten lesen nur dieses Schema, ein weiteres Produkt ist ein weiterer Eintrag.
+// tri = ja / nein / unbekannt, select = eine Auswahl, multi = mehrere.
+const PRODUCTS = [{
+  id: 'line6-hx-stomp',
+  name: 'Line 6 HX Stomp',
+  sub: 'Gitarren-Multieffekt · seit 2018',
+  category: 'Musik',
+  feed: 'erfasst/line6-hx-stomp.json',
+  search: 'https://www.kleinanzeigen.de/s-line6-hx-stomp/k0',
+  criteria: [
+    { key: 'variante', label: 'Variante', type: 'select', options: [['standard', 'Standard'], ['limited', 'Limited Edition'], ['xl', 'XL']] },
+    { key: 'zustand', label: 'Zustand', type: 'select', options: [['neu', 'Neu'], ['wieneu', 'Wie neu'], ['gut', 'Gut'], ['spuren', 'Gebrauchsspuren'], ['defekt', 'Defekt']] },
+    { key: 'netzteil', label: 'Original-Netzteil dabei', short: 'Netzteil', type: 'tri' },
+    { key: 'usb', label: 'USB-Kabel dabei', short: 'USB-Kabel', type: 'tri' },
+    { key: 'ovp', label: 'Originalverpackung', short: 'OVP', type: 'tri' },
+    { key: 'rechnung', label: 'Rechnung oder Kaufbeleg', short: 'Rechnung', type: 'tri' },
+    { key: 'garantie', label: 'Restgarantie', short: 'Garantie', type: 'tri' },
+    { key: 'funktion', label: 'Funktion bestätigt', short: 'Funktion', hint: 'Display, Fußschalter, Regler', type: 'tri' },
+    { key: 'klett', label: 'Klett oder Kleber auf der Unterseite', short: 'Klett', type: 'tri', bad: true },
+    { key: 'eigenefotos', label: 'Eigene Fotos', short: 'Eigene Fotos', hint: 'keine Katalogbilder', type: 'tri' },
+    { key: 'zubehoer', label: 'Zubehör', type: 'multi', options: [['tasche', 'Tasche / Case'], ['fussschalter', 'Fußschalter'], ['expression', 'Expression-Pedal'], ['kabel', 'Kabel'], ['sonstiges', 'Sonstiges']] },
+    { key: 'kaufjahr', label: 'Kaufjahr', type: 'number', placeholder: 'z. B. 2023' },
+  ],
+}];
+const P = id => PRODUCTS.find(p => p.id === id);
+const SRC = [['text', 'Text'], ['foto', 'Foto'], ['erfragt', 'Erfragt']];
+const REASONS = [['weg', 'Bei Kleinanzeigen verschwunden'], ['reserviert', 'Reserviert oder verkauft markiert'], ['aussortiert', 'Von mir aussortiert']];
+
+// ── Helfer ─────────────────────────────────────────────────────────────────
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nowIso = () => new Date().toISOString();
+const pad2 = n => String(n).padStart(2, '0');
+const ymd = d => { const x = new Date(d); return `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())}`; };
+const sod = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+const dayDiff = (a, b) => Math.max(0, Math.round((sod(b) - sod(a)) / 864e5));
+const nf = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+const eur = n => (n == null || n === '' || isNaN(n)) ? '–' : nf.format(Math.round(n)) + ' €';
+const dDate = s => s ? new Date(s).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }) : '–';
+const dShort = s => s ? new Date(s).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : '–';
+const dTime = s => s ? new Date(s).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
+const days = n => n === 1 ? '1 Tag' : `${n} Tage`;
+// A picked date becomes "now" when it is today, otherwise noon of that day
+const stamp = date => (!date || date === ymd(new Date())) ? nowIso() : new Date(date + 'T12:00:00').toISOString();
+const quant = (arr, p) => {
+  if (!arr.length) return null;
+  const s = [...arr].sort((x, y) => x - y), pos = (s.length - 1) * p, lo = Math.floor(pos), hi = Math.ceil(pos);
+  return s[lo] + (s[hi] - s[lo]) * (pos - lo);
+};
+const median = arr => quant(arr, .5);
+const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L17 7M9 7h8v8"/></svg>',
+  box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+};
+
+// ── Daten ──────────────────────────────────────────────────────────────────
+// Alles liegt in einem JSON-Dokument im Browser. Jedes Inserat trägt seine
+// Zeitstempel (in der App seit, online seit, geändert, aus dem Markt), eine
+// Preisliste mit Datum und ein Protokoll, was sich wann geändert hat.
+const DBKEY = 'ka:db:v1';
+let memory = null;
+function load() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(DBKEY) || 'null'); } catch (e) {}
+  if (!d || !Array.isArray(d.ads)) d = { ads: [] };
+  return normalize(d);
+}
+function normalize(d) {
+  d.dismissed = d.dismissed || []; d.pasted = d.pasted || []; d.an = d.an || {}; d.ui = d.ui || {};
+  d.ads.forEach(a => {
+    a.criteria = a.criteria || {}; a.log = a.log || []; a.status = a.status || 'online';
+    if (!Array.isArray(a.prices) || !a.prices.length) a.prices = [{ price: a.price, at: a.postedAt || a.createdAt || nowIso(), by: 'ich' }];
+  });
+  return d;
+}
+let db = load();
+function save() {
+  db.updatedAt = nowIso();
+  try { localStorage.setItem(DBKEY, JSON.stringify(db)); }
+  catch (e) { if (!memory) toast('Speichern nicht möglich, Daten gelten nur bis zum Schließen'); memory = true; }
+}
+
+const adsOf = (pid, status) => db.ads.filter(a => a.productId === pid && (!status || a.status === status));
+const adById = id => db.ads.find(a => a.id === id);
+const startOf = a => a.postedAt || a.createdAt;
+const endOf = a => a.status === 'archiv' ? (a.removedAt || a.updatedAt) : null;
+const standzeit = a => dayDiff(startOf(a), endOf(a) || new Date());
+const addLog = (a, type, text, at) => a.log.push({ at: at || nowIso(), type, text });
+function priceAt(a, day) {
+  const t = sod(day).getTime() + 864e5 - 1;
+  const list = [...a.prices].sort((x, y) => new Date(x.at) - new Date(y.at));
+  let p = list[0].price;
+  for (const e of list) if (new Date(e.at).getTime() <= t) p = e.price;
+  return p;
+}
+function setPrice(a, price, at, by, note) {
+  const old = a.price;
+  a.prices.push({ price, at, by, ...(note ? { note } : {}) });
+  a.price = price; a.updatedAt = nowIso();
+  addLog(a, price < old ? 'preis-runter' : 'preis-hoch', `Preis ${eur(old)} → ${eur(price)}`, at);
+}
+// One point per day: how many were online and their median price that day
+function timeline(pid, maxDays) {
+  const ads = adsOf(pid);
+  if (!ads.length) return [];
+  const t0 = sod(new Date());
+  const first = new Date(Math.min(...ads.map(a => sod(startOf(a)).getTime())));
+  const from = new Date(Math.max(first.getTime(), t0.getTime() - (maxDays - 1) * 864e5));
+  const out = [];
+  for (const d = sod(from); d <= t0; d.setDate(d.getDate() + 1)) {
+    const t = d.getTime();
+    const on = ads.filter(a => sod(startOf(a)).getTime() <= t && (a.status === 'online' || sod(endOf(a)).getTime() > t));
+    out.push({ d: new Date(t), n: on.length, med: on.length ? median(on.map(a => priceAt(a, d))) : null });
+  }
+  return out;
+}
+
+// ── Kriterien ──────────────────────────────────────────────────────────────
+const critVal = (a, c) => a.criteria?.[c.key]?.v;
+function critLabel(a, c) {
+  const v = critVal(a, c);
+  if (c.type === 'tri') return v === 'ja' ? 'Ja' : v === 'nein' ? 'Nein' : 'Unbekannt';
+  if (c.type === 'select') return (c.options.find(o => o[0] === v) || [, 'Unbekannt'])[1];
+  if (c.type === 'multi') return v && v.length ? 'Mit Zubehör' : 'Ohne Angabe';
+  return v ? String(v) : 'Unbekannt';
+}
+const judged = p => p.criteria.filter(c => c.type === 'tri' || c.type === 'select');
+const openCount = (p, a) => judged(p).filter(c => !critVal(a, c)).length;
+// Everything the analysis can group and filter by
+function fieldsFor(p) {
+  return [
+    ...p.criteria.filter(c => c.type !== 'number').map(c => ({ key: c.key, label: c.short || c.label, get: a => critLabel(a, c) })),
+    { key: '_preisart', label: 'Preisart', get: a => ({ fest: 'Festpreis', vb: 'VB' }[a.priceType] || 'Unbekannt') },
+    { key: '_verkaeufer', label: 'Verkäufer', get: a => ({ privat: 'Privat', gewerblich: 'Gewerblich' }[a.sellerType] || 'Unbekannt') },
+    { key: '_versand', label: 'Versand', get: a => ({ versand: 'Versand', abholung: 'Nur Abholung' }[a.shipping] || 'Unbekannt') },
+  ];
+}
+
+// ── Erfassung durch Claude ─────────────────────────────────────────────────
+// Claude schreibt die Angaben von Kleinanzeigen in erfasst/<produkt>.json.
+// Was dort neu ist, landet im Tab „Erfassen“; spätere Abrufe („checks“)
+// tragen Preisänderungen ein und melden, wenn ein Inserat nicht mehr online ist.
+const feeds = {};
+async function loadFeed(p) {
+  try {
+    const r = await fetch(`${p.feed}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    feeds[p.id] = { ads: Array.isArray(j.ads) ? j.ads : [], updatedAt: j.updatedAt, loadedAt: nowIso() };
+    applyChecks(p);
+  } catch (e) {
+    feeds[p.id] = { ...(feeds[p.id] || { ads: [] }), error: true };
+  }
+  if (!sheet) render();
+}
+function applyChecks(p) {
+  let changed = false;
+  for (const f of feeds[p.id].ads) {
+    const a = adById(String(f.id));
+    if (!a || !Array.isArray(f.checks)) continue;
+    for (const c of [...f.checks].sort((x, y) => new Date(x.at) - new Date(y.at))) {
+      if (a.feedApplied && new Date(c.at) <= new Date(a.feedApplied)) continue;
+      if (c.online === false) { if (a.status === 'online') a.feedOffline = c.at; }
+      else { a.lastSeenAt = c.at; delete a.feedOffline; if (c.price != null && c.price !== a.price) setPrice(a, c.price, c.at, 'claude'); }
+      a.feedApplied = c.at; changed = true;
+    }
+  }
+  if (changed) save();
+}
+function inbox(p) {
+  const seen = new Set();
+  return [...(feeds[p.id]?.ads || []), ...db.pasted.filter(a => (a.productId || p.id) === p.id)]
+    .map(a => ({ ...a, id: String(a.id) }))
+    .filter(a => !adById(a.id) && !db.dismissed.includes(a.id) && !seen.has(a.id) && seen.add(a.id));
+}
+
+// ── Diagramme ──────────────────────────────────────────────────────────────
+function spark(vals) {
+  const v = vals.filter(x => x != null);
+  if (v.length < 2) return '<svg class="spark" viewBox="0 0 300 44" preserveAspectRatio="none"><path d="M0 30H300" stroke="#2d2d31" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/></svg>';
+  let lo = Math.min(...v), hi = Math.max(...v); if (lo === hi) { lo -= 1; hi += 1; }
+  const pts = vals.map((x, i) => x == null ? null : `${(i / (vals.length - 1) * 300).toFixed(1)} ${(38 - (x - lo) / (hi - lo) * 32).toFixed(1)}`).filter(Boolean);
+  return `<svg class="spark" viewBox="0 0 300 44" preserveAspectRatio="none"><path d="M${pts.join('L')}" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+// One bar per listing on a full-height track, median as a dashed line
+function chartBars(ads, med) {
+  const W = 320, H = 156, top = 22, n = ads.length;
+  const max = Math.max(...ads.map(a => a.price)) * 1.03 || 1;
+  const slot = Math.min(50, W / n), bw = Math.min(30, slot * .64), x0 = (W - slot * n) / 2, r = Math.min(8, bw / 2.4);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preise der Inserate, die online sind">`;
+  ads.forEach((a, i) => {
+    const x = x0 + i * slot + (slot - bw) / 2, h = Math.max(8, a.price / max * (H - top));
+    s += `<g data-act="edit" data-id="${esc(a.id)}"><rect x="${x.toFixed(1)}" y="${top}" width="${bw.toFixed(1)}" height="${H - top}" rx="${r}" fill="#212124"/>`
+      + `<rect x="${x.toFixed(1)}" y="${(H - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${r}" fill="var(--green)"/>`
+      + (n <= 9 ? `<text x="${(x + bw / 2).toFixed(1)}" y="13" text-anchor="middle">${nf.format(a.price)}</text>` : '') + '</g>';
+  });
+  if (med != null && n > 1) {
+    const y = H - med / max * (H - top);
+    s += `<path d="M0 ${y.toFixed(1)}H${W}" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-dasharray="3 4"/>`;
+  }
+  return s + '</svg>';
+}
+function chartLine(pts) {
+  const vals = pts.map(p => p.med).filter(v => v != null);
+  if (vals.length < 2) return '<p class="empty">Der Verlauf entsteht mit den Tagen.</p>';
+  const W = 320, H = 126, px = 4;
+  let lo = Math.min(...vals), hi = Math.max(...vals); if (lo === hi) { lo -= 10; hi += 10; }
+  const X = i => px + i / (pts.length - 1) * (W - 2 * px), Y = v => H - 8 - (v - lo) / (hi - lo) * (H - 28);
+  const xy = pts.map((p, i) => p.med == null ? null : [X(i), Y(p.med)]).filter(Boolean);
+  const line = xy.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L');
+  const last = xy[xy.length - 1];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Median der Preise je Tag">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e810" stop-opacity=".28"/><stop offset="1" stop-color="#a8e810" stop-opacity="0"/></linearGradient></defs>
+    <path d="M${line}L${last[0].toFixed(1)} ${H}L${xy[0][0].toFixed(1)} ${H}Z" fill="url(#lg)"/>
+    <path d="M${line}" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4" fill="var(--green)" stroke="#17171a" stroke-width="2"/>
+    <text x="${px}" y="10">${eur(hi)}</text><text x="${px}" y="${H - 1}">${eur(lo)}</text></svg>`;
+}
+// Thin pills, one per day, like a pulse chart
+function chartCount(pts) {
+  if (!pts.length) return '<p class="empty">Der Verlauf entsteht mit den Tagen.</p>';
+  const W = 320, H = 126, max = Math.max(1, ...pts.map(p => p.n)), slot = W / pts.length, bw = Math.max(2, Math.min(7, slot * .46));
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Anzahl der Inserate, die je Tag online waren">`;
+  pts.forEach((p, i) => {
+    const x = i * slot + (slot - bw) / 2, h = Math.max(3, p.n / max * (H - 26));
+    s += `<rect x="${x.toFixed(1)}" y="14" width="${bw.toFixed(1)}" height="${H - 14}" rx="${bw / 2}" fill="#212124"/><rect x="${x.toFixed(1)}" y="${(H - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${bw / 2}" fill="${i === pts.length - 1 ? '#fff' : 'var(--green)'}"/>`;
+  });
+  return s + `<text x="0" y="9">max. ${max}</text></svg>`;
+}
+
+// ── Ansichten ──────────────────────────────────────────────────────────────
+let route = parse();
+let sheet = null;
+function parse() {
+  const m = location.hash.match(/^#\/p\/([^/]+)(?:\/(\w+))?/);
+  const tabs = ['hub', 'inserate', 'archiv', 'analyse', 'erfassen'];
+  return m && P(m[1]) ? { pid: m[1], tab: tabs.includes(m[2]) ? m[2] : 'hub' } : {};
+}
+
+function viewHome() {
+  return `<div class="wrap">
+    <header class="top"><div><h1>Tracker</h1><p class="sub">Kleinanzeigen beobachten</p></div>
+      <button class="iconbtn" data-act="settings" aria-label="Sichern und wiederherstellen">${ICON.box}</button></header>
+    <section class="stack">${PRODUCTS.map(p => {
+      const on = adsOf(p.id, 'online'), ib = inbox(p).length;
+      return `<a class="card pressable" href="#/p/${p.id}/hub">
+        <div class="prod-head"><div><div class="prod-cat">${esc(p.category)}</div><div class="prod-name">${esc(p.name)}</div><div class="prod-sub">${esc(p.sub)}</div></div>${ib ? `<span class="pill blue">${ib} neu</span>` : ''}</div>
+        <div class="kpis"><div><span>Online</span><b>${on.length}</b></div><div><span>Archiv</span><b>${adsOf(p.id, 'archiv').length}</b></div><div><span>Median</span><b>${eur(median(on.map(a => a.price)))}</b></div></div>
+        ${spark(timeline(p.id, 45).map(x => x.med))}</a>`;
+    }).join('')}</section>
+    <p class="hint">Weitere Produkte richten wir gemeinsam ein.</p></div>`;
+}
+
+function viewProduct(p, tab) {
+  const tabs = [['hub', 'Hub'], ['inserate', 'Inserate'], ['archiv', 'Archiv'], ['analyse', 'Analyse'], ['erfassen', 'Erfassen', inbox(p).length, 'blue']];
+  const body = { hub: tabHub, inserate: tabInserate, archiv: tabArchiv, analyse: tabAnalyse, erfassen: tabErfassen }[tab](p);
+  return `<div class="wrap">
+    <header class="phead"><a class="iconbtn" href="#/" aria-label="Zurück zur Liste">${ICON.back}</a>
+      <div class="ptitle"><b>${esc(p.name)}</b><span>${esc(p.sub)}</span></div>
+      <a class="iconbtn" href="${esc(p.search)}" target="_blank" rel="noopener" aria-label="Suche bei Kleinanzeigen öffnen">${ICON.ext}</a></header>
+    <nav class="tabs">${tabs.map(t => `<a class="tab ${t[0] === tab ? 'on' : ''}" data-tab href="#/p/${p.id}/${t[0]}">${t[1]}${t[2] ? `<i class="${t[3] || ''}">${t[2]}</i>` : ''}</a>`).join('')}</nav>
+    ${body}</div>`;
+}
+
+const LOGC = { erfasst: 'var(--blue)', 'preis-runter': 'var(--green)', 'preis-hoch': 'var(--orange)', archiv: 'var(--purple)', zurueck: 'var(--blue)', geaendert: '#8a8a92' };
+function tabHub(p) {
+  const all = adsOf(p.id), on = adsOf(p.id, 'online'), ar = adsOf(p.id, 'archiv'), ib = inbox(p).length;
+  if (!all.length) return `<div class="card empty"><b>Noch nichts erfasst</b>${ib ? `${ib === 1 ? 'Ein Inserat wartet' : ib + ' Inserate warten'} im Tab „Erfassen“.` : 'Schick Claude einen Anzeigen-Link, dann erscheint das Inserat unter „Erfassen“.'}<br><a class="btn" data-tab href="#/p/${p.id}/erfassen">Zum Erfassen</a></div>`;
+  const prices = on.map(a => a.price), med = median(prices);
+  const sorted = [...on].sort((a, b) => a.price - b.price);
+  const stSet = ar.length ? ar : on;
+  const drops = on.filter(a => a.price < a.prices[0].price).length;
+  const tl = timeline(p.id, 60), mode = db.ui.hubChart || 'median';
+  const logs = all.flatMap(a => a.log.map(l => ({ ...l, title: a.title }))).sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 6);
+  return `${ib ? `<a class="row sec" style="--c:var(--blue);margin:0 0 12px" data-tab href="#/p/${p.id}/erfassen"><b>${ib === 1 ? 'Ein neues Inserat' : ib + ' neue Inserate'} von Claude erfasst</b><span>Im Tab „Erfassen“ prüfen und übernehmen</span></a>` : ''}
+    <div class="tiles">
+      <div class="tile"><span>Online</span><b>${on.length}</b><small>${all.filter(a => dayDiff(a.createdAt, new Date()) < 7).length} neu in 7 Tagen</small></div>
+      <div class="tile"><span>Archiv</span><b>${ar.length}</b><small>aus dem Markt</small></div>
+      <div class="tile"><span>Median online</span><b>${eur(med)}</b><small>${prices.length ? `${eur(Math.min(...prices))} bis ${eur(Math.max(...prices))}` : 'keine Preise'}</small></div>
+      <div class="tile"><span>Ø Standzeit</span><b>${stSet.length ? days(Math.round(mean(stSet.map(standzeit)))) : '–'}</b><small>${ar.length ? 'bis aus dem Markt' : 'bisher, noch online'}</small></div>
+    </div>
+    ${on.length ? `<div class="card"><div class="chead"><div><div class="ctitle">Angebotspreise</div><div class="cnum">${eur(med)}${drops ? `<span class="pill green">${drops} gesenkt</span>` : ''}</div></div></div>
+      ${chartBars(sorted, med)}<div class="cfoot"><span>günstigstes links</span><span>${on.length > 1 ? 'Linie = Median' : ''}</span></div></div>` : ''}
+    <div class="card sec"><div class="chead"><div><div class="ctitle">Verlauf</div><div class="cnum">${mode === 'median' ? eur(tl.length ? tl[tl.length - 1].med : null) : on.length}</div></div>
+      <div class="seg"><button class="${mode === 'median' ? 'on' : ''}" data-act="hubchart" data-v="median">Median</button><button class="${mode === 'anzahl' ? 'on' : ''}" data-act="hubchart" data-v="anzahl">Anzahl</button></div></div>
+      ${mode === 'median' ? chartLine(tl) : chartCount(tl)}
+      ${tl.length > 1 ? `<div class="cfoot"><span>${dShort(tl[0].d)}</span><span>heute</span></div>` : ''}</div>
+    ${logs.length ? `<p class="lbl sec" style="margin-top:20px">Letzte Änderungen</p><div class="rows">${logs.map(l => `<div class="row" style="--c:${LOGC[l.type] || '#8a8a92'}"><b>${esc(l.text)}</b><span>${esc(l.title)} · ${dTime(l.at)}</span></div>`).join('')}</div>` : ''}`;
+}
+
+function adTags(p, a) {
+  const out = [];
+  for (const c of p.criteria) {
+    const v = critVal(a, c);
+    if (c.type === 'select' && v) out.push(`<span class="tag">${esc(critLabel(a, c))}</span>`);
+    if (c.type === 'tri' && v) { const good = (v === 'ja') !== !!c.bad; out.push(`<span class="tag ${good ? 'ok' : 'no'}">${esc(c.short || c.label)} ${v === 'ja' ? '✓' : '✗'}</span>`); }
+    if (c.type === 'multi' && v && v.length) out.push(`<span class="tag">+ ${v.map(x => esc((c.options.find(o => o[0] === x) || [x, x])[1])).join(', ')}</span>`);
+  }
+  const open = openCount(p, a);
+  if (open) out.push(`<span class="tag q">${open} offen</span>`);
+  return out.join('');
+}
+function adCard(p, a) {
+  const arch = a.status === 'archiv', diff = a.price - a.prices[0].price;
+  const meta = arch
+    ? `${esc(a.place || 'Ort unbekannt')} · raus seit ${dDate(a.removedAt)} · Standzeit ${days(standzeit(a))}`
+    : `${esc(a.place || 'Ort unbekannt')} · online seit ${days(standzeit(a))}${a.postedApprox ? ' (geschätzt)' : ''} · erfasst ${dShort(a.createdAt)}`;
+  return `<article class="card ad">
+    ${a.feedOffline && !arch ? `<div class="note-bar">Abruf vom ${dShort(a.feedOffline)}: nicht mehr online.</div>` : ''}
+    <div class="ad-title">${esc(a.title)}</div>
+    <div class="ad-price"><b>${eur(a.price)}</b><span>${({ fest: 'Festpreis', vb: 'VB' }[a.priceType] || '')}</span>${diff ? `<span class="pill ${diff < 0 ? 'green' : 'orange'}">${diff < 0 ? '−' : '+'}${nf.format(Math.abs(diff))} € seit Beginn</span>` : ''}</div>
+    <div class="ad-meta">${meta}${arch && a.removedReason ? `<br>${esc((REASONS.find(r => r[0] === a.removedReason) || [, a.removedReason])[1])}` : ''}</div>
+    <div class="tags">${adTags(p, a)}</div>
+    <div class="acts">
+      ${a.url ? `<a class="btn sm ghost" href="${esc(a.url)}" target="_blank" rel="noopener">Öffnen ↗</a>` : ''}
+      ${arch ? `<button class="btn sm ghost" data-act="edit" data-id="${esc(a.id)}">Ansehen</button><button class="btn sm ghost" data-act="restore" data-id="${esc(a.id)}">Zurück</button><button class="btn sm danger" data-act="askdelete" data-id="${esc(a.id)}">Löschen</button>`
+        : `<button class="btn sm ghost" data-act="price" data-id="${esc(a.id)}">Preis</button><button class="btn sm ghost" data-act="edit" data-id="${esc(a.id)}">Ändern</button><button class="btn sm ghost" data-act="archive" data-id="${esc(a.id)}">Archiv</button>`}
+    </div></article>`;
+}
+const SORTS = [['neu', 'Neu erfasst'], ['preis', 'Preis'], ['stand', 'Standzeit'], ['offen', 'Offene Kriterien']];
+function tabInserate(p) {
+  const on = adsOf(p.id, 'online');
+  if (!on.length) return `<div class="card empty"><b>Keine Inserate online</b>Übernimm Inserate im Tab „Erfassen“.</div>`;
+  const s = db.ui.sort || 'neu';
+  const by = { neu: (a, b) => new Date(b.createdAt) - new Date(a.createdAt), preis: (a, b) => a.price - b.price, stand: (a, b) => standzeit(b) - standzeit(a), offen: (a, b) => openCount(p, b) - openCount(p, a) }[s];
+  return `<div class="chips scroll" style="margin-bottom:12px">${SORTS.map(o => `<button class="chip ${o[0] === s ? 'on' : ''}" data-act="sort" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
+    <div class="stack">${[...on].sort(by).map(a => adCard(p, a)).join('')}</div>`;
+}
+function tabArchiv(p) {
+  const ar = adsOf(p.id, 'archiv').sort((a, b) => new Date(b.removedAt) - new Date(a.removedAt));
+  if (!ar.length) return `<div class="card empty"><b>Archiv ist leer</b>Hier landen Inserate, die verschwunden sind oder die du aussortiert hast.</div>`;
+  return `<div class="stack">${ar.map(a => adCard(p, a)).join('')}</div>`;
+}
+
+// Analysis keeps its own state. It reads the data and never writes to it.
+function anState(p) { return db.an[p.id] = { scope: 'online', metric: 'preis', group: '', filters: {}, ...(db.an[p.id] || {}) }; }
+function tabAnalyse(p) {
+  const st = anState(p), fields = fieldsFor(p);
+  const base = adsOf(p.id).filter(a => st.scope === 'alle' || a.status === st.scope);
+  const set = base.filter(a => fields.every(f => !(st.filters[f.key] || []).length || st.filters[f.key].includes(f.get(a))));
+  const val = a => st.metric === 'standzeit' ? standzeit(a) : a.price;
+  const fmt = v => v == null ? '–' : st.metric === 'standzeit' ? days(Math.round(v)) : eur(v);
+  const vals = set.map(val).filter(v => v != null);
+  const nFilter = Object.values(st.filters).filter(v => v.length).length;
+  const g = fields.find(f => f.key === st.group);
+  let groups = '';
+  if (g && set.length) {
+    const map = new Map();
+    set.forEach(a => { const k = g.get(a); (map.get(k) || map.set(k, []).get(k)).push(a); });
+    const rows = [...map].map(([k, as]) => ({ k, n: as.length, v: st.metric === 'anzahl' ? as.length : median(as.map(val)) })).sort((a, b) => b.v - a.v);
+    const max = Math.max(...rows.map(r => r.v), 1);
+    groups = `<div class="card sec"><div class="ctitle" style="margin-bottom:8px">${st.metric === 'anzahl' ? 'Anzahl' : 'Median ' + (st.metric === 'preis' ? 'Preis' : 'Standzeit')} nach ${esc(g.label)}</div>
+      ${rows.map(r => `<div class="hbar"><span>${esc(r.k)}</span><div class="track"><div class="fill" style="width:${Math.max(3, r.v / max * 100).toFixed(1)}%"></div></div><span class="v">${st.metric === 'anzahl' ? r.n : fmt(r.v)}${st.metric === 'anzahl' ? '' : `<small>n=${r.n}</small>`}</span></div>`).join('')}</div>`;
+  }
+  return `<div class="card">
+      <div class="seg wide">${[['online', 'Online'], ['archiv', 'Archiv'], ['alle', 'Alle']].map(o => `<button class="${st.scope === o[0] ? 'on' : ''}" data-act="an" data-k="scope" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
+      <p class="lbl" style="margin-top:16px">Kennzahl</p>
+      <div class="chips">${[['preis', 'Preis'], ['standzeit', 'Standzeit'], ['anzahl', 'Anzahl']].map(o => `<button class="chip ${st.metric === o[0] ? 'on' : ''}" data-act="an" data-k="metric" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
+      <p class="lbl" style="margin-top:16px">Gruppieren nach</p>
+      <div class="chips scroll"><button class="chip ${!st.group ? 'on' : ''}" data-act="an" data-k="group" data-v="">Keine</button>${fields.map(f => `<button class="chip ${st.group === f.key ? 'on' : ''}" data-act="an" data-k="group" data-v="${f.key}">${esc(f.label)}</button>`).join('')}</div>
+    </div>
+    <details class="card sec" ${db.ui.anOpen ? 'open' : ''} data-keep="anOpen"><summary><span>Filter${nFilter ? ` <span class="pill blue" style="margin-left:6px">${nFilter}</span>` : ''}</span></summary>
+      ${fields.map(f => {
+        const counts = new Map(); base.forEach(a => counts.set(f.get(a), (counts.get(f.get(a)) || 0) + 1));
+        if (!counts.size) return '';
+        return `<div class="frow"><p class="lbl">${esc(f.label)}</p><div class="chips">${[...counts].map(([k, n]) => `<button class="chip sm ${(st.filters[f.key] || []).includes(k) ? 'on' : ''}" data-act="anf" data-k="${f.key}" data-v="${esc(k)}">${esc(k)}<small>${n}</small></button>`).join('')}</div></div>`;
+      }).join('') || '<p class="empty">Noch keine Inserate in dieser Auswahl.</p>'}
+      ${nFilter ? `<button class="btn sm ghost" style="margin-top:18px" data-act="anreset">Filter zurücksetzen</button>` : ''}
+    </details>
+    <div class="card sec"><div class="chead" style="margin-bottom:${st.metric === 'anzahl' || !vals.length ? 0 : 16}px"><div><div class="ctitle">Ergebnis</div><div class="cnum">${set.length} ${set.length === 1 ? 'Inserat' : 'Inserate'}</div></div>${base.length !== set.length ? `<span class="pill orange">von ${base.length}</span>` : ''}</div>
+      ${st.metric !== 'anzahl' && vals.length ? `<div class="stats"><div><span>Minimum</span><b>${fmt(Math.min(...vals))}</b></div><div><span>Unteres Viertel</span><b>${fmt(quant(vals, .25))}</b></div><div><span>Median</span><b>${fmt(median(vals))}</b></div><div><span>Oberes Viertel</span><b>${fmt(quant(vals, .75))}</b></div><div><span>Maximum</span><b>${fmt(Math.max(...vals))}</b></div><div><span>Mittel</span><b>${fmt(mean(vals))}</b></div></div>` : ''}
+    </div>
+    ${groups}
+    ${set.length ? `<div class="card sec"><div class="ctitle" style="margin-bottom:4px">Inserate in der Auswahl</div>${[...set].sort((a, b) => a.price - b.price).map(a => `<button class="trow" data-act="edit" data-id="${esc(a.id)}"><span>${esc(a.title)}<em>${esc(a.place || '')}${a.status === 'archiv' ? ' · Archiv' : ''}</em></span><span class="r">${eur(a.price)}<em>${days(standzeit(a))}</em></span></button>`).join('')}</div>` : ''}`;
+}
+
+function tabErfassen(p) {
+  const ib = inbox(p), f = feeds[p.id];
+  return `<div class="card"><div class="chead"><div><div class="ctitle">Von Claude erfasst</div><div class="cnum">${ib.length} offen</div></div><button class="btn sm ghost" data-act="reload">Neu laden</button></div>
+      ${ib.length ? `<div class="stack">${ib.map(a => `<div class="row" style="--c:var(--blue)"><b>${esc(a.title)}</b><span>${eur(a.price)} · ${esc(a.place || 'Ort unbekannt')} · online seit ${dDate(a.postedAt)}</span>
+        <div class="acts" style="margin-top:11px"><button class="btn sm" data-act="adopt" data-id="${esc(a.id)}">Übernehmen</button><button class="btn sm ghost" data-act="dismiss" data-id="${esc(a.id)}">Verwerfen</button></div></div>`).join('')}</div>`
+        : `<p class="empty" style="padding:8px 0 4px">Nichts offen. Schick Claude im Chat einen Anzeigen-Link, die Daten erscheinen dann hier.</p>`}
+      <div class="cfoot" style="margin-top:14px"><span>${f?.error ? 'Abruf fehlgeschlagen' : f?.updatedAt ? 'Stand der Erfassung: ' + dTime(f.updatedAt) : 'Lädt …'}</span></div></div>
+    <div class="card sec"><div class="ctitle" style="margin-bottom:12px">Selbst erfassen</div>
+      <div class="field"><input id="new-url" type="url" inputmode="url" placeholder="Link zur Anzeige" autocomplete="off"></div>
+      <button class="btn block ghost" data-act="manual">Formular öffnen</button></div>
+    <details class="card sec"><summary><span>Aus dem Chat einfügen</span></summary>
+      <p class="lbl" style="margin-top:14px">Wenn Claude dir die Daten als Text schickt, füge sie hier ein.</p>
+      <div class="field"><textarea id="paste" placeholder='{"id": "…", "title": "…", "price": 450}'></textarea></div>
+      <button class="btn block ghost" data-act="paste">Einfügen</button></details>`;
+}
+
+// ── Sheets ─────────────────────────────────────────────────────────────────
+function openSheet(s) {
+  sheet = s;
+  const root = $('#sheet-root');
+  root.innerHTML = '<div class="backdrop" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="sheet-inner"></div></div>';
+  renderSheet();
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('open')));
+}
+function renderSheet() {
+  const el = $('.sheet-inner'); if (!el || !sheet) return;
+  const top = el.querySelector('.sheet-body')?.scrollTop || 0;
+  el.innerHTML = SHEETS[sheet.type]();
+  const body = el.querySelector('.sheet-body'); if (body) body.scrollTop = top;
+}
+function closeSheet() {
+  const root = $('#sheet-root');
+  root.classList.remove('open'); sheet = null; document.body.style.overflow = '';
+  setTimeout(() => { if (!sheet) root.innerHTML = ''; }, 230);
+}
+const head = t => `<div class="sheet-head"><b>${esc(t)}</b><button class="iconbtn" data-act="close" aria-label="Schließen">${ICON.close}</button></div>`;
+const segF = (f, cur, opts) => `<div class="seg wide">${opts.map(o => `<button class="${cur === o[0] ? 'on' : ''}" data-act="setf" data-f="${f}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
+const inp = (f, label, val, attrs = '') => `<div class="field"><label>${label}</label><input data-f="${f}" value="${esc(val ?? '')}" ${attrs}></div>`;
+
+function newDraft(p, src) {
+  const s = src || {};
+  return {
+    id: s.id ? String(s.id) : '', productId: p.id, url: s.url || '', title: s.title || '', price: s.price ?? '', oldPrice: s.oldPrice ?? '',
+    priceType: s.priceType || '', place: s.place || '', postedAt: s.postedAt || '', postedApprox: !!s.postedApprox, kaCondition: s.kaCondition || '',
+    shipping: s.shipping || '', shippingNote: s.shippingNote || '', securePay: s.securePay || '', sellerType: s.sellerType || '', sellerSince: s.sellerSince || '',
+    sellerBadges: (s.sellerBadges || []).join(', '), sellerAds: s.sellerAds ?? '', photos: s.photos ?? '', summary: s.summary || '',
+    criteria: JSON.parse(JSON.stringify(s.criteria || {})), note: '', capturedAt: s.capturedAt || nowIso(), capturedBy: src ? 'claude' : 'ich',
+  };
+}
+function critRow(c, d) {
+  const cv = d.criteria[c.key] || {}, v = cv.v;
+  let ctl = '', below = '';
+  if (c.type === 'tri') ctl = `<div class="tri">${[['ja', 'Ja'], ['nein', 'Nein'], ['', '?']].map(o => `<button class="${(v || '') === o[0] ? 'on ' + o[0] : ''}" data-act="crit" data-k="${c.key}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
+  if (c.type === 'select') below = `<div class="chips">${c.options.map(o => `<button class="chip sm ${v === o[0] ? 'on' : ''}" data-act="crit" data-k="${c.key}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
+  if (c.type === 'multi') below = `<div class="chips">${c.options.map(o => `<button class="chip sm ${(v || []).includes(o[0]) ? 'on' : ''}" data-act="critm" data-k="${c.key}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
+  if (c.type === 'number') ctl = `<input data-c="${c.key}" value="${esc(v ?? '')}" inputmode="numeric" placeholder="${esc(c.placeholder || '')}" style="width:112px;background:var(--card2);border:0;border-radius:11px;padding:9px 12px;font-size:16px;text-align:right">`;
+  const hasVal = Array.isArray(v) ? v.length : !!v;
+  const src = hasVal && c.type !== 'number' ? `<div class="src">Quelle ${SRC.map(o => `<button class="chip sm ${cv.src === o[0] ? 'on' : ''}" data-act="src" data-k="${c.key}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>` : '';
+  return `<div class="crit"><div class="crit-top"><div>${esc(c.label)}${c.hint ? `<small>${esc(c.hint)}</small>` : ''}</div>${ctl}</div>${below}${src}</div>`;
+}
+const SHEETS = {
+  edit() {
+    const d = sheet.draft, p = P(d.productId), a = sheet.isNew ? null : adById(d.id);
+    const kaOpen = sheet.kaOpen ?? (sheet.isNew && d.capturedBy === 'ich');
+    return `${head(sheet.isNew ? 'Inserat erfassen' : 'Inserat')}
+    <div class="sheet-body">
+      ${d.capturedBy === 'claude' && sheet.isNew ? `<p class="lbl">Claude hat die Angaben von Kleinanzeigen am ${dTime(d.capturedAt)} eingetragen. Ergänze, was du auf den Fotos siehst.</p>` : ''}
+      ${inp('title', 'Titel', d.title)}
+      ${sheet.isNew ? `<div class="two">${inp('price', 'Preis in €', d.price, 'inputmode="numeric"')}${inp('oldPrice', 'Vorher (falls gesenkt)', d.oldPrice, 'inputmode="numeric"')}</div>` : ''}
+      <details class="fold" ${kaOpen ? 'open' : ''} data-keep="kaOpen"><summary><h3>Angaben von Kleinanzeigen</h3></summary>
+        ${inp('url', 'Link', d.url, 'type="url" inputmode="url"')}
+        <div class="field"><span class="flabel">Preisart</span>${segF('priceType', d.priceType, [['fest', 'Festpreis'], ['vb', 'VB'], ['', '?']])}</div>
+        ${inp('place', 'Ort', d.place)}
+        <div class="two">${inp('postedAt', 'Online seit', d.postedAt, 'type="date"')}${inp('sellerSince', 'Verkäufer aktiv seit', d.sellerSince, 'type="date"')}</div>
+        <label class="check"><input type="checkbox" data-f="postedApprox" ${d.postedApprox ? 'checked' : ''}> Datum „online seit“ ist geschätzt</label>
+        <div class="field"><span class="flabel">Versand</span>${segF('shipping', d.shipping, [['versand', 'Versand'], ['abholung', 'Nur Abholung'], ['', '?']])}</div>
+        ${inp('shippingNote', 'Versandhinweis', d.shippingNote)}
+        <div class="field"><span class="flabel">„Sicher bezahlen“ angeboten</span>${segF('securePay', d.securePay, [['ja', 'Ja'], ['nein', 'Nein'], ['', '?']])}</div>
+        <div class="field"><span class="flabel">Verkäufer</span>${segF('sellerType', d.sellerType, [['privat', 'Privat'], ['gewerblich', 'Gewerblich'], ['', '?']])}</div>
+        ${inp('sellerBadges', 'Auszeichnungen des Verkäufers', d.sellerBadges)}
+        <div class="two">${inp('kaCondition', 'Zustand laut Anzeige', d.kaCondition)}${inp('photos', 'Anzahl Fotos', d.photos, 'inputmode="numeric"')}</div>
+        <div class="field"><label>Kurzfassung des Textes</label><textarea data-f="summary">${esc(d.summary)}</textarea></div>
+      </details>
+      <h3>Meine Kriterien</h3>
+      ${p.criteria.map(c => critRow(c, d)).join('')}
+      <h3>Notiz</h3>
+      <div class="field"><textarea data-f="note" placeholder="Was dir sonst auffällt">${esc(d.note)}</textarea></div>
+      ${a ? `<h3>Zeitstempel</h3><div class="meta-list">
+          <div><span>In der App seit</span><span>${dTime(a.createdAt)}</span></div>
+          <div><span>Daten abgerufen (${a.capturedBy === 'claude' ? 'Claude' : 'ich'})</span><span>${dTime(a.capturedAt)}</span></div>
+          <div><span>Online seit${a.postedApprox ? ' (geschätzt)' : ''}</span><span>${dDate(a.postedAt)}</span></div>
+          <div><span>Zuletzt geändert</span><span>${dTime(a.updatedAt)}</span></div>
+          ${a.lastSeenAt ? `<div><span>Zuletzt online gesehen</span><span>${dTime(a.lastSeenAt)}</span></div>` : ''}
+          ${a.removedAt ? `<div><span>Aus dem Markt</span><span>${dTime(a.removedAt)}</span></div>` : ''}</div>
+        <h3>Preise</h3><div class="meta-list">${[...a.prices].sort((x, y) => new Date(y.at) - new Date(x.at)).map(e => `<div><span>${dDate(e.at)}${e.note ? ' · ' + esc(e.note) : ''}</span><span>${eur(e.price)}</span></div>`).join('')}</div>
+        <h3>Protokoll</h3><div class="rows">${[...a.log].sort((x, y) => new Date(y.at) - new Date(x.at)).map(l => `<div class="row" style="--c:${LOGC[l.type] || '#8a8a92'}"><b>${esc(l.text)}</b><span>${dTime(l.at)}</span></div>`).join('')}</div>` : ''}
+    </div>
+    <div class="sheet-foot"><button class="btn" data-act="save">${sheet.isNew ? 'Übernehmen' : 'Speichern'}</button></div>`;
+  },
+  price() {
+    const a = adById(sheet.id);
+    return `${head('Preis geändert')}<div class="sheet-body"><p class="lbl">${esc(a.title)} · bisher ${eur(a.price)}</p>
+      <div class="two"><div class="field"><label>Neuer Preis in €</label><input data-s="value" value="${esc(sheet.value)}" inputmode="numeric" autofocus></div>
+      <div class="field"><label>Gesehen am</label><input data-s="date" type="date" value="${esc(sheet.date)}" max="${ymd(new Date())}"></div></div></div>
+      <div class="sheet-foot"><button class="btn" data-act="saveprice">Eintragen</button></div>`;
+  },
+  archive() {
+    const a = adById(sheet.id);
+    return `${head('Aus dem Markt')}<div class="sheet-body"><p class="lbl">${esc(a.title)}</p>
+      <div class="chips" style="margin-bottom:16px">${REASONS.map(r => `<button class="chip ${sheet.reason === r[0] ? 'on' : ''}" data-act="sets" data-s="reason" data-v="${r[0]}">${r[1]}</button>`).join('')}</div>
+      <div class="field"><label>Bemerkt am</label><input data-s="date" type="date" value="${esc(sheet.date)}" max="${ymd(new Date())}"></div></div>
+      <div class="sheet-foot"><button class="btn" data-act="savearchive">Ins Archiv</button></div>`;
+  },
+  confirm() {
+    return `${head(sheet.title)}<div class="sheet-body"><p class="lbl" style="font-size:15px">${esc(sheet.text)}</p></div>
+      <div class="sheet-foot"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn danger" data-act="confirmed">${esc(sheet.yes)}</button></div>`;
+  },
+  settings() {
+    return `${head('Sichern')}<div class="sheet-body">
+      <p class="lbl">Deine Daten liegen nur in diesem Browser. Sichere sie regelmäßig als Datei.</p>
+      <div class="meta-list" style="margin:14px 0 18px"><div><span>Inserate gespeichert</span><span>${db.ads.length}</span></div><div><span>Zuletzt geändert</span><span>${dTime(db.updatedAt)}</span></div></div>
+      <div class="stack"><button class="btn block" data-act="export">Sicherung herunterladen</button>
+      <button class="btn block ghost" data-act="copy">In die Zwischenablage kopieren</button>
+      <label class="btn block ghost" style="cursor:pointer">Sicherung einspielen<input id="import" type="file" accept="application/json,.json" hidden></label></div></div>`;
+  },
+};
+
+// ── Aktionen ───────────────────────────────────────────────────────────────
+let toastTimer;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2400); }
+function render() {
+  const p = route.pid && P(route.pid);
+  $('#app').innerHTML = p ? viewProduct(p, route.tab) : viewHome();
+  $('.tab.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+const toNum = v => { const n = parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return isNaN(n) ? null : n; };
+const curP = () => P(route.pid);
+
+function saveDraft() {
+  const d = sheet.draft, p = P(d.productId), price = toNum(d.price), old = toNum(d.oldPrice);
+  if (!d.title.trim()) return toast('Titel fehlt');
+  const fields = { url: d.url.trim(), title: d.title.trim(), priceType: d.priceType, place: d.place.trim(), postedAt: d.postedAt, postedApprox: d.postedApprox, kaCondition: d.kaCondition.trim(), shipping: d.shipping, shippingNote: d.shippingNote.trim(), securePay: d.securePay, sellerType: d.sellerType, sellerSince: d.sellerSince, sellerBadges: d.sellerBadges.split(',').map(s => s.trim()).filter(Boolean), sellerAds: toNum(d.sellerAds), photos: toNum(d.photos), summary: d.summary.trim(), note: d.note.trim() };
+  if (sheet.isNew) {
+    if (price == null) return toast('Preis fehlt');
+    const id = d.id || (d.url.match(/\/(\d{6,})-/) || [])[1] || 'm' + Date.now();
+    if (adById(id)) return toast('Dieses Inserat ist schon erfasst');
+    const now = nowIso(), start = d.postedAt ? new Date(d.postedAt + 'T12:00:00').toISOString() : d.capturedAt;
+    const prices = old != null && old !== price
+      ? [{ price: old, at: start, by: d.capturedBy, note: 'laut Anzeige vorher' }, { price, at: d.capturedAt, by: d.capturedBy, note: 'Datum der Änderung unbekannt' }]
+      : [{ price, at: start, by: d.capturedBy }];
+    const a = { id, productId: p.id, ...fields, price, prices, criteria: d.criteria, status: 'online', capturedAt: d.capturedAt, capturedBy: d.capturedBy, createdAt: now, updatedAt: now, lastSeenAt: d.capturedAt, log: [] };
+    addLog(a, 'erfasst', `Erfasst mit ${eur(price)}`, now);
+    db.ads.push(a); db.pasted = db.pasted.filter(x => String(x.id) !== id);
+    save(); closeSheet(); history.replaceState(null, '', `#/p/${p.id}/inserate`); route = parse(); render(); toast('Inserat übernommen');
+    return;
+  }
+  const a = adById(d.id), changes = [];
+  const names = { title: 'Titel', place: 'Ort', postedAt: 'Online seit', priceType: 'Preisart', shipping: 'Versand', securePay: 'Sicher bezahlen', sellerType: 'Verkäufer', note: 'Notiz', url: 'Link' };
+  for (const k in names) if ((a[k] || '') !== (fields[k] || '')) changes.push(k === 'note' ? 'Notiz geändert' : `${names[k]}: ${a[k] || 'leer'} → ${fields[k] || 'leer'}`);
+  const before = { ...a, criteria: a.criteria }, after = { criteria: d.criteria };
+  for (const c of p.criteria) { const x = critLabel(before, c), y = critLabel(after, c); if (JSON.stringify(critVal(before, c) || '') !== JSON.stringify(critVal(after, c) || '')) changes.push(`${c.short || c.label}: ${x} → ${c.type === 'number' ? (critVal(after, c) || 'leer') : y}`); }
+  Object.assign(a, fields, { criteria: d.criteria });
+  if (changes.length) { a.updatedAt = nowIso(); addLog(a, 'geaendert', changes.join(' · ')); }
+  save(); closeSheet(); render(); toast(changes.length ? 'Gespeichert' : 'Nichts geändert');
+}
+
+const ACT = {
+  close: () => { closeSheet(); render(); },
+  settings: () => openSheet({ type: 'settings' }),
+  hubchart: t => { db.ui.hubChart = t.dataset.v; save(); render(); },
+  sort: t => { db.ui.sort = t.dataset.v; save(); render(); },
+  reload: () => { toast('Lädt …'); loadFeed(curP()).then(() => toast(feeds[route.pid].error ? 'Abruf fehlgeschlagen' : 'Aktuell')); },
+  an: t => { anState(curP())[t.dataset.k] = t.dataset.v; save(); render(); },
+  anf: t => { const f = anState(curP()).filters, k = t.dataset.k, v = t.dataset.v; f[k] = (f[k] || []).includes(v) ? f[k].filter(x => x !== v) : [...(f[k] || []), v]; save(); render(); },
+  anreset: () => { anState(curP()).filters = {}; save(); render(); },
+  adopt: t => { const src = inbox(curP()).find(a => a.id === t.dataset.id); if (src) openSheet({ type: 'edit', isNew: true, draft: newDraft(curP(), src) }); },
+  dismiss: t => { db.dismissed.push(t.dataset.id); save(); render(); toast('Verworfen'); },
+  manual: () => { const url = $('#new-url').value.trim(); openSheet({ type: 'edit', isNew: true, draft: { ...newDraft(curP()), url } }); },
+  paste: () => {
+    let j; try { j = JSON.parse($('#paste').value); } catch (e) { return toast('Das ist kein gültiger Datenblock'); }
+    const list = (Array.isArray(j) ? j : j.ads || [j]).filter(a => a && a.title && a.id);
+    if (!list.length) return toast('Kein Inserat gefunden');
+    list.forEach(a => { a.productId = a.productId || route.pid; db.pasted = db.pasted.filter(x => String(x.id) !== String(a.id)); db.pasted.push(a); });
+    save(); render(); toast(`${list.length} eingefügt`);
+  },
+  edit: t => { const a = adById(t.dataset.id); if (!a) return; openSheet({ type: 'edit', isNew: false, draft: { ...newDraft(P(a.productId)), ...a, sellerBadges: (a.sellerBadges || []).join(', '), criteria: JSON.parse(JSON.stringify(a.criteria)), sellerAds: a.sellerAds ?? '', photos: a.photos ?? '', note: a.note || '' } }); },
+  setf: t => { sheet.draft[t.dataset.f] = t.dataset.v; renderSheet(); },
+  sets: t => { sheet[t.dataset.s] = t.dataset.v; renderSheet(); },
+  crit: t => { const c = sheet.draft.criteria, k = t.dataset.k, v = t.dataset.v; if (!v || c[k]?.v === v) delete c[k]; else c[k] = { v, src: c[k]?.src || '' }; renderSheet(); },
+  critm: t => { const c = sheet.draft.criteria, k = t.dataset.k, v = t.dataset.v, cur = c[k]?.v || []; const next = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]; if (next.length) c[k] = { v: next, src: c[k]?.src || '' }; else delete c[k]; renderSheet(); },
+  src: t => { const e = sheet.draft.criteria[t.dataset.k]; if (e) { e.src = e.src === t.dataset.v ? '' : t.dataset.v; renderSheet(); } },
+  save: saveDraft,
+  price: t => openSheet({ type: 'price', id: t.dataset.id, value: '', date: ymd(new Date()) }),
+  saveprice: () => {
+    const a = adById(sheet.id), v = toNum(sheet.value);
+    if (v == null) return toast('Preis fehlt');
+    if (v === a.price) return toast('Das ist der bisherige Preis');
+    setPrice(a, v, stamp(sheet.date), 'ich'); save(); closeSheet(); render(); toast('Preis eingetragen');
+  },
+  archive: t => openSheet({ type: 'archive', id: t.dataset.id, reason: 'weg', date: ymd(new Date()) }),
+  savearchive: () => {
+    const a = adById(sheet.id), at = stamp(sheet.date);
+    a.status = 'archiv'; a.removedAt = at; a.removedReason = sheet.reason; a.updatedAt = nowIso(); delete a.feedOffline;
+    addLog(a, 'archiv', `Aus dem Markt: ${REASONS.find(r => r[0] === sheet.reason)[1]}`, at);
+    save(); closeSheet(); render(); toast('Im Archiv');
+  },
+  restore: t => { const a = adById(t.dataset.id); a.status = 'online'; a.removedAt = null; a.removedReason = null; a.updatedAt = nowIso(); addLog(a, 'zurueck', 'Zurück in „Inserate“'); save(); render(); toast('Zurückgeholt'); },
+  askdelete: t => { const id = t.dataset.id; openSheet({ type: 'confirm', title: 'Endgültig löschen?', text: 'Das Inserat verschwindet mit Preisen und Protokoll aus der Datenbank. Das lässt sich nicht rückgängig machen.', yes: 'Löschen', run: () => { db.ads = db.ads.filter(a => a.id !== id); db.dismissed.push(id); } }); },
+  confirmed: () => { sheet.run(); save(); closeSheet(); render(); },
+  export: () => {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `kleinanzeigen-tracker-${ymd(new Date())}.json` });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  },
+  copy: () => navigator.clipboard.writeText(JSON.stringify(db)).then(() => toast('Kopiert'), () => toast('Kopieren nicht möglich')),
+};
+
+document.addEventListener('click', e => {
+  const tab = e.target.closest('a[data-tab]');
+  if (tab) { e.preventDefault(); history.replaceState(null, '', tab.getAttribute('href')); route = parse(); render(); window.scrollTo(0, 0); return; }
+  const t = e.target.closest('[data-act]');
+  if (t && ACT[t.dataset.act]) { if (t.tagName === 'BUTTON') e.preventDefault(); ACT[t.dataset.act](t); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (!sheet) return;
+  if (t.dataset.f && sheet.draft) sheet.draft[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.value;
+  else if (t.dataset.c && sheet.draft) { const v = t.value.trim(); if (v) sheet.draft.criteria[t.dataset.c] = { v }; else delete sheet.draft.criteria[t.dataset.c]; }
+  else if (t.dataset.s) sheet[t.dataset.s] = t.value;
+});
+document.addEventListener('change', e => {
+  if (e.target.id !== 'import' || !e.target.files[0]) return;
+  e.target.files[0].text().then(txt => {
+    let j; try { j = JSON.parse(txt); } catch (err) { return toast('Datei nicht lesbar'); }
+    if (!j || !Array.isArray(j.ads)) return toast('Das ist keine Sicherung dieser App');
+    openSheet({ type: 'confirm', title: 'Sicherung einspielen?', text: `Die Sicherung enthält ${j.ads.length} Inserate und ersetzt den jetzigen Stand mit ${db.ads.length} Inseraten.`, yes: 'Ersetzen', run: () => { db = normalize(j); } });
+  });
+});
+// <details> keep their open state across re-renders
+document.addEventListener('toggle', e => {
+  const k = e.target.dataset?.keep; if (!k) return;
+  if (sheet && k === 'kaOpen') sheet.kaOpen = e.target.open; else db.ui[k] = e.target.open;
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet) closeSheet(); });
+window.addEventListener('hashchange', () => { route = parse(); if (sheet) closeSheet(); render(); window.scrollTo(0, 0); });
+
+let lastFeed = 0;
+function refreshFeeds() { if (Date.now() - lastFeed < 60000) return; lastFeed = Date.now(); PRODUCTS.forEach(loadFeed); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshFeeds(); });
+
+render();
+refreshFeeds();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "product": "line6-hx-stomp",
+  "updatedAt": "2026-12-02T20:06:00+01:00",
+  "ads": [
+    {
+      "id": "3569379921",
+      "productId": "line6-hx-stomp",
+      "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-gitarren-prozessor/3569379921-74-5733",
+      "title": "Line 6 HX Stomp Gitarren-Prozessor",
+      "price": 525,
+      "oldPrice": 550,
+      "priceType": "fest",
+      "place": "83355 Grabenstätt",
+      "postedAt": "2026-11-12",
+      "kaCondition": "Neu",
+      "shipping": "versand",
+      "shippingNote": "Versand ab 1,99 €",
+      "securePay": "",
+      "sellerType": "privat",
+      "sellerSince": "2020-01-28",
+      "sellerBadges": ["TOP Zufriedenheit", "Freundlich", "Zuverlässig"],
+      "sellerAds": 3,
+      "photos": 4,
+      "summary": "Laut Text neu, originalverpackt und unbenutzt. Keine Angabe zu Rechnung, Garantie oder Lieferumfang.",
+      "capturedAt": "2026-12-02T20:06:00+01:00",
+      "criteria": {
+        "variante": { "v": "standard", "src": "text" },
+        "zustand": { "v": "neu", "src": "text" },
+        "ovp": { "v": "ja", "src": "text" }
+      },
+      "checks": [
+        { "at": "2026-12-02T20:06:00+01:00", "online": true, "price": 525 }
+      ]
+    }
+  ]
+}
