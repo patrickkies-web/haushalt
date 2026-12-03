@@ -1,7 +1,211 @@
 {
  "product": "line6-hx-stomp",
- "updatedAt": "2026-12-02T21:15:00+01:00",
+ "updatedAt": "2026-12-03T17:45:00+01:00",
  "ads": [
+  {
+   "id": "3589459177",
+   "productId": "line6-hx-stomp",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-gitarren-effektgeraet/3589459177-74-18652",
+   "title": "Line 6 HX Stomp Gitarren-Effektgerät",
+   "price": 475,
+   "priceType": "fest",
+   "place": "35418 Buseck",
+   "postedAt": "2026-12-03",
+   "kaCondition": "Sehr Gut",
+   "shipping": "versand",
+   "shippingNote": "Versand ab 1,99 €",
+   "securePay": "",
+   "sellerType": "privat",
+   "sellerSince": "2015-01-19",
+   "sellerBadges": [
+    "TOP Zufriedenheit",
+    "Besonders freundlich",
+    "Besonders zuverlässig"
+   ],
+   "summary": "Sehr guter Zustand, pfleglich behandelt, kaum Gebrauchsspuren. Mit OVP, zweitem Netzteil und einem Stromkabel für USB-Ladegerät oder Powerbank.",
+   "capturedAt": "2026-12-03T17:45:00+01:00",
+   "criteria": {
+    "variante": {
+     "v": "standard",
+     "src": "text"
+    },
+    "zustand": {
+     "v": "3",
+     "src": "text"
+    },
+    "netzteil": {
+     "v": "ja",
+     "src": "text"
+    },
+    "ovp": {
+     "v": "ja",
+     "src": "text"
+    },
+    "zubehoer": {
+     "v": [
+      "kabel",
+      "sonstiges"
+     ],
+     "src": "text"
+    }
+   },
+   "sellerAds": 7,
+   "photos": 8,
+   "checks": [
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 475
+    }
+   ],
+   "rev": 2
+  },
+  {
+   "id": "3589359865",
+   "productId": "line6-hx-stomp",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-multieffekt-amp-modeler-top-zustand-inkl-ovp/3589359865-74-17516",
+   "title": "Line 6 HX Stomp Multieffekt / Amp Modeler – Top Zustand inkl. OVP",
+   "price": 495,
+   "priceType": "vb",
+   "place": "92342 Freystadt",
+   "postedAt": "2026-12-03",
+   "kaCondition": "Sehr Gut",
+   "shipping": "versand",
+   "shippingNote": "Versand ab 1,99 €, Abholung möglich",
+   "securePay": "",
+   "sellerType": "privat",
+   "sellerSince": "2015-07-01",
+   "sellerBadges": [
+    "TOP Zufriedenheit",
+    "Sehr freundlich",
+    "Sehr zuverlässig"
+   ],
+   "summary": "Schwarz, sehr guter Zustand; Regler, Fußschalter, Buchsen und Display funktionieren laut Text tadellos. Mit OVP und Netzteil, kein Klett, originale Gummifüße. Ohne Gewährleistung und Rücknahme.",
+   "capturedAt": "2026-12-03T17:45:00+01:00",
+   "criteria": {
+    "variante": {
+     "v": "standard",
+     "src": "text"
+    },
+    "zustand": {
+     "v": "4",
+     "src": "text"
+    },
+    "netzteil": {
+     "v": "ja",
+     "src": "text"
+    },
+    "ovp": {
+     "v": "ja",
+     "src": "text"
+    },
+    "garantie": {
+     "v": "nein",
+     "src": "text"
+    },
+    "funktion": {
+     "v": "ja",
+     "src": "text"
+    },
+    "klett": {
+     "v": "nein",
+     "src": "text"
+    }
+   },
+   "sellerAds": 2,
+   "photos": 7,
+   "checks": [
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 495
+    }
+   ],
+   "rev": 2
+  },
+  {
+   "id": "3589338588",
+   "productId": "line6-hx-stomp",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/helix-stomp-hx-line6-multi-effektpedal/3589338588-74-3158",
+   "title": "Helix Stomp HX Line6 Multi-Effektpedal",
+   "price": 450,
+   "priceType": "fest",
+   "place": "30659 Hannover Bothfeld-Vahrenheide",
+   "postedAt": "2026-12-03",
+   "kaCondition": "Sehr Gut",
+   "shipping": "versand",
+   "shippingNote": "Versand ab 1,99 €",
+   "securePay": "",
+   "sellerType": "privat",
+   "sellerSince": "2013-02-18",
+   "sellerBadges": [
+    "TOP Zufriedenheit",
+    "Zuverlässig"
+   ],
+   "summary": "Wird nicht benutzt, Zustand laut Anzeige sehr gut, sonst keine Angaben. Titel, Ort, Preis und Zahl der Fotos gleichen dem Inserat vom 01.12.; das Verkäuferkonto ist laut Abruf aber ein anderes. Vor einem Kauf klären.",
+   "capturedAt": "2026-12-03T17:45:00+01:00",
+   "criteria": {
+    "variante": {
+     "v": "standard",
+     "src": "text"
+    },
+    "zustand": {
+     "v": "4",
+     "src": "text"
+    }
+   },
+   "photos": 11,
+   "checks": [
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 450
+    }
+   ],
+   "rev": 2
+  },
+  {
+   "id": "3589297311",
+   "productId": "line6-hx-stomp",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/line6-hx-stomp/3589297311-74-16905",
+   "title": "Line6 HX stomp",
+   "price": 415,
+   "priceType": "fest",
+   "place": "25358 Horst (Holstein)",
+   "postedAt": "2026-12-03",
+   "kaCondition": "Sehr Gut",
+   "shipping": "versand",
+   "shippingNote": "Versand ab 7,69 €",
+   "securePay": "",
+   "sellerType": "privat",
+   "sellerSince": "2013-05-21",
+   "sellerBadges": [
+    "TOP Zufriedenheit",
+    "Sehr freundlich",
+    "Sehr zuverlässig"
+   ],
+   "summary": "Selten genutzt, Zustand laut Anzeige sehr gut. Lieferumfang nicht genannt.",
+   "capturedAt": "2026-12-03T17:45:00+01:00",
+   "criteria": {
+    "variante": {
+     "v": "standard",
+     "src": "text"
+    },
+    "zustand": {
+     "v": "4",
+     "src": "text"
+    }
+   },
+   "photos": 7,
+   "checks": [
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 415
+    }
+   ],
+   "rev": 2
+  },
   {
    "id": "3587876003",
    "productId": "line6-hx-stomp",
@@ -30,7 +234,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     }
    },
@@ -40,8 +244,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 650
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 650
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3587752019",
@@ -71,7 +281,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -98,8 +308,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 420
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 420
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3587591414",
@@ -129,7 +345,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "1",
      "src": "text"
     },
     "netzteil": {
@@ -176,8 +392,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 500
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 500
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3587413836",
@@ -207,7 +429,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     },
     "netzteil": {
@@ -222,8 +444,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 450
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3584769738",
@@ -253,7 +481,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "gut",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -278,8 +506,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 650
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 650
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3584723085",
@@ -305,7 +539,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "gut",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -328,8 +562,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 499
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 499
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3584343557",
@@ -355,7 +595,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     },
     "netzteil": {
@@ -384,8 +624,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 479
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 479
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3582874229",
@@ -411,7 +657,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -444,8 +690,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 455
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 455
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3577841157",
@@ -471,7 +723,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     },
     "netzteil": {
@@ -509,8 +761,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 500
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 500
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3572478147",
@@ -538,7 +796,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "gut",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -555,8 +813,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 580
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 580
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3569379921",
@@ -589,7 +853,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "neu",
+     "v": "5",
      "src": "text"
     },
     "ovp": {
@@ -607,8 +871,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 525
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 525
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3568953817",
@@ -634,7 +904,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "gut",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -684,8 +954,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 440
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 440
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3562726092",
@@ -711,7 +987,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "gut",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -751,8 +1027,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 480
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 480
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3561712877",
@@ -778,7 +1060,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     },
     "ovp": {
@@ -813,8 +1095,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 457
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 457
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3555370640",
@@ -840,7 +1128,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     },
     "netzteil": {
@@ -875,8 +1163,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 450
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3551888847",
@@ -906,7 +1200,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     },
     "netzteil": {
@@ -929,8 +1223,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 490
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3547399522",
@@ -956,7 +1256,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "neu",
+     "v": "5",
      "src": "text"
     },
     "ovp": {
@@ -970,8 +1270,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 550
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 550
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3546804124",
@@ -997,7 +1303,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -1041,8 +1347,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 455
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 455
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3545065673",
@@ -1071,7 +1383,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     },
     "garantie": {
@@ -1091,8 +1403,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 499
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 499
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3543194233",
@@ -1118,7 +1436,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "gut",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -1132,8 +1450,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 490
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3542668241",
@@ -1161,7 +1485,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "3",
      "src": "text"
     },
     "funktion": {
@@ -1174,8 +1498,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 450
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3537601292",
@@ -1201,7 +1531,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -1251,8 +1581,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 470
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 470
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3536497815",
@@ -1278,7 +1614,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "3",
      "src": "text"
     },
     "netzteil": {
@@ -1327,8 +1663,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 490
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3513653710",
@@ -1354,7 +1696,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     },
     "netzteil": {
@@ -1405,8 +1747,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 449
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 449
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3442249394",
@@ -1432,7 +1780,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     },
     "ovp": {
@@ -1471,8 +1819,14 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 490
     }
-   ]
+   ],
+   "rev": 2
   },
   {
    "id": "3345027204",
@@ -1498,7 +1852,7 @@
      "src": "text"
     },
     "zustand": {
-     "v": "wieneu",
+     "v": "4",
      "src": "text"
     },
     "netzteil": {
@@ -1553,1062 +1907,41 @@
      "at": "2026-12-02T21:15:00+01:00",
      "online": true,
      "price": 472
-    }
-   ]
-  },
-  {
-   "id": "3528142682",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-multieffektgeraet-ovp-kein-neural-dsp-quad-cortex/3528142682-74-1362",
-   "title": "Line 6 HX Stomp Multieffektgerät OVP kein Neural DSP Quad Cortex",
-   "price": 425,
-   "priceType": "vb",
-   "place": "33154 Salzkotten",
-   "postedAt": "2026-10-01",
-   "kaCondition": "Sehr Gut",
-   "shipping": "versand",
-   "shippingNote": "Versand ab 6,19 €, Testen und Abholung möglich",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "2015-03-24",
-   "sellerBadges": [
-    "TOP Zufriedenheit",
-    "Sehr freundlich",
-    "Besonders zuverlässig"
-   ],
-   "summary": "Neuwertig, nur zum Proben genutzt, OVP und kompletter Lieferumfang, ohne Garantie. Gummifüße durch Anti-Rutsch-Pads ersetzt.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "wieneu",
-     "src": "text"
-    },
-    "ovp": {
-     "v": "ja",
-     "src": "text"
-    },
-    "garantie": {
-     "v": "nein",
-     "src": "text"
-    }
-   },
-   "sellerAds": 4,
-   "photos": 3,
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3527415294",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line6-hx-stomp-xl/3527415294-74-5468",
-   "title": "Line6 HX Stomp XL",
-   "price": 500,
-   "priceType": "fest",
-   "place": "67655 Kaiserslautern",
-   "postedAt": "2026-09-30",
-   "kaCondition": "Sehr Gut",
-   "shipping": "versand",
-   "shippingNote": "Versand ab 7,69 €, Abholung bevorzugt",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "2011-02-14",
-   "sellerBadges": [
-    "TOP Zufriedenheit",
-    "Besonders zuverlässig"
-   ],
-   "summary": "XL, im Februar 2026 als Backup gekauft, kaum genutzt, nie live. Mit Originalnetzteil und OVP.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "xl",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "wieneu",
-     "src": "text"
-    },
-    "netzteil": {
-     "v": "ja",
-     "src": "text"
-    },
-    "ovp": {
-     "v": "ja",
-     "src": "text"
-    },
-    "kaufjahr": {
-     "v": "2026",
-     "src": "text"
-    }
-   },
-   "photos": 11,
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3524300062",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-sehr-guter-zustand-ovp-netzteil/3524300062-74-6418",
-   "title": "Line 6 HX Stomp – sehr guter Zustand – OVP + Netzteil",
-   "price": 449,
-   "priceType": "vb",
-   "place": "80538 München Schwabing-Freimann",
-   "postedAt": "2026-09-27",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 02.10. bekannt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "wieneu",
-     "src": "text"
-    },
-    "netzteil": {
-     "v": "ja",
-     "src": "text"
-    },
-    "ovp": {
-     "v": "ja",
-     "src": "text"
-    }
-   },
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3522790628",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-multi-effekt-prozessor-mit-netzteil/3522790628-74-6587",
-   "title": "Line 6 HX Stomp Multi-Effekt-Prozessor mit Netzteil",
-   "price": 449,
-   "priceType": "vb",
-   "place": "91171 Greding",
-   "postedAt": "2026-09-25",
-   "kaCondition": "",
-   "shipping": "versand",
-   "shippingNote": "Versand ab 1,99 €",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "2018-02-01",
-   "sellerBadges": [],
-   "summary": "Sehr gepflegt, kaum Gebrauchsspuren, mit Netzteil und OVP, ohne Garantie und Rücknahme.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "wieneu",
-     "src": "text"
-    },
-    "netzteil": {
-     "v": "ja",
-     "src": "text"
-    },
-    "ovp": {
-     "v": "ja",
-     "src": "text"
-    },
-    "garantie": {
-     "v": "nein",
-     "src": "text"
-    }
-   },
-   "sellerAds": 9,
-   "photos": 3,
-   "prices": [
-    {
-     "price": 459,
-     "at": "2026-09-25T12:00:00+02:00",
-     "note": "gesehen am 02.10."
     },
     {
-     "price": 449,
-     "at": "2026-10-03T12:00:00+02:00",
-     "note": "letzter Preis, geändert nach dem 02.10."
+     "at": "2026-12-03T17:45:00+01:00",
+     "online": true,
+     "price": 472
     }
    ],
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3522205725",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-ocd-duo-footswitch-faceshield-top-zustand/3522205725-74-1154",
-   "title": "Line 6 HX Stomp + OCD Duo+ Footswitch + FaceShield | TOP Zustand",
-   "price": 435,
-   "priceType": "vb",
-   "place": "50189 Elsdorf",
-   "postedAt": "2026-09-24",
-   "kaCondition": "Sehr Gut",
-   "shipping": "versand",
-   "shippingNote": "Versand ab 7,69 €",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "2015-03-10",
-   "sellerBadges": [
-    "TOP Zufriedenheit",
-    "Sehr freundlich",
-    "Besonders zuverlässig"
-   ],
-   "summary": "Mit OCD Duo+ Fußschalter, FaceShield und OVP, nur als Backup genutzt, minimale Gebrauchsspuren, funktioniert einwandfrei.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "gut",
-     "src": "text"
-    },
-    "ovp": {
-     "v": "ja",
-     "src": "text"
-    },
-    "funktion": {
-     "v": "ja",
-     "src": "text"
-    },
-    "zubehoer": {
-     "v": [
-      "fussschalter",
-      "sonstiges"
-     ],
-     "src": "text"
-    }
-   },
-   "sellerAds": 4,
-   "photos": 2,
-   "prices": [
-    {
-     "price": 589,
-     "at": "2026-09-24T12:00:00+02:00",
-     "note": "gesehen am 02.10."
-    },
-    {
-     "price": 435,
-     "at": "2026-10-03T12:00:00+02:00",
-     "note": "letzter Preis, geändert nach dem 02.10."
-    }
-   ],
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3515721791",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-xl-neuwertig-inkl-originalzubehoer/3515721791-74-1697",
-   "title": "Line 6 HX Stomp XL – inkl. Originalzubehör, kommerz. Presets",
-   "price": 485,
-   "priceType": "fest",
-   "place": "53773 Hennef (Sieg)",
-   "postedAt": "2026-09-17",
-   "kaCondition": "Sehr Gut",
-   "shipping": "versand",
-   "shippingNote": "Versand ab 7,69 €, Abholung bevorzugt",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "2011-07-24",
-   "sellerBadges": [
-    "Besonders freundlich",
-    "Besonders zuverlässig"
-   ],
-   "summary": "XL, nur zu Hause benutzt, technisch einwandfrei, leichte Gebrauchsspuren. Mit Netzteil, USB-Kabel, OVP und Presets, ohne Garantie. 3M Dual Lock auf der Unterseite, entfernbar. Vorgänger vom selben Ort: 539 € VB Anfang September.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "xl",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "gut",
-     "src": "text"
-    },
-    "netzteil": {
-     "v": "ja",
-     "src": "text"
-    },
-    "usb": {
-     "v": "ja",
-     "src": "text"
-    },
-    "ovp": {
-     "v": "ja",
-     "src": "text"
-    },
-    "garantie": {
-     "v": "nein",
-     "src": "text"
-    },
-    "funktion": {
-     "v": "ja",
-     "src": "text"
-    },
-    "klett": {
-     "v": "ja",
-     "src": "text"
-    },
-    "zubehoer": {
-     "v": [
-      "kabel",
-      "sonstiges"
-     ],
-     "src": "text"
-    }
-   },
-   "sellerAds": 7,
-   "photos": 9,
-   "prices": [
-    {
-     "price": 480,
-     "at": "2026-09-17T12:00:00+02:00",
-     "note": "gesehen am 02.10."
-    },
-    {
-     "price": 485,
-     "at": "2026-10-03T12:00:00+02:00",
-     "note": "letzter Preis, geändert nach dem 02.10."
-    }
-   ],
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3514517543",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line6-hx-stomp-helix-/3514517543-74-7659",
-   "title": "Line6 HX Stomp (helix)",
-   "price": 420,
-   "priceType": "",
-   "place": "93047 Regensburg",
-   "postedAt": "2026-09-16",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 02.10. bekannt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    }
-   },
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3511673906",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3511673906-74-5373",
-   "title": "Line 6 HX Stomp",
-   "price": 400,
-   "priceType": "vb",
-   "place": "67433 Neustadt an der Weinstraße",
-   "postedAt": "2026-09-13",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 02.10. bekannt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    }
-   },
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3508753856",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3508753856-74-5757",
-   "title": "Line 6 HX Stomp",
-   "price": 340,
-   "priceType": "vb",
-   "place": "Pfreimd",
-   "postedAt": "2026-09-08",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 09.09. bekannt; Titel gekürzt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    }
-   },
-   "postedApprox": true,
-   "status": "archiv",
-   "lastSeenAt": "2026-09-09T12:00:00+02:00",
-   "removedAt": "2026-10-02T12:00:00+02:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3506678079",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3506678079-74-9365",
-   "title": "Line 6 HX Stomp, unbenutzt, mit OVP",
-   "price": 530,
-   "priceType": "vb",
-   "place": "Freiburg",
-   "postedAt": "2026-09-08",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Laut Trefferliste vom 09.09. unbenutzt, mit OVP, gekauft 01/2026 bei Thomann. Titel gekürzt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "neu",
-     "src": "text"
-    },
-    "ovp": {
-     "v": "ja",
-     "src": "text"
-    },
-    "kaufjahr": {
-     "v": "2026",
-     "src": "text"
-    }
-   },
-   "postedApprox": true,
-   "status": "archiv",
-   "lastSeenAt": "2026-09-09T12:00:00+02:00",
-   "removedAt": "2026-10-02T12:00:00+02:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3505928178",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-xl-neuwertig-inkl-originalzubehoer/3505928178-74-1697",
-   "title": "Line 6 HX Stomp XL – neuwertig – inkl. Originalzubehör",
-   "price": 539,
-   "priceType": "vb",
-   "place": "53773 Hennef (Sieg)",
-   "postedAt": "2026-09-07",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Am 09.09. in der Trefferliste. Am 17.09. erschien vom selben Ort ein neues Inserat mit gleichem Titel für 480 €; dieses hier war danach weg.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "xl",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "wieneu",
-     "src": "text"
-    }
-   },
-   "postedApprox": true,
-   "status": "archiv",
-   "lastSeenAt": "2026-09-09T12:00:00+02:00",
-   "removedAt": "2026-09-17T12:00:00+02:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3505449085",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3505449085-74-984",
-   "title": "Line 6 HX Stomp XL",
-   "price": 450,
-   "priceType": "vb",
-   "place": "Köln",
-   "postedAt": "2026-09-06",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 09.09. bekannt; Titel gekürzt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "xl",
-     "src": "text"
-    }
-   },
-   "status": "archiv",
-   "lastSeenAt": "2026-09-09T12:00:00+02:00",
-   "removedAt": "2026-10-02T12:00:00+02:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3505322416",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3505322416-74-3129",
-   "title": "Line 6 HX Stomp XL + IR-Packs",
-   "price": 480,
-   "priceType": "",
-   "place": "Lotte",
-   "postedAt": "2026-09-06",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 09.09. bekannt; Titel gekürzt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "xl",
-     "src": "text"
-    },
-    "zubehoer": {
-     "v": [
-      "sonstiges"
-     ],
-     "src": "text"
-    }
-   },
-   "status": "archiv",
-   "lastSeenAt": "2026-09-09T12:00:00+02:00",
-   "removedAt": "2026-10-02T12:00:00+02:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3504937968",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-helix-native-plugin-myvolts-power-cable/3504937968-74-3478",
-   "title": "Line 6 HX Stomp+ Helix Native Plugin + MyVolts Power Cable",
-   "price": 550,
-   "priceType": "vb",
-   "place": "13086 Berlin-Weißensee",
-   "postedAt": "2026-09-06",
-   "kaCondition": "Sehr Gut",
-   "shipping": "versand",
-   "shippingNote": "Versand ab 1,99 € laut Anzeige, im Text plus 8 €",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "2023-11-17",
-   "sellerBadges": [],
-   "summary": "Paket: HX Stomp 435 €, Lizenz für Helix Native 100 €, MyVolts-Stromkabel 15 €, auch einzeln. Selten benutzt, ohne Garantie. Zahlung per PayPal Freunde oder bar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "wieneu",
-     "src": "text"
-    },
-    "garantie": {
-     "v": "nein",
-     "src": "text"
-    },
-    "zubehoer": {
-     "v": [
-      "kabel",
-      "sonstiges"
-     ],
-     "src": "text"
-    }
-   },
-   "sellerAds": 2,
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3501766349",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-limited-edition-blue/3501766349-74-5326",
-   "title": "Line 6 HX Stomp Limited Edition Blue",
-   "price": 540,
-   "priceType": "fest",
-   "place": "55116 Mainz",
-   "postedAt": "2026-09-02",
-   "kaCondition": "Neu",
-   "shipping": "versand",
-   "shippingNote": "Versand ab 1,99 €",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "2015-01-03",
-   "sellerBadges": [],
-   "summary": "Limited Edition in Blau, laut Anzeige neu, laut Text nur im Homestudio genutzt.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "limited",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "wieneu",
-     "src": "text"
-    }
-   },
-   "photos": 4,
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3500304698",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3500304698-74-17009",
-   "title": "Line 6 HX Stomp XL",
-   "price": 350,
-   "priceType": "",
-   "place": "Köln-Kalk",
-   "postedAt": "2026-08-31",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 09.09. bekannt; Titel gekürzt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "xl",
-     "src": "text"
-    }
-   },
-   "status": "archiv",
-   "lastSeenAt": "2026-09-09T12:00:00+02:00",
-   "removedAt": "2026-10-02T12:00:00+02:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3497098251",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3497098251-74-16822",
-   "title": "Line 6 HX Stomp inkl. OVP",
-   "price": 450,
-   "priceType": "vb",
-   "place": "Donzdorf",
-   "postedAt": "2026-08-28",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 09.09. bekannt; Titel gekürzt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    },
-    "ovp": {
-     "v": "ja",
-     "src": "text"
-    }
-   },
-   "status": "archiv",
-   "lastSeenAt": "2026-09-09T12:00:00+02:00",
-   "removedAt": "2026-10-02T12:00:00+02:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3496404870",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3496404870-74-3435",
-   "title": "Line 6 HX Stomp XL, neu, mit OVP",
-   "price": 580,
-   "priceType": "",
-   "place": "Berlin-Spandau",
-   "postedAt": "2026-08-27",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 09.09. bekannt; Titel gekürzt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "xl",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "neu",
-     "src": "text"
-    },
-    "ovp": {
-     "v": "ja",
-     "src": "text"
-    }
-   },
-   "status": "archiv",
-   "lastSeenAt": "2026-09-09T12:00:00+02:00",
-   "removedAt": "2026-10-02T12:00:00+02:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3494340626",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-xl-multieffektgeraet/3494340626-74-18648",
-   "title": "Line 6 HX Stomp XL Multieffektgerät",
-   "price": 425,
-   "priceType": "vb",
-   "place": "25770 Hemmingstedt",
-   "postedAt": "2026-08-25",
-   "kaCondition": "Sehr Gut",
-   "shipping": "versand",
-   "shippingNote": "Versand ab 1,99 €",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "XL ohne nennenswerte Gebrauchsspuren, Schutzfolie drauf.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "xl",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "wieneu",
-     "src": "text"
-    }
-   },
-   "sellerAds": 3,
-   "prices": [
-    {
-     "price": 490,
-     "at": "2026-08-25T12:00:00+02:00",
-     "note": "gesehen am 09.09."
-    },
-    {
-     "price": 425,
-     "at": "2026-10-02T12:00:00+02:00",
-     "note": "gesehen"
-    }
-   ],
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3493047288",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3493047288-74-4921",
-   "title": "Line 6 HX Stomp",
-   "price": 450,
-   "priceType": "",
-   "place": "Taunusstein",
-   "postedAt": "2026-08-23",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 09.09. bekannt; Titel gekürzt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    }
-   },
-   "status": "archiv",
-   "lastSeenAt": "2026-09-09T12:00:00+02:00",
-   "removedAt": "2026-10-02T12:00:00+02:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3492279094",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3492279094-74-19737",
-   "title": "Line 6 HX Stomp",
-   "price": 450,
-   "priceType": "vb",
-   "place": "54413 Geisfeld",
-   "postedAt": "2026-08-23",
-   "kaCondition": "Sehr Gut",
-   "shipping": "versand",
-   "shippingNote": "Versand ab 7,69 €",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "2012-02-01",
-   "sellerBadges": [],
-   "summary": "Guter Zustand, funktioniert, mit Netzteil und OVP, ohne Garantie.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "gut",
-     "src": "text"
-    },
-    "netzteil": {
-     "v": "ja",
-     "src": "text"
-    },
-    "ovp": {
-     "v": "ja",
-     "src": "text"
-    },
-    "garantie": {
-     "v": "nein",
-     "src": "text"
-    },
-    "funktion": {
-     "v": "ja",
-     "src": "text"
-    }
-   },
-   "photos": 3,
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3490999083",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-sehr-guter-zustand-voll-funktionsfaehig/3490999083-74-17009",
-   "title": "Line 6 HX Stomp – sehr guter Zustand / voll funktionsfähig",
-   "price": 420,
-   "priceType": "vb",
-   "place": "51103 Köln-Kalk",
-   "postedAt": "2026-08-21",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus den Trefferlisten vom 09.09. und 02.10. bekannt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "wieneu",
-     "src": "text"
-    },
-    "funktion": {
-     "v": "ja",
-     "src": "text"
-    }
-   },
-   "prices": [
-    {
-     "price": 490,
-     "at": "2026-08-21T12:00:00+02:00",
-     "note": "laut Anzeige vorher"
-    },
-    {
-     "price": 420,
-     "at": "2026-10-02T12:00:00+02:00",
-     "note": "gesehen, Datum der Senkung unbekannt"
-    }
-   ],
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3489000568",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3489000568-74-6333",
-   "title": "Line 6 HX Stomp Limited Edition Purple",
-   "price": 450,
-   "priceType": "",
-   "place": "Planegg",
-   "postedAt": "2026-08-19",
-   "kaCondition": "",
-   "shipping": "",
-   "shippingNote": "",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "",
-   "sellerBadges": [],
-   "summary": "Nur aus der Trefferliste vom 09.09. bekannt; Titel gekürzt, die Anzeige selbst ist nicht mehr abrufbar.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "limited",
-     "src": "text"
-    }
-   },
-   "status": "archiv",
-   "lastSeenAt": "2026-09-09T12:00:00+02:00",
-   "removedAt": "2026-10-02T12:00:00+02:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "3486765725",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-multi-effektprozessor/3486765725-74-2550",
-   "title": "Line 6 HX Stomp Multi-Effektprozessor",
-   "price": 400,
-   "priceType": "vb",
-   "place": "31749 Auetal",
-   "postedAt": "2026-08-17",
-   "kaCondition": "",
-   "shipping": "versand",
-   "shippingNote": "Versand ab 7,69 €",
-   "securePay": "",
-   "sellerType": "privat",
-   "sellerSince": "2026-08-03",
-   "sellerBadges": [],
-   "summary": "Gebraucht und funktionsfähig, Lieferumfang nicht genannt. Verkäuferkonto erst zwei Wochen vor dem Inserat angelegt, keine Auszeichnungen.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "standard",
-     "src": "text"
-    },
-    "funktion": {
-     "v": "ja",
-     "src": "text"
-    }
-   },
-   "photos": 2,
-   "status": "archiv",
-   "lastSeenAt": "2026-10-02T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
-  },
-  {
-   "id": "2812904703",
-   "productId": "line6-hx-stomp",
-   "url": "https://www.kleinanzeigen.de/s-anzeige/line6-hx-stomp-xl-multieffekt-pedal-neu-/2812904703-74-1925",
-   "title": "Line6 HX Stomp XL Multieffekt Pedal NEU!",
-   "price": 649,
-   "priceType": "fest",
-   "place": "52062 Aachen-Mitte",
-   "postedAt": "2024-07-22",
-   "kaCondition": "Neu",
-   "shipping": "versand",
-   "shippingNote": "Versand in Deutschland im Preis enthalten",
-   "securePay": "",
-   "sellerType": "gewerblich",
-   "sellerSince": "2017-06-08",
-   "sellerBadges": [
-    "TOP Zufriedenheit",
-    "Freundlich",
-    "Besonders zuverlässig"
-   ],
-   "summary": "Händler, Neuware mit Netzteil, Anspielen im Laden möglich. Dauerinserat: Das Datum wurde monatlich erneuert (03.09., 03.10.), die Anzeigennummer stammt etwa aus Sommer 2024.",
-   "capturedAt": "2026-12-02T21:15:00+01:00",
-   "criteria": {
-    "variante": {
-     "v": "xl",
-     "src": "text"
-    },
-    "zustand": {
-     "v": "neu",
-     "src": "text"
-    },
-    "netzteil": {
-     "v": "ja",
-     "src": "text"
-    }
-   },
-   "postedApprox": true,
-   "photos": 3,
-   "status": "archiv",
-   "lastSeenAt": "2026-10-03T12:00:00+02:00",
-   "removedAt": "2026-12-02T21:15:00+01:00",
-   "removedApprox": true,
-   "removedReason": "weg"
+   "rev": 2
   }
+ ],
+ "drop": [
+  "2812904703",
+  "3486765725",
+  "3489000568",
+  "3490999083",
+  "3492279094",
+  "3493047288",
+  "3494340626",
+  "3496404870",
+  "3497098251",
+  "3500304698",
+  "3501766349",
+  "3504937968",
+  "3505322416",
+  "3505449085",
+  "3505928178",
+  "3506678079",
+  "3508753856",
+  "3511673906",
+  "3514517543",
+  "3515721791",
+  "3522205725",
+  "3522790628",
+  "3524300062",
+  "3527415294",
+  "3528142682"
  ]
 }

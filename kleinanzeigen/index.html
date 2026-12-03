@@ -109,7 +109,7 @@
     .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .tile { background: var(--card); border-radius: 20px; padding: 15px 16px; }
     .tile span { display: block; color: var(--muted); font-size: 13px; }
-    .tile b { display: block; font-size: 28px; letter-spacing: -.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .tile b { display: block; font-size: 26px; letter-spacing: -.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .tile small { display: block; color: var(--faint); font-size: 12px; margin-top: 2px; }
 
     .chead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
@@ -195,6 +195,8 @@
     .trow { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--card2); font-size: 14px; width: 100%; text-align: left; }
     .trow:first-of-type { border-top: 0; }
     .trow em { font-style: normal; color: var(--muted); font-size: 12.5px; display: block; }
+    .trow .one { min-width: 0; }
+    .trow .one i, .trow .one em { font-style: normal; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .trow .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
     details.card > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 500; }
     details.card > summary::-webkit-details-marker { display: none; }
@@ -253,6 +255,87 @@
     details.fold > summary::after { content: "anzeigen"; color: var(--muted); font-size: 12.5px; margin-top: 12px; }
     details.fold[open] > summary::after { content: "ausblenden"; }
 
+    /* ── Hub ───────────────────────────────────────────── */
+    .hero-num { font-size: 54px; line-height: 1; font-weight: 700; letter-spacing: -.045em; margin: 6px 0 6px; }
+    .hero-sub { color: var(--muted); font-size: 13.5px; }
+    .five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 14px; }
+    .five span { display: block; color: var(--faint); font-size: 11px; }
+    .five b { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .five div:nth-child(3) span { color: var(--ink); }
+    .pill.plain { background: var(--card2); color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 12px; margin-top: 12px; }
+    .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; background: var(--c); }
+    .note { color: var(--faint); font-size: 12px; margin: 10px 0 0; }
+    /* Span as a thin line, the middle half as a bar, the median as a white tick */
+    .rng { position: relative; height: 18px; }
+    .rng::before { content: ""; position: absolute; left: 0; right: 0; top: 8.5px; height: 1px; background: var(--card2); }
+    .rng i { position: absolute; display: block; }
+    .rng .w { top: 8px; height: 2px; background: #5a5a62; border-radius: 2px; }
+    .rng .b { top: 4px; height: 10px; border-radius: 4px; background: var(--green); }
+    .rng .m { top: 0; width: 2px; height: 18px; margin-left: -1px; background: #fff; border-radius: 2px; box-shadow: 0 0 0 2px var(--card); }
+    .rng .d { top: 5px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 2px var(--card); }
+    .rng.big { height: 30px; margin: 0 1px; }
+    .rng.big::before { top: 14.5px; }
+    .rng.big .w { top: 14px; } .rng.big .b { top: 8px; height: 14px; border-radius: 5px; } .rng.big .m { height: 30px; } .rng.big .d { top: 11px; }
+    .rng .np { top: 6px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--muted); border-radius: 2px; }
+    .rng .np::after { content: "neu"; position: absolute; right: -1px; top: -17px; font-size: 10.5px; color: var(--muted); }
+    .mrow { display: grid; grid-template-columns: minmax(0, 38%) 1fr 58px; gap: 10px; align-items: center; padding: 7px 0; font-size: 13.5px; }
+    .mrow.w3 { grid-template-columns: minmax(0, 36%) 1fr 76px; }
+    .mrow > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mrow small { color: var(--faint); margin-left: 6px; font-size: 12px; }
+    .mrow .v { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+    .mbar { height: 8px; display: flex; gap: 2px; }
+    .mbar i { display: block; height: 100%; border-radius: 999px; background: var(--c, var(--green)); min-width: 3px; }
+    .lrow { display: block; width: 100%; text-align: left; padding: 12px 0; border-top: 1px solid var(--card2); }
+    .lrow:first-of-type { border-top: 0; }
+    .lrow .l1 { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; }
+    .lrow .l1 i { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .lrow .l1 b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .lrow .l2 { display: block; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .drow { display: block; width: 100%; text-align: left; padding: 10px 0; border-top: 1px solid var(--card2); }
+    .drow:first-of-type { border-top: 0; }
+    .drow .t { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
+    .drow .t > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .drow .t b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .drow em { font-style: normal; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+    .dumb { position: relative; display: block; height: 14px; margin: 7px 5px 5px; }
+    .dumb i { position: absolute; display: block; }
+    .dumb .l { top: 6px; height: 2px; background: #5a5a62; }
+    .dumb .a, .dumb .z { top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card); }
+    .dumb .a { background: #6f6f77; }
+    .dumb .z { background: var(--green); }
+    details.more > summary { list-style: none; cursor: pointer; color: var(--muted); font-size: 13px; padding: 10px 0 2px; border-top: 1px solid var(--card2); }
+    details.more > summary::-webkit-details-marker { display: none; }
+    details.more[open] > summary { display: none; }
+    details.more[open] { border-top: 1px solid var(--card2); }
+    [data-tip]:focus { outline: none; }
+    [data-tip]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 6px; }
+    #tip {
+      position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; max-width: 230px;
+      background: #fff; color: #0b0b0c; font-size: 12.5px; line-height: 1.35; padding: 7px 11px; border-radius: 11px;
+      white-space: pre-line; opacity: 0; transition: opacity 120ms ease;
+    }
+    #tip.on { opacity: 1; }
+    #tip b { display: block; font-size: 13.5px; }
+
+    /* ── Punkte ────────────────────────────────────────── */
+    .lv-now { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .scale { display: flex; gap: 6px; margin-top: 10px; }
+    .scale button {
+      flex: 1; height: 44px; border-radius: 13px; background: var(--card2); color: var(--muted); font-size: 17px; font-weight: 600;
+      transition: transform 140ms var(--ease-out), background-color 140ms ease, color 140ms ease;
+    }
+    .scale button:active { transform: scale(.96); }
+    .scale button.on { background: #fff; color: #0b0b0c; }
+    .lvl { display: grid; gap: 8px; margin-top: 12px; }
+    .lvl > div { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 13px; color: var(--muted); }
+    .lvl > div > b { color: var(--faint); font-variant-numeric: tabular-nums; }
+    .lvl span b { color: var(--ink); font-weight: 600; }
+    .lvl > div.on, .lvl > div.on > b { color: var(--ink); }
+    .lvl-rule { color: var(--faint); font-size: 12.5px; margin: 10px 0 0; }
+    .lvl-rule b { color: var(--muted); font-weight: 500; }
+    .lv-toggle { color: var(--muted); font-size: 12.5px; margin-top: 10px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--card3); }
+
     #toast {
       position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 26px); z-index: 60;
       transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
@@ -268,7 +351,7 @@
     @media (prefers-reduced-motion: reduce) {
       .sheet, #sheet-root.open .sheet { transition: opacity 160ms ease; transform: none; opacity: 0; }
       #sheet-root.open .sheet { opacity: 1; }
-      .pressable:active, .btn:active, .chip:active, .iconbtn:active { transform: none; }
+      .pressable:active, .btn:active, .chip:active, .iconbtn:active, .scale button:active { transform: none; }
       #toast { transition: opacity 160ms ease; transform: translate(-50%, 0); }
     }
   </style>
@@ -277,6 +360,7 @@
 <div id="app"></div>
 <div id="sheet-root"></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="tip" role="tooltip"></div>
 
 <script>
 (() => {
@@ -285,7 +369,8 @@
 // ── Produkte ───────────────────────────────────────────────────────────────
 // Jedes Produkt bringt seine eigenen Kriterien mit. Analyse, Formular und
 // Karten lesen nur dieses Schema, ein weiteres Produkt ist ein weiterer Eintrag.
-// tri = ja / nein / unbekannt, select = eine Auswahl, multi = mehrere.
+// tri = ja / nein / unbekannt, select = eine Auswahl, multi = mehrere,
+// scale = Punkte; jede Stufe sagt, wann sie vergeben wird (höchste zuerst).
 const PRODUCTS = [{
   id: 'line6-hx-stomp',
   name: 'Line 6 HX Stomp',
@@ -293,9 +378,27 @@ const PRODUCTS = [{
   category: 'Musik',
   feed: 'erfasst/line6-hx-stomp.json',
   search: 'https://www.kleinanzeigen.de/s-line6-hx-stomp/k0',
+  split: 'variante',
+  newPrice: { standard: { price: 599, src: 'Thomann', at: '2026-12-02' } },
   criteria: [
     { key: 'variante', label: 'Variante', type: 'select', options: [['standard', 'Standard'], ['limited', 'Limited Edition'], ['xl', 'XL']] },
-    { key: 'zustand', label: 'Zustand', type: 'select', options: [['neu', 'Neu'], ['wieneu', 'Wie neu'], ['gut', 'Gut'], ['spuren', 'Gebrauchsspuren'], ['defekt', 'Defekt']] },
+    { key: 'zustand', label: 'Zustand', type: 'scale', legacy: { neu: '5', wieneu: '4', gut: '3', spuren: '2', defekt: '1' },
+      rule: 'Bewertet wird nur das Gerät, nicht das Zubehör. Es zählt, was Fotos und Text zeigen. Im Zweifel die niedrigere Stufe.',
+      levels: [
+        ['5', 'Neu', 'Unbenutzt oder nur ausgepackt und getestet. Keine einzige Spur, Schutzfolie oder Originalverpackung ist da.'],
+        ['4', 'Wie neu', 'Benutzt, aber auf den Fotos ist keine Spur zu finden. Alles funktioniert.'],
+        ['3', 'Gut', 'Leichte Spuren: feine Kratzer, Klett oder Klettreste, leicht abgegriffene Schalter. Keine Macke, alles funktioniert.'],
+        ['2', 'Gebraucht', 'Deutliche Spuren: Lackabplatzer, Delle, Kratzer im Display, fehlende Knopfkappe. Alles funktioniert.'],
+        ['1', 'Mangel', 'Etwas funktioniert nicht oder fällt zeitweise aus: Display, Schalter, Buchse oder Regler. Auch bei „an Bastler“.'],
+      ] },
+    { key: 'vertrauen', label: 'Vertrauen', type: 'scale', facts: true,
+      rule: 'Warnzeichen sind: Konto jünger als 6 Monate · gar keine Auszeichnung · keine eigenen Fotos · Text passt nicht zu Titel oder Fotos · Preis klar unter allen vergleichbaren Inseraten. Als hartes Warnzeichen zählt: Zahlung nur ohne Käuferschutz oder Kontakt nur außerhalb von Kleinanzeigen.',
+      levels: [
+        ['4', 'Hoch', 'Kein Warnzeichen. Dazu ist das Konto älter als 2 Jahre und hat eine Zufriedenheits-Auszeichnung.'],
+        ['3', 'Solide', 'Kein Warnzeichen, aber das Konto ist jünger als 2 Jahre oder hat keine Zufriedenheits-Auszeichnung.'],
+        ['2', 'Unsicher', 'Genau ein Warnzeichen.'],
+        ['1', 'Finger weg', 'Zwei oder mehr Warnzeichen, oder ein hartes.'],
+      ] },
     { key: 'netzteil', label: 'Original-Netzteil dabei', short: 'Netzteil', type: 'tri' },
     { key: 'usb', label: 'USB-Kabel dabei', short: 'USB-Kabel', type: 'tri' },
     { key: 'ovp', label: 'Originalverpackung', short: 'OVP', type: 'tri' },
@@ -321,6 +424,7 @@ const ymd = d => { const x = new Date(d); return `${x.getFullYear()}-${pad2(x.ge
 const sod = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
 const dayDiff = (a, b) => Math.max(0, Math.round((sod(b) - sod(a)) / 864e5));
 const nf = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
 const eur = n => (n == null || n === '' || isNaN(n)) ? '–' : nf.format(Math.round(n)) + ' €';
 const dDate = s => s ? new Date(s).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }) : '–';
 const dShort = s => s ? new Date(s).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : '–';
@@ -355,10 +459,15 @@ function load() {
   if (!d || !Array.isArray(d.ads)) d = { ads: [] };
   return normalize(d);
 }
+// A criterion that changed its values names the old ones in "legacy"
+function upgradeCrit(p, crit) {
+  if (p && crit) for (const c of p.criteria) if (c.legacy && crit[c.key] && c.legacy[crit[c.key].v]) crit[c.key].v = c.legacy[crit[c.key].v];
+  return crit;
+}
 function normalize(d) {
   d.dismissed = d.dismissed || []; d.pasted = d.pasted || []; d.an = d.an || {}; d.ui = d.ui || {};
   d.ads.forEach(a => {
-    a.criteria = a.criteria || {}; a.log = a.log || []; a.status = a.status || 'online';
+    a.criteria = upgradeCrit(P(a.productId), a.criteria || {}); a.log = a.log || []; a.status = a.status || 'online';
     if (!Array.isArray(a.prices) || !a.prices.length) a.prices = [{ price: a.price, at: a.postedAt || a.createdAt || nowIso(), by: 'ich' }];
   });
   return d;
@@ -391,12 +500,12 @@ function setPrice(a, price, at, by, note) {
   a.price = price; a.updatedAt = nowIso();
   addLog(a, price < old ? 'preis-runter' : 'preis-hoch', `Preis ${eur(old)} → ${eur(price)}`, at);
 }
-// One point per day: how many were online and their median price that day
-function timeline(pid, maxDays) {
-  const ads = adsOf(pid);
+// One point per day since the first look at the market: how many were online and their median price.
+// Earlier days are left out: what had already gone by then, and when prices fell before, is unknown.
+function timeline(ads, maxDays) {
   if (!ads.length) return [];
   const t0 = sod(new Date());
-  const first = new Date(Math.min(...ads.map(a => sod(startOf(a)).getTime())));
+  const first = new Date(Math.min(...ads.map(a => sod(a.capturedAt || a.createdAt).getTime())));
   const from = new Date(Math.max(first.getTime(), t0.getTime() - (maxDays - 1) * 864e5));
   const out = [];
   for (const d = sod(from); d <= t0; d.setDate(d.getDate() + 1)) {
@@ -413,10 +522,11 @@ function critLabel(a, c) {
   const v = critVal(a, c);
   if (c.type === 'tri') return v === 'ja' ? 'Ja' : v === 'nein' ? 'Nein' : 'Unbekannt';
   if (c.type === 'select') return (c.options.find(o => o[0] === v) || [, 'Unbekannt'])[1];
+  if (c.type === 'scale') { const l = c.levels.find(l => l[0] === v); return l ? `${l[0]} · ${l[1]}` : 'Unbekannt'; }
   if (c.type === 'multi') return v && v.length ? 'Mit Zubehör' : 'Ohne Angabe';
   return v ? String(v) : 'Unbekannt';
 }
-const judged = p => p.criteria.filter(c => c.type === 'tri' || c.type === 'select');
+const judged = p => p.criteria.filter(c => c.type === 'tri' || c.type === 'select' || c.type === 'scale');
 const openCount = (p, a) => judged(p).filter(c => !critVal(a, c)).length;
 // Everything the analysis can group and filter by
 function fieldsFor(p) {
@@ -432,9 +542,10 @@ function fieldsFor(p) {
 // Claude schreibt die Angaben von Kleinanzeigen in erfasst/<produkt>.json.
 // Was dort neu ist, landet im Tab „Erfassen“; spätere Abrufe („checks“)
 // tragen Preisänderungen ein und melden, wenn ein Inserat nicht mehr online ist.
-// Ein Eintrag kann bekannte frühere Preise mitbringen („prices“) und schon als
-// verschwunden markiert sein (status „archiv“ mit lastSeenAt = zuletzt online
-// gesehen, removedAt = erstmals nicht mehr gefunden, removedApprox = dazwischen).
+// Meldet ein Abruf ein Inserat als nicht mehr online, wandert es von selbst ins
+// Archiv, mit dem Zeitfenster zwischen letztem Treffer und diesem Abruf.
+// „drop“ nennt Einträge, die Claude zurückgezogen hat; „rev“ zeigt an, dass
+// Claude die Kriterien aus dem Anzeigentext neu gelesen hat.
 const feeds = {};
 async function loadFeed(p) {
   try {
@@ -442,6 +553,9 @@ async function loadFeed(p) {
     if (!r.ok) throw new Error(r.status);
     const j = await r.json();
     feeds[p.id] = { ads: Array.isArray(j.ads) ? j.ads : [], updatedAt: j.updatedAt, loadedAt: nowIso() };
+    const drop = new Set((j.drop || []).map(String)), before = db.ads.length;
+    db.ads = db.ads.filter(a => !(drop.has(a.id) && a.productId === p.id && a.capturedBy === 'claude' && a.status === 'archiv' && a.removedApprox));
+    if (db.ads.length !== before) save();
     applyChecks(p);
   } catch (e) {
     feeds[p.id] = { ...(feeds[p.id] || { ads: [] }), error: true };
@@ -452,12 +566,26 @@ function applyChecks(p) {
   let changed = false;
   for (const f of feeds[p.id].ads) {
     const a = adById(String(f.id));
-    if (!a || !Array.isArray(f.checks)) continue;
-    for (const c of [...f.checks].sort((x, y) => new Date(x.at) - new Date(y.at))) {
+    if (!a) continue;
+    // Criteria Claude read from the text follow a newer reading, unless you have judged them yourself
+    if ((f.rev || 0) > (a.feedRev || 0)) {
+      const fresh = upgradeCrit(p, JSON.parse(JSON.stringify(f.criteria || {})));
+      for (const k in fresh) if (fresh[k].src === 'text' && (!a.criteria[k] || a.criteria[k].src === 'text')) a.criteria[k] = fresh[k];
+      a.feedRev = f.rev; changed = true;
+    }
+    for (const c of [...(f.checks || [])].sort((x, y) => new Date(x.at) - new Date(y.at))) {
       if (a.feedApplied && new Date(c.at) <= new Date(a.feedApplied)) continue;
-      if (c.online === false) { if (a.status === 'online') a.feedOffline = c.at; }
-      else { a.lastSeenAt = c.at; delete a.feedOffline; if (c.price != null && c.price !== a.price) setPrice(a, c.price, c.at, 'claude'); }
-      a.feedApplied = c.at; changed = true;
+      if (c.online === false) {
+        if (a.status === 'online') {
+          addLog(a, 'archiv', a.lastSeenAt ? `Nicht mehr online, verschwunden zwischen ${dShort(a.lastSeenAt)} und ${dShort(c.at)}` : 'Nicht mehr online', c.at);
+          Object.assign(a, { status: 'archiv', removedAt: c.at, removedApprox: !!a.lastSeenAt, removedReason: 'weg', removedBy: 'claude', updatedAt: nowIso() });
+        }
+      } else {
+        if (a.status === 'archiv' && a.removedBy === 'claude') { Object.assign(a, { status: 'online', removedAt: null, removedApprox: false, removedReason: null, removedBy: null }); addLog(a, 'zurueck', 'Wieder online', c.at); }
+        a.lastSeenAt = c.at;
+        if (c.price != null && c.price !== a.price) setPrice(a, c.price, c.at, 'claude');
+      }
+      delete a.feedOffline; a.feedApplied = c.at; changed = true;
     }
   }
   if (changed) save();
@@ -477,29 +605,12 @@ function spark(vals) {
   const pts = vals.map((x, i) => x == null ? null : `${(i / (vals.length - 1) * 300).toFixed(1)} ${(38 - (x - lo) / (hi - lo) * 32).toFixed(1)}`).filter(Boolean);
   return `<svg class="spark" viewBox="0 0 300 44" preserveAspectRatio="none"><path d="M${pts.join('L')}" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
-// One bar per listing on a full-height track, median as a dashed line
-function chartBars(ads, med) {
-  const W = 320, H = 156, top = 22, n = ads.length;
-  const max = Math.max(...ads.map(a => a.price)) * 1.03 || 1;
-  const slot = Math.min(50, W / n), bw = Math.min(30, slot * .64), x0 = (W - slot * n) / 2, r = Math.min(8, bw / 2.4);
-  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preise der Inserate, die online sind">`;
-  ads.forEach((a, i) => {
-    const x = x0 + i * slot + (slot - bw) / 2, h = Math.max(8, a.price / max * (H - top));
-    s += `<g data-act="edit" data-id="${esc(a.id)}"><rect x="${x.toFixed(1)}" y="${top}" width="${bw.toFixed(1)}" height="${H - top}" rx="${r}" fill="#212124"/>`
-      + `<rect x="${x.toFixed(1)}" y="${(H - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${r}" fill="var(--green)"/>`
-      + (n <= 9 ? `<text x="${(x + bw / 2).toFixed(1)}" y="13" text-anchor="middle">${nf.format(a.price)}</text>` : '') + '</g>';
-  });
-  if (med != null && n > 1) {
-    const y = H - med / max * (H - top);
-    s += `<path d="M0 ${y.toFixed(1)}H${W}" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-dasharray="3 4"/>`;
-  }
-  return s + '</svg>';
-}
 function chartLine(pts) {
   const vals = pts.map(p => p.med).filter(v => v != null);
   if (vals.length < 2) return '<p class="empty">Der Verlauf entsteht mit den Tagen.</p>';
   const W = 320, H = 126, px = 4;
-  let lo = Math.min(...vals), hi = Math.max(...vals); if (lo === hi) { lo -= 10; hi += 10; }
+  const mid = (Math.min(...vals) + Math.max(...vals)) / 2;
+  const lo = Math.min(Math.min(...vals), Math.round(mid * .95)), hi = Math.max(Math.max(...vals), Math.round(mid * 1.05));
   const X = i => px + i / (pts.length - 1) * (W - 2 * px), Y = v => H - 8 - (v - lo) / (hi - lo) * (H - 28);
   const xy = pts.map((p, i) => p.med == null ? null : [X(i), Y(p.med)]).filter(Boolean);
   const line = xy.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L');
@@ -540,14 +651,15 @@ function viewHome() {
       const on = adsOf(p.id, 'online'), ib = inbox(p).length;
       return `<a class="card pressable" href="#/p/${p.id}/hub">
         <div class="prod-head"><div><div class="prod-cat">${esc(p.category)}</div><div class="prod-name">${esc(p.name)}</div><div class="prod-sub">${esc(p.sub)}</div></div>${ib ? `<span class="pill blue">${ib} neu</span>` : ''}</div>
-        <div class="kpis"><div><span>Online</span><b>${on.length}</b></div><div><span>Archiv</span><b>${adsOf(p.id, 'archiv').length}</b></div><div><span>Median</span><b>${eur(median(on.map(a => a.price)))}</b></div></div>
-        ${spark(timeline(p.id, 45).map(x => x.med))}</a>`;
+        <div class="kpis"><div><span>Online</span><b>${on.length}</b></div><div><span>Median</span><b>${eur(median(on.map(a => a.price)))}</b></div><div><span>Ab</span><b>${on.length ? eur(Math.min(...on.map(a => a.price))) : '–'}</b></div></div>
+        ${spark(timeline(on, 45).map(x => x.med))}</a>`;
     }).join('')}</section>
     <p class="hint">Weitere Produkte richten wir gemeinsam ein.</p></div>`;
 }
 
 function viewProduct(p, tab) {
-  const tabs = [['hub', 'Hub'], ['inserate', 'Inserate'], ['archiv', 'Archiv'], ['analyse', 'Analyse'], ['erfassen', 'Erfassen', inbox(p).length, 'blue']];
+  // The archive only gets a tab once something has left the market
+  const tabs = [['hub', 'Hub'], ['inserate', 'Inserate'], ...(tab === 'archiv' || adsOf(p.id, 'archiv').length ? [['archiv', 'Archiv']] : []), ['analyse', 'Analyse'], ['erfassen', 'Erfassen', inbox(p).length, 'blue']];
   const body = { hub: tabHub, inserate: tabInserate, archiv: tabArchiv, analyse: tabAnalyse, erfassen: tabErfassen }[tab](p);
   return `<div class="wrap">
     <header class="phead"><a class="iconbtn" href="#/" aria-label="Zurück zur Liste">${ICON.back}</a>
@@ -558,28 +670,202 @@ function viewProduct(p, tab) {
 }
 
 const LOGC = { erfasst: 'var(--blue)', 'preis-runter': 'var(--green)', 'preis-hoch': 'var(--orange)', archiv: 'var(--purple)', zurueck: 'var(--blue)', geaendert: '#8a8a92' };
+
+// ── Hub ────────────────────────────────────────────────────────────────────
+// One row of filters on top scopes every number and chart below it.
+// Charts use a single hue: green for the data, white for the median, grey for context.
+const startPrice = a => [...a.prices].sort((x, y) => new Date(x.at) - new Date(y.at))[0].price;
+const dropPct = a => (startPrice(a) - a.price) / startPrice(a) * 100;
+const pct = (v, lo, hi) => hi === lo ? 50 : (v - lo) / (hi - lo) * 100;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const tipAttr = lines => `tabindex="0" data-tip="${esc(lines.filter(Boolean).join('\n'))}"`;
+// A column with a rounded top that stands square on the baseline
+const col = (x, y, w, h, r) => { r = Math.max(0, Math.min(r, w / 2, h)); return `M${x.toFixed(1)} ${(y + h).toFixed(1)}V${(y + r).toFixed(1)}q0 ${-r} ${r} ${-r}h${(w - 2 * r).toFixed(1)}q${r} 0 ${r} ${r}V${(y + h).toFixed(1)}Z`; };
+
+// Span, middle half and median on one line; single dots when there are too few to summarise
+function rngMarks(vals, lo, hi) {
+  const X = v => pct(v, lo, hi);
+  if (vals.length < 3) return vals.map(v => `<i class="d" style="left:${X(v).toFixed(1)}%"></i>`).join('');
+  const mn = Math.min(...vals), mx = Math.max(...vals), a = quant(vals, .25), b = quant(vals, .75);
+  return `<i class="w" style="left:${X(mn).toFixed(1)}%;width:${(X(mx) - X(mn)).toFixed(1)}%"></i><i class="b" style="left:${X(a).toFixed(1)}%;width:${Math.max(1.2, X(b) - X(a)).toFixed(1)}%"></i><i class="m" style="left:${X(median(vals)).toFixed(1)}%"></i>`;
+}
+
+function chartHist(prices, q1, med) {
+  const lo = Math.min(...prices), hi = Math.max(...prices);
+  const step = [10, 20, 25, 50, 100, 200, 500].find(s => (hi - lo) / s <= 12) || 1000;
+  const b0 = Math.floor(lo / step) * step, nb = Math.floor((hi - b0) / step) + 1;
+  const bins = Array.from({ length: nb }, (_, i) => ({ from: b0 + i * step, n: 0 }));
+  prices.forEach(v => bins[Math.floor((v - b0) / step)].n++);
+  const W = 320, H = 164, L = 18, T = 20, base = H - 20, max = Math.max(...bins.map(b => b.n));
+  const slot = (W - L) / nb, bw = Math.min(24, slot - 2), X = v => L + (v - b0) / (nb * step) * (W - L), Y = n => base - n / max * (base - T);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verteilung der Preise in Schritten von ${step} Euro">`;
+  if (q1 > b0) s += `<rect x="${L}" y="${T}" width="${(X(q1) - L).toFixed(1)}" height="${base - T}" fill="var(--green)" opacity=".08"/>`;
+  [...new Set([max, Math.round(max / 2)])].filter(t => t > 0).forEach(t => { s += `<path d="M${L} ${Y(t).toFixed(1)}H${W}" stroke="#26262a"/><text x="${L - 6}" y="${(Y(t) + 3.5).toFixed(1)}" text-anchor="end">${t}</text>`; });
+  s += `<path d="M${L} ${base}H${W}" stroke="#3a3a40"/>`;
+  bins.forEach((b, i) => {
+    if (!b.n) return;
+    const x = L + i * slot + (slot - bw) / 2;
+    s += `<g ${tipAttr([plural(b.n, 'Inserat', 'Inserate'), `${nf.format(b.from)} bis ${nf.format(b.from + step - 1)} €`])}><rect x="${(L + i * slot).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${base - T}" fill="transparent"/><path d="${col(x, Y(b.n), bw, base - Y(b.n), 4)}" fill="var(--green)"/></g>`;
+  });
+  const mx = X(med), right = mx > W * .62;
+  s += `<path d="M${mx.toFixed(1)} ${T - 8}V${base}" stroke="#fff" stroke-opacity=".75"/><text x="${(mx + (right ? -5 : 5)).toFixed(1)}" y="${T - 9}" text-anchor="${right ? 'end' : 'start'}" style="fill:var(--ink)">Median ${eur(med)}</text>`;
+  const k = Math.ceil((nb + 1) / 5);
+  for (let i = 0; i <= nb; i += k) s += `<text x="${X(b0 + i * step).toFixed(1)}" y="${H - 5}" text-anchor="${i === 0 ? 'start' : i + k > nb && i === nb ? 'end' : 'middle'}">${nf.format(b0 + i * step)}</text>`;
+  return s + '</svg>';
+}
+// One bar per listing, cheapest on the left
+function chartBars(ads, med) {
+  const W = 320, H = 164, T = 20, n = ads.length;
+  const max = Math.max(...ads.map(a => a.price)) * 1.03 || 1;
+  const slot = Math.min(40, W / n), bw = Math.max(3, Math.min(24, slot - 2)), x0 = (W - slot * n) / 2;
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preis jedes Inserats, das günstigste links">`;
+  ads.forEach((a, i) => {
+    const x = x0 + i * slot + (slot - bw) / 2, h = Math.max(6, a.price / max * (H - T));
+    s += `<g data-act="edit" data-id="${esc(a.id)}" ${tipAttr([eur(a.price), a.title, a.place])}><rect x="${(x0 + i * slot).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${H - T}" fill="transparent"/><path d="${col(x, T, bw, H - T, 4)}" fill="#212124"/><path d="${col(x, H - h, bw, h, 4)}" fill="var(--green)"/></g>`;
+  });
+  if (med != null && n > 1) {
+    const y = H - med / max * (H - T);
+    s += `<path d="M0 ${y.toFixed(1)}H${W}" stroke="#fff" stroke-opacity=".75"/><text x="${W}" y="${T - 9}" text-anchor="end" style="fill:var(--ink)">Median ${eur(med)}</text>`;
+  }
+  return s + '</svg>';
+}
+// Price against days online: do listings that sit longer ask more?
+function chartScatter(ads) {
+  const W = 320, H = 180, L = 34, R = 8, T = 8, base = H - 22, cap = 120;
+  const age = a => Math.min(cap, standzeit(a)), p = ads.map(a => a.price);
+  const xmax = Math.max(30, Math.ceil(Math.max(...ads.map(age)) / 30) * 30), capped = ads.some(a => standzeit(a) > cap);
+  let lo = Math.floor(Math.min(...p) / 50) * 50, hi = Math.ceil(Math.max(...p) / 50) * 50; if (lo === hi) hi += 50;
+  const X = d => L + d / xmax * (W - L - R), Y = v => base - (v - lo) / (hi - lo) * (base - T);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preis und Tage online je Inserat">`;
+  [lo, (lo + hi) / 2, hi].forEach(v => { s += `<path d="M${L} ${Y(v).toFixed(1)}H${W - R}" stroke="${v === lo ? '#3a3a40' : '#26262a'}"/><text x="${L - 6}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${nf.format(v)}</text>`; });
+  [0, xmax / 2, xmax].forEach((d, i) => { s += `<text x="${X(d).toFixed(1)}" y="${H - 5}" text-anchor="${i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}">${i === 2 ? `${d}${capped && d === cap ? '+' : ''} Tage` : d}</text>`; });
+  [...ads].sort((a, b) => b.price - a.price).forEach(a => {
+    const x = X(age(a)).toFixed(1), y = Y(a.price).toFixed(1);
+    s += `<g data-act="edit" data-id="${esc(a.id)}" ${tipAttr([eur(a.price), `${days(standzeit(a))} online`, a.title])}><circle cx="${x}" cy="${y}" r="12" fill="transparent"/><circle cx="${x}" cy="${y}" r="4.5" fill="var(--green)" stroke="#17171a" stroke-width="2"/></g>`;
+  });
+  return s + '</svg>';
+}
+// How many of today's listings were posted in each of the last weeks
+function weekBins(ads, weeks) {
+  const today = new Date();
+  const b = Array.from({ length: weeks }, (_, i) => { const d = sod(today); d.setDate(d.getDate() - (7 * (weeks - i) - 1)); return { from: d, n: 0 }; });
+  ads.forEach(a => { const w = Math.floor(dayDiff(startOf(a), today) / 7); if (w < weeks) b[weeks - 1 - w].n++; });
+  return b;
+}
+function chartWeeks(bins) {
+  const W = 320, H = 140, T = 16, base = H - 20, max = Math.max(1, ...bins.map(b => b.n)), slot = W / bins.length, bw = Math.min(24, slot - 2);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Neu eingestellte Inserate je Woche"><path d="M0 ${base}H${W}" stroke="#3a3a40"/>`;
+  bins.forEach((b, i) => {
+    const cx = i * slot + slot / 2, h = b.n / max * (base - T), last = i === bins.length - 1;
+    const end = new Date(b.from); end.setDate(end.getDate() + 6);
+    s += `<g ${tipAttr([plural(b.n, 'Inserat', 'Inserate'), `eingestellt ${dShort(b.from)} bis ${dShort(end)}`])}><rect x="${(i * slot).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${base}" fill="transparent"/>`
+      + (b.n ? `<path d="${col(cx - bw / 2, base - h, bw, h, 4)}" fill="${last ? '#fff' : 'var(--green)'}"/><text x="${cx.toFixed(1)}" y="${(base - h - 5).toFixed(1)}" text-anchor="middle" style="fill:var(--ink)">${b.n}</text>` : '')
+      + `</g><text x="${cx.toFixed(1)}" y="${H - 5}" text-anchor="middle">${last ? 'diese' : dShort(b.from)}</text>`;
+  });
+  return s + '</svg>';
+}
+
 function tabHub(p) {
-  const all = adsOf(p.id), on = adsOf(p.id, 'online'), ar = adsOf(p.id, 'archiv'), ib = inbox(p).length;
-  if (!all.length) return `<div class="card empty"><b>Noch nichts erfasst</b>${ib ? `${ib === 1 ? 'Ein Inserat wartet' : ib + ' Inserate warten'} im Tab „Erfassen“.` : 'Schick Claude einen Anzeigen-Link, dann erscheint das Inserat unter „Erfassen“.'}<br><a class="btn" data-tab href="#/p/${p.id}/erfassen">Zum Erfassen</a></div>`;
-  const prices = on.map(a => a.price), med = median(prices);
-  const sorted = [...on].sort((a, b) => a.price - b.price);
-  const stSet = ar.length ? ar : on;
-  const drops = on.filter(a => a.price < a.prices[0].price).length;
-  const tl = timeline(p.id, 60), mode = db.ui.hubChart || 'median';
-  const logs = all.flatMap(a => a.log.map(l => ({ ...l, title: a.title }))).sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 6);
-  return `${ib ? `<a class="row sec" style="--c:var(--blue);margin:0 0 12px" data-tab href="#/p/${p.id}/erfassen"><b>${ib === 1 ? 'Ein neues Inserat' : ib + ' neue Inserate'} von Claude erfasst</b><span>Im Tab „Erfassen“ prüfen und übernehmen</span></a>` : ''}
-    <div class="tiles">
-      <div class="tile"><span>Online</span><b>${on.length}</b><small>${on.filter(a => dayDiff(startOf(a), new Date()) < 7).length} neu in 7 Tagen</small></div>
-      <div class="tile"><span>Archiv</span><b>${ar.length}</b><small>aus dem Markt</small></div>
-      <div class="tile"><span>Median online</span><b>${eur(med)}</b><small>${prices.length ? `${eur(Math.min(...prices))} bis ${eur(Math.max(...prices))}` : 'keine Preise'}</small></div>
-      <div class="tile"><span>Standzeit</span><b>${stSet.length ? days(Math.round(median(stSet.map(standzeit)))) : '–'}</b><small>${ar.length ? (ar.some(windowed) ? 'Median im Archiv, geschätzt' : 'Median im Archiv') : 'Median, noch online'}</small></div>
-    </div>
-    ${on.length ? `<div class="card"><div class="chead"><div><div class="ctitle">Angebotspreise</div><div class="cnum">${eur(med)}${drops ? `<span class="pill green">${drops} gesenkt</span>` : ''}</div></div></div>
-      ${chartBars(sorted, med)}<div class="cfoot"><span>günstigstes links</span><span>${on.length > 1 ? 'Linie = Median' : ''}</span></div></div>` : ''}
-    <div class="card sec"><div class="chead"><div><div class="ctitle">Verlauf</div><div class="cnum">${mode === 'median' ? eur(tl.length ? tl[tl.length - 1].med : null) : on.length}</div></div>
-      <div class="seg"><button class="${mode === 'median' ? 'on' : ''}" data-act="hubchart" data-v="median">Median</button><button class="${mode === 'anzahl' ? 'on' : ''}" data-act="hubchart" data-v="anzahl">Anzahl</button></div></div>
+  const onAll = adsOf(p.id, 'online'), ar = adsOf(p.id, 'archiv'), ib = inbox(p).length;
+  const inboxRow = ib ? `<a class="row" style="--c:var(--blue);margin:0 0 12px" data-tab href="#/p/${p.id}/erfassen"><b>${ib === 1 ? 'Ein neues Inserat' : ib + ' neue Inserate'} von Claude erfasst</b><span>Im Tab „Erfassen“ prüfen und übernehmen</span></a>` : '';
+  if (!onAll.length) return `${inboxRow}<div class="card empty"><b>Noch nichts erfasst</b>${ib ? 'Übernimm die Inserate im Tab „Erfassen“.' : 'Schick Claude einen Anzeigen-Link, dann erscheint das Inserat unter „Erfassen“.'}<br><a class="btn" data-tab href="#/p/${p.id}/erfassen">Zum Erfassen</a></div>`;
+
+  const split = p.criteria.find(c => c.key === p.split);
+  const variants = split ? split.options.map(o => ({ k: o[0], label: o[1], n: onAll.filter(a => critVal(a, split) === o[0]).length })).filter(v => v.n) : [];
+  let cur = db.ui.hubVar || ''; if (!variants.some(v => v.k === cur)) cur = '';
+  const S = cur ? onAll.filter(a => critVal(a, split) === cur) : onAll, n = S.length, today = new Date();
+  const prices = S.map(a => a.price), lo = Math.min(...prices), hi = Math.max(...prices), q1 = quant(prices, .25), q3 = quant(prices, .75), med = median(prices);
+  const ages = S.map(standzeit), sorted = [...S].sort((a, b) => a.price - b.price);
+  const dropped = S.filter(a => a.price < startPrice(a)).sort((a, b) => dropPct(b) - dropPct(a));
+  const newToday = S.filter(a => dayDiff(startOf(a), today) === 0).length, new7 = S.filter(a => dayDiff(startOf(a), today) < 7).length, new28 = S.filter(a => dayDiff(startOf(a), today) < 28).length;
+  const np = cur && p.newPrice ? p.newPrice[cur] : null, top = np ? Math.max(hi, np.price) : hi;
+  const ui = (k, cur, opts, wide) => `<div class="seg${wide ? ' wide' : ''}">${opts.map(o => `<button class="${cur === o[0] ? 'on' : ''}" data-act="ui" data-k="${k}" data-v="${o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
+  const tile = (label, value, sub) => `<div class="tile"><span>${label}</span><b>${value}</b><small>${sub}</small></div>`;
+
+  const filter = variants.length > 1 ? `<div class="chips scroll" style="margin-bottom:12px"><button class="chip ${!cur ? 'on' : ''}" data-act="ui" data-k="hubVar" data-v="">Alle<small>${onAll.length}</small></button>${variants.map(v => `<button class="chip ${cur === v.k ? 'on' : ''}" data-act="ui" data-k="hubVar" data-v="${v.k}">${esc(v.label)}<small>${v.n}</small></button>`).join('')}</div>` : '';
+
+  const hero = `<div class="card"><div class="chead" style="margin-bottom:16px"><div><div class="ctitle">Median der Angebotspreise</div><div class="hero-num">${eur(med)}</div><div class="hero-sub">${plural(n, 'Inserat', 'Inserate')} online${cur ? ' · ' + esc(variants.find(v => v.k === cur).label) : ''}</div></div>${newToday ? `<span class="pill blue">${newToday} neu heute</span>` : ''}</div>
+      <div class="rng big">${rngMarks(prices, lo, top)}${np ? `<i class="np" style="left:${pct(np.price, lo, top).toFixed(1)}%"></i>` : ''}</div>
+      <div class="five"><div><span>Min</span><b>${eur(lo)}</b></div><div><span>25 %</span><b>${eur(q1)}</b></div><div><span>Median</span><b>${eur(med)}</b></div><div><span>75 %</span><b>${eur(q3)}</b></div><div><span>Max</span><b>${eur(hi)}</b></div></div>
+      ${np ? `<p class="note">Neu kostet er ${eur(np.price)} bei ${esc(np.src)} (Stand ${dDate(np.at)}). Der Median liegt bei ${Math.round(med / np.price * 100)} % davon.</p>` : ''}</div>`;
+
+  const vb = S.filter(a => a.priceType === 'vb').length;
+  const tiles = `<div class="tiles sec">
+      ${tile('Online', n, `${new7} neu in 7 Tagen`)}
+      ${tile('Kaufzone', `bis ${eur(q1)}`, `${plural(S.filter(a => a.price <= q1).length, 'Inserat', 'Inserate')} im günstigsten Viertel`)}
+      ${tile('Preis gesenkt', `${dropped.length} von ${n}`, dropped.length ? `im Mittel um ${Math.round(median(dropped.map(dropPct)))} %` : 'bisher keines')}
+      ${tile('Online seit', days(Math.round(median(ages))), `im Median · ältestes ${days(Math.max(...ages))}`)}
+      ${tile('Neu je Woche', nf1.format(new28 / 4), 'Schnitt aus 4 Wochen')}
+      ${np ? tile('Zum Neupreis', `${Math.round(med / np.price * 100)} %`, `neu ${eur(np.price)} bei ${esc(np.src)}`) : tile('Verhandelbar', `${vb} von ${n}`, 'mit „VB“ im Preis')}
+    </div>`;
+
+  const pm = db.ui.hubPrice || 'verteilung';
+  const priceCard = `<div class="card"><div class="chead"><div><div class="ctitle">Preise</div><div class="cnum">${nf.format(lo)}–${nf.format(hi)} €</div></div>${ui('hubPrice', pm, [['verteilung', 'Verteilung'], ['einzeln', 'Einzeln']])}</div>
+      ${pm === 'verteilung' ? chartHist(prices, q1, med) + `<div class="legend"><span><i style="--c:rgba(168,232,16,.3)"></i>Kaufzone: das günstigste Viertel, bis ${eur(q1)}</span></div>` : chartBars(sorted, med) + '<div class="legend"><span>Ein Balken je Inserat, das günstigste links. Antippen öffnet es.</span></div>'}</div>`;
+
+  const byOpts = [...(!cur && variants.length > 1 ? [[split.key, split.label]] : []), ...p.criteria.filter(c => c.type === 'scale').map(c => [c.key, c.label]), ['_preisart', 'Preisart']];
+  let by = db.ui.hubBy; if (!byOpts.some(o => o[0] === by)) by = byOpts[0][0];
+  const groups = (() => {
+    if (by === '_preisart') return [['fest', 'Festpreis'], ['vb', 'VB'], ['', 'Ohne Angabe']].map(o => ({ label: o[1], ads: S.filter(a => (a.priceType || '') === o[0]) }));
+    const c = p.criteria.find(c => c.key === by), opts = c.type === 'scale' ? c.levels.map(l => [l[0], `${l[0]} · ${l[1]}`]) : c.options;
+    return [...opts.map(o => ({ label: o[1], ads: S.filter(a => critVal(a, c) === o[0]) })), { label: 'Offen', ads: S.filter(a => !critVal(a, c)) }];
+  })().filter(g => g.ads.length);
+  const byCard = `<div class="card sec"><div class="ctitle" style="margin-bottom:10px">Preis nach …</div>${ui('hubBy', by, byOpts, true)}
+      <div style="margin-top:10px">${groups.map(g => { const v = g.ads.map(a => a.price); return `<div class="mrow" ${tipAttr([`${eur(median(v))} im Median`, `${plural(v.length, 'Inserat', 'Inserate')} · ${eur(Math.min(...v))} bis ${eur(Math.max(...v))}`])}><span>${esc(g.label)}<small>${v.length}</small></span><div class="rng">${rngMarks(v, lo, hi)}</div><span class="v">${eur(median(v))}</span></div>`; }).join('')}</div>
+      <div class="legend"><span><i style="--c:#5a5a62"></i>Spanne</span><span><i style="--c:var(--green)"></i>mittlere Hälfte</span><span><i style="--c:#fff"></i>Median</span></div>
+      <p class="note">Alle Zeilen teilen sich eine Skala von ${eur(lo)} bis ${eur(hi)}. Unter 3 Inseraten steht jedes als Punkt.</p></div>`;
+
+  const young = S.filter(a => standzeit(a) <= 30), old = S.filter(a => standzeit(a) > 30);
+  const scatterCard = n > 2 ? `<div class="card sec"><div class="chead" style="margin-bottom:10px"><div><div class="ctitle">Preis und Tage online</div>${young.length > 2 && old.length > 2 ? `<div class="hero-sub" style="margin-top:4px">Median bis 30 Tage: <b style="color:var(--ink)">${eur(median(young.map(a => a.price)))}</b> · länger: <b style="color:var(--ink)">${eur(median(old.map(a => a.price)))}</b></div>` : ''}</div></div>
+      ${chartScatter(S)}<p class="note">Ein Punkt je Inserat. Antippen öffnet es.</p></div>` : '';
+
+  const dLo = Math.min(...dropped.map(a => a.price)), dHi = Math.max(...dropped.map(startPrice));
+  const dropRow = a => `<button class="drow" data-act="edit" data-id="${esc(a.id)}"><span class="t"><span>${esc(a.title)}</span><b>−${Math.round(dropPct(a))} %</b></span>
+      <span class="dumb"><i class="l" style="left:${pct(a.price, dLo, dHi).toFixed(1)}%;width:${(pct(startPrice(a), dLo, dHi) - pct(a.price, dLo, dHi)).toFixed(1)}%"></i><i class="a" style="left:${pct(startPrice(a), dLo, dHi).toFixed(1)}%"></i><i class="z" style="left:${pct(a.price, dLo, dHi).toFixed(1)}%"></i></span>
+      <em><span>${esc(a.place || '')}</span><span>${eur(startPrice(a))} → ${eur(a.price)}</span></em></button>`;
+  const dropCard = dropped.length ? `<div class="card sec"><div class="chead" style="margin-bottom:6px"><div><div class="ctitle">Preissenkungen</div><div class="cnum">${dropped.length} von ${n}</div></div><span class="pill green">im Mittel −${Math.round(median(dropped.map(dropPct)))} %</span></div>
+      ${dropped.slice(0, 5).map(dropRow).join('')}
+      ${dropped.length > 5 ? `<details class="more" ${db.ui.hubDrops ? 'open' : ''} data-keep="hubDrops"><summary>Alle ${dropped.length} zeigen</summary>${dropped.slice(5).map(dropRow).join('')}</details>` : ''}
+      <div class="legend"><span><i style="--c:#6f6f77;border-radius:50%"></i>Startpreis</span><span><i style="--c:var(--green);border-radius:50%"></i>Preis heute</span></div></div>` : '';
+
+  const weekCard = `<div class="card sec"><div class="chead"><div><div class="ctitle">Neu eingestellt je Woche</div><div class="cnum">${nf1.format(new28 / 4)}<span style="font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0">im Schnitt</span></div></div></div>
+      ${chartWeeks(weekBins(S, 8))}<p class="note">Zählt nur Inserate, die heute noch online sind. Was schon wieder weg ist, fehlt.</p></div>`;
+
+  const scaleCards = p.criteria.filter(c => c.type === 'scale').map(c => {
+    const cnt = l => S.filter(a => critVal(a, c) === l[0]).length, vals = S.map(a => +critVal(a, c)).filter(Boolean), open = n - vals.length, max = Math.max(1, ...c.levels.map(cnt));
+    const mine = S.filter(a => critVal(a, c) && a.criteria[c.key].src !== 'text').length;
+    return `<div class="card sec"><div class="chead" style="margin-bottom:8px"><div><div class="ctitle">${esc(c.label)}</div><div class="cnum">${vals.length ? `${nf1.format(mean(vals))}<span style="font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0">von ${c.levels.length} Punkten</span>` : 'noch offen'}</div></div>${open ? `<span class="pill plain">${open} offen</span>` : ''}</div>
+      ${c.levels.map(l => { const k = cnt(l); return `<div class="hbar"><span>${l[0]} · ${esc(l[1])}</span><div class="track"><div class="fill" style="width:${k ? Math.max(4, k / max * 100).toFixed(1) : 0}%"></div></div><span class="v">${k}</span></div>`; }).join('')}
+      ${vals.length ? `<p class="note">${mine} von ${vals.length} hast du selbst bewertet${vals.length - mine ? ', der Rest ist aus dem Anzeigentext vorbelegt' : ''}.</p>` : `<p class="note">Vergib die Punkte je Inserat unter „Ändern“.</p>`}</div>`;
+  }).join('');
+
+  const tris = p.criteria.filter(c => c.type === 'tri');
+  const triCard = tris.length ? `<div class="card sec"><div class="ctitle" style="margin-bottom:8px">Lieferumfang und Merkmale</div>
+      ${tris.map(c => { const ja = S.filter(a => critVal(a, c) === 'ja').length, nein = S.filter(a => critVal(a, c) === 'nein').length, off = n - ja - nein;
+        return `<div class="mrow w3" ${tipAttr([`${ja} von ${n} ja`, `${nein} nein · ${off} ohne Angabe`])}><span>${esc(c.short || c.label)}</span><div class="mbar">${ja ? `<i style="flex:${ja}"></i>` : ''}${nein ? `<i style="flex:${nein};--c:#6f6f77"></i>` : ''}${off ? `<i style="flex:${off};--c:var(--card2)"></i>` : ''}</div><span class="v">${ja}<small>von ${n}</small></span></div>`; }).join('')}
+      <div class="legend"><span><i style="--c:var(--green)"></i>ja</span><span><i style="--c:#6f6f77"></i>nein</span><span><i style="--c:var(--card2)"></i>keine Angabe</span></div></div>` : '';
+
+  const known = S.filter(a => a.sellerSince), five = new Date(today); five.setFullYear(five.getFullYear() - 5);
+  const offerCard = `<div class="card sec"><div class="ctitle" style="margin-bottom:12px">Angebot und Verkäufer</div><div class="stats">
+      <div><span>Mit Versand</span><b>${S.filter(a => a.shipping === 'versand').length}</b></div><div><span>Nur Abholung</span><b>${S.filter(a => a.shipping === 'abholung').length}</b></div><div><span>Festpreis</span><b>${S.filter(a => a.priceType === 'fest').length}</b></div>
+      <div><span>Mit VB</span><b>${vb}</b></div><div><span>Konto 5+ Jahre</span><b>${known.filter(a => new Date(a.sellerSince) <= five).length}</b></div><div><span>Konto &lt; 1 Jahr</span><b>${known.filter(a => dayDiff(a.sellerSince, today) < 365).length}</b></div></div></div>`;
+
+  const lm = db.ui.hubList || 'guenstig';
+  const list = { guenstig: sorted, neu: [...S].sort((a, b) => new Date(startOf(b)) - new Date(startOf(a))), alt: [...S].sort((a, b) => standzeit(b) - standzeit(a)) }[lm].slice(0, 5);
+  const scales = p.criteria.filter(c => c.type === 'scale');
+  const listCard = `<div class="card sec"><div class="chead" style="margin-bottom:4px"><div class="ctitle" style="padding-top:7px">Top 5</div>${ui('hubList', lm, [['guenstig', 'Günstigste'], ['neu', 'Neueste'], ['alt', 'Älteste']])}</div>
+      ${list.map(a => `<button class="lrow" data-act="edit" data-id="${esc(a.id)}"><span class="l1"><i>${esc(a.title)}</i><b>${eur(a.price)}</b></span><span class="l2">${esc(a.place || 'Ort unbekannt')} · ${standzeit(a) ? `seit ${days(standzeit(a))} online` : 'heute eingestellt'}</span>
+        <span class="tags" style="margin:8px 0 0">${scales.map(c => { const v = critVal(a, c), r = v ? (v - 1) / (c.levels.length - 1) : null; return `<span class="tag ${v ? (r >= .66 ? 'ok' : r <= .34 ? 'no' : '') : 'q'}">${esc(c.label)} ${v ? `${esc(v)}/${c.levels.length}` : 'offen'}</span>`; }).join('')}</span></button>`).join('')}</div>`;
+
+  const tl = timeline(S, 60), mode = db.ui.hubChart || 'median';
+  const trend = `<div class="card sec"><div class="chead"><div><div class="ctitle">Verlauf</div><div class="cnum">${mode === 'median' ? eur(med) : n}</div></div>${ui('hubChart', mode, [['median', 'Median'], ['anzahl', 'Anzahl']])}</div>
       ${mode === 'median' ? chartLine(tl) : chartCount(tl)}
-      ${tl.length > 1 ? `<div class="cfoot"><span>${dShort(tl[0].d)}</span><span>heute</span></div>` : ''}</div>
+      ${tl.length > 1 ? `<div class="cfoot"><span>${dShort(tl[0].d)}</span><span>heute</span></div>` : ''}
+      <p class="note">${tl.length ? `Beginnt mit dem ersten Abruf am ${dShort(tl[0].d)} und` : 'Die Linie'} wächst mit jedem weiteren Abruf.</p></div>`;
+
+  const logs = adsOf(p.id).flatMap(a => a.log.map(l => ({ ...l, title: a.title }))).sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 6);
+  return `${inboxRow}${filter}${hero}${tiles}${priceCard}${byCard}${scatterCard}${dropCard}${weekCard}${scaleCards}${triCard}${offerCard}${listCard}${trend}
+    ${ar.length ? `<a class="row sec" style="--c:var(--purple)" data-tab href="#/p/${p.id}/archiv"><b>${plural(ar.length, 'Inserat ist', 'Inserate sind')} nicht mehr online</b><span>Im Archiv ansehen</span></a>` : ''}
     ${logs.length ? `<p class="lbl sec" style="margin-top:20px">Letzte Änderungen</p><div class="rows">${logs.map(l => `<div class="row" style="--c:${LOGC[l.type] || '#8a8a92'}"><b>${esc(l.text)}</b><span>${esc(l.title)} · ${dTime(l.at)}</span></div>`).join('')}</div>` : ''}`;
 }
 
@@ -588,6 +874,7 @@ function adTags(p, a) {
   for (const c of p.criteria) {
     const v = critVal(a, c);
     if (c.type === 'select' && v) out.push(`<span class="tag">${esc(critLabel(a, c))}</span>`);
+    if (c.type === 'scale' && v) { const r = (v - 1) / (c.levels.length - 1); out.push(`<span class="tag ${r >= .66 ? 'ok' : r <= .34 ? 'no' : ''}">${esc(c.label)} ${esc(v)}/${c.levels.length}</span>`); }
     if (c.type === 'tri' && v) { const good = (v === 'ja') !== !!c.bad; out.push(`<span class="tag ${good ? 'ok' : 'no'}">${esc(c.short || c.label)} ${v === 'ja' ? '✓' : '✗'}</span>`); }
     if (c.type === 'multi' && v && v.length) out.push(`<span class="tag">+ ${v.map(x => esc((c.options.find(o => o[0] === x) || [x, x])[1])).join(', ')}</span>`);
   }
@@ -601,7 +888,6 @@ function adCard(p, a) {
     ? `${esc(a.place || 'Ort unbekannt')} · ${windowed(a) ? `raus zwischen ${dShort(a.lastSeenAt)} und ${dShort(a.removedAt)} · Standzeit etwa ${days(standzeit(a))}` : `raus seit ${dDate(a.removedAt)} · Standzeit ${days(standzeit(a))}`}`
     : `${esc(a.place || 'Ort unbekannt')} · online seit ${days(standzeit(a))}${a.postedApprox ? ' (geschätzt)' : ''} · erfasst ${dShort(a.createdAt)}`;
   return `<article class="card ad">
-    ${a.feedOffline && !arch ? `<div class="note-bar">Abruf vom ${dShort(a.feedOffline)}: nicht mehr online.</div>` : ''}
     <div class="ad-title">${esc(a.title)}</div>
     <div class="ad-price"><b>${eur(a.price)}</b><span>${({ fest: 'Festpreis', vb: 'VB' }[a.priceType] || '')}</span>${diff ? `<span class="pill ${diff < 0 ? 'green' : 'orange'}">${diff < 0 ? '−' : '+'}${nf.format(Math.abs(diff))} € seit Beginn</span>` : ''}</div>
     <div class="ad-meta">${meta}${arch && a.removedReason ? `<br>${esc((REASONS.find(r => r[0] === a.removedReason) || [, a.removedReason])[1])}` : ''}</div>
@@ -630,7 +916,8 @@ function tabArchiv(p) {
 // Analysis keeps its own state. It reads the data and never writes to it.
 function anState(p) { return db.an[p.id] = { scope: 'online', metric: 'preis', group: '', filters: {}, ...(db.an[p.id] || {}) }; }
 function tabAnalyse(p) {
-  const st = anState(p), fields = fieldsFor(p);
+  const st = anState(p), fields = fieldsFor(p), hasAr = adsOf(p.id, 'archiv').length > 0;
+  if (!hasAr) st.scope = 'online';
   const base = adsOf(p.id).filter(a => st.scope === 'alle' || a.status === st.scope);
   const set = base.filter(a => fields.every(f => !(st.filters[f.key] || []).length || st.filters[f.key].includes(f.get(a))));
   const val = a => st.metric === 'standzeit' ? standzeit(a) : a.price;
@@ -648,8 +935,8 @@ function tabAnalyse(p) {
       ${rows.map(r => `<div class="hbar"><span>${esc(r.k)}</span><div class="track"><div class="fill" style="width:${Math.max(3, r.v / max * 100).toFixed(1)}%"></div></div><span class="v">${st.metric === 'anzahl' ? r.n : fmt(r.v)}${st.metric === 'anzahl' ? '' : `<small>n=${r.n}</small>`}</span></div>`).join('')}</div>`;
   }
   return `<div class="card">
-      <div class="seg wide">${[['online', 'Online'], ['archiv', 'Archiv'], ['alle', 'Alle']].map(o => `<button class="${st.scope === o[0] ? 'on' : ''}" data-act="an" data-k="scope" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
-      <p class="lbl" style="margin-top:16px">Kennzahl</p>
+      ${hasAr ? `<div class="seg wide" style="margin-bottom:16px">${[['online', 'Online'], ['archiv', 'Archiv'], ['alle', 'Alle']].map(o => `<button class="${st.scope === o[0] ? 'on' : ''}" data-act="an" data-k="scope" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>` : ''}
+      <p class="lbl">Kennzahl</p>
       <div class="chips">${[['preis', 'Preis'], ['standzeit', 'Standzeit'], ['anzahl', 'Anzahl']].map(o => `<button class="chip ${st.metric === o[0] ? 'on' : ''}" data-act="an" data-k="metric" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
       <p class="lbl" style="margin-top:16px">Gruppieren nach</p>
       <div class="chips scroll"><button class="chip ${!st.group ? 'on' : ''}" data-act="an" data-k="group" data-v="">Keine</button>${fields.map(f => `<button class="chip ${st.group === f.key ? 'on' : ''}" data-act="an" data-k="group" data-v="${f.key}">${esc(f.label)}</button>`).join('')}</div>
@@ -717,14 +1004,30 @@ function newDraft(p, src) {
     priceType: s.priceType || '', place: s.place || '', postedAt: s.postedAt || '', postedApprox: !!s.postedApprox, kaCondition: s.kaCondition || '',
     shipping: s.shipping || '', shippingNote: s.shippingNote || '', securePay: s.securePay || '', sellerType: s.sellerType || '', sellerSince: s.sellerSince || '',
     sellerBadges: (s.sellerBadges || []).join(', '), sellerAds: s.sellerAds ?? '', photos: s.photos ?? '', summary: s.summary || '',
-    criteria: JSON.parse(JSON.stringify(s.criteria || {})), note: '', capturedAt: s.capturedAt || nowIso(), capturedBy: src ? 'claude' : 'ich',
+    criteria: upgradeCrit(p, JSON.parse(JSON.stringify(s.criteria || {}))), note: '', capturedAt: s.capturedAt || nowIso(), capturedBy: src ? 'claude' : 'ich',
     history: Array.isArray(s.prices) && s.prices.length ? s.prices.map(e => ({ price: e.price, at: e.at, note: e.note || '' })).sort((x, y) => new Date(x.at) - new Date(y.at)) : null,
     gone: s.status === 'archiv' ? { removedAt: s.removedAt || s.capturedAt || nowIso(), lastSeenAt: s.lastSeenAt || null, removedApprox: !!s.removedApprox, removedReason: s.removedReason || 'weg' } : null,
   };
 }
+// What the listing itself says about the seller, shown next to the trust levels
+function sellerFacts(d) {
+  const since = d.sellerSince ? new Date(d.sellerSince) : null, ref = d.postedAt ? new Date(d.postedAt) : new Date();
+  const months = since ? Math.max(0, Math.round((ref - since) / (864e5 * 30.44))) : null;
+  const badges = String(d.sellerBadges || '').split(',').map(x => x.trim()).filter(Boolean);
+  const facts = [since ? `Konto seit ${since.toLocaleDateString('de-DE', { month: '2-digit', year: 'numeric' })}` : 'Kontoalter nicht erfasst', badges.length ? badges.join(', ') : 'keine Auszeichnung erfasst', toNum(d.photos) ? `${toNum(d.photos)} Fotos` : ''].filter(Boolean).join(' · ');
+  return `<p class="lvl-rule"><b>Aus der Anzeige:</b> ${esc(facts)}.${months != null && months < 6 ? ' Das Konto war beim Einstellen jünger als 6 Monate.' : ''} Fotos und Text prüfst du selbst.</p>`;
+}
 function critRow(c, d) {
   const cv = d.criteria[c.key] || {}, v = cv.v;
   let ctl = '', below = '';
+  if (c.type === 'scale') {
+    const lv = c.levels.find(l => l[0] === v), open = sheet.lvOpen?.[c.key] ?? !v;
+    ctl = `<span class="lv-now">${lv ? `${lv[0]} von ${c.levels.length} · ${esc(lv[1])}` : 'offen'}</span>`;
+    below = `<div class="scale">${[...c.levels].reverse().map(l => `<button class="${v === l[0] ? 'on' : ''}" data-act="crit" data-k="${c.key}" data-v="${l[0]}" aria-label="${l[0]} Punkte: ${esc(l[1])}">${l[0]}</button>`).join('')}</div>`
+      + (open ? `<div class="lvl">${c.levels.map(l => `<div class="${v === l[0] ? 'on' : ''}"><b>${l[0]}</b><span><b>${esc(l[1])}.</b> ${esc(l[2])}</span></div>`).join('')}</div>${c.rule ? `<p class="lvl-rule">${esc(c.rule)}</p>` : ''}${c.facts ? sellerFacts(d) : ''}`
+        : lv ? `<p class="lvl-rule" style="color:var(--muted)">${esc(lv[2])}</p>` : '')
+      + `<button class="lv-toggle" data-act="lvopen" data-k="${c.key}">${open ? 'Stufen ausblenden' : 'Alle Stufen ansehen'}</button>`;
+  }
   if (c.type === 'tri') ctl = `<div class="tri">${[['ja', 'Ja'], ['nein', 'Nein'], ['', '?']].map(o => `<button class="${(v || '') === o[0] ? 'on ' + o[0] : ''}" data-act="crit" data-k="${c.key}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
   if (c.type === 'select') below = `<div class="chips">${c.options.map(o => `<button class="chip sm ${v === o[0] ? 'on' : ''}" data-act="crit" data-k="${c.key}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
   if (c.type === 'multi') below = `<div class="chips">${c.options.map(o => `<button class="chip sm ${(v || []).includes(o[0]) ? 'on' : ''}" data-act="critm" data-k="${c.key}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
@@ -864,7 +1167,8 @@ function saveDraft() {
 const ACT = {
   close: () => { closeSheet(); render(); },
   settings: () => openSheet({ type: 'settings' }),
-  hubchart: t => { db.ui.hubChart = t.dataset.v; save(); render(); },
+  ui: t => { db.ui[t.dataset.k] = t.dataset.v; save(); render(); },
+  lvopen: t => { const k = t.dataset.k; sheet.lvOpen = sheet.lvOpen || {}; sheet.lvOpen[k] = !(sheet.lvOpen[k] ?? !sheet.draft.criteria[k]?.v); renderSheet(); },
   sort: t => { db.ui.sort = t.dataset.v; save(); render(); },
   reload: () => { toast('Lädt …'); loadFeed(curP()).then(() => toast(feeds[route.pid].error ? 'Abruf fehlgeschlagen' : 'Aktuell')); },
   an: t => { anState(curP())[t.dataset.k] = t.dataset.v; save(); render(); },
@@ -921,7 +1225,26 @@ const ACT = {
   copy: () => navigator.clipboard.writeText(JSON.stringify(db)).then(() => toast('Kopiert'), () => toast('Kopieren nicht möglich')),
 };
 
+// One small bubble for every chart mark: hover with a mouse, tap or focus otherwise
+const tip = $('#tip');
+function showTip(el, x, y) {
+  const [first, ...rest] = el.dataset.tip.split('\n');
+  tip.replaceChildren(Object.assign(document.createElement('b'), { textContent: first }), document.createTextNode(rest.join('\n')));
+  const box = el.getBoundingClientRect(), r = tip.getBoundingClientRect();
+  if (x == null) { x = box.left + box.width / 2; y = box.top; }
+  tip.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + 'px';
+  tip.style.top = Math.max(8, y - r.height - 12) + 'px';
+  tip.classList.add('on');
+}
+const hideTip = () => tip.classList.remove('on');
+document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest?.('[data-tip]'); if (t) showTip(t, e.clientX, e.clientY); else hideTip(); });
+document.addEventListener('focusin', e => { const t = e.target.closest?.('[data-tip]'); if (t && t.matches(':focus-visible')) showTip(t); });
+document.addEventListener('focusout', hideTip);
+window.addEventListener('scroll', hideTip, { passive: true });
+
 document.addEventListener('click', e => {
+  const marked = e.target.closest('[data-tip]');
+  if (marked && !marked.dataset.act) showTip(marked, e.clientX, e.clientY); else hideTip();
   const tab = e.target.closest('a[data-tab]');
   if (tab) { e.preventDefault(); history.replaceState(null, '', tab.getAttribute('href')); route = parse(); render(); window.scrollTo(0, 0); return; }
   const t = e.target.closest('[data-act]');

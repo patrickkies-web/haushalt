@@ -2,7 +2,7 @@
 // a deploy or a new capture shows up on the next open. Icons and the manifest
 // stay cache-first. Offline, everything falls back to the cache.
 // Only this app's caches are cleaned up: togethr shares the origin.
-const CACHE = 'ka-tracker-v2';
+const CACHE = 'ka-tracker-v3';
 const SHELL = ['.', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
