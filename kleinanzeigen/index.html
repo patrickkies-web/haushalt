@@ -280,12 +280,37 @@
     .rng .np { top: 6px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--muted); border-radius: 2px; }
     .rng .np::after { content: "neu"; position: absolute; right: -1px; top: -17px; font-size: 10.5px; color: var(--muted); }
     .mrow { display: grid; grid-template-columns: minmax(0, 38%) 1fr 58px; gap: 10px; align-items: center; padding: 7px 0; font-size: 13.5px; }
-    .mrow.w3 { grid-template-columns: minmax(0, 36%) 1fr 76px; }
+    .mrow.w3 { grid-template-columns: minmax(0, 38%) 1fr 64px; }
     .mrow > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mrow small { color: var(--faint); margin-left: 6px; font-size: 12px; }
     .mrow .v { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
     .mbar { height: 8px; display: flex; gap: 2px; }
     .mbar i { display: block; height: 100%; border-radius: 999px; background: var(--c, var(--green)); min-width: 3px; }
+    .say { font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; margin: 6px 0 0; text-wrap: balance; }
+    .say-sub { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+    .say + .chart, .say-sub + .chart { margin-top: 16px; }
+    .say + .lrow, .say-sub + .lrow, .say + .mrow, .say-sub + .mrow, .say + .frow2, .say-sub + .frow2 { margin-top: 8px; }
+    .chip svg { width: 15px; height: 15px; margin: -3px 6px -3px -2px; vertical-align: middle; }
+    .chart g[data-act]:active path:last-of-type { opacity: .8; }
+    /* a bar that grows left of the middle (below the reference) or right of it (above) */
+    .dvg { position: relative; display: block; height: 8px; margin: 9px 0 4px; }
+    .dvg::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: #4a4a52; }
+    .dvg i { position: absolute; top: 0; height: 8px; min-width: 3px; }
+    .dvg .neg { right: 50%; margin-right: 1px; border-radius: 4px 0 0 4px; background: var(--green); }
+    .dvg .pos { left: 50%; margin-left: 2px; border-radius: 0 4px 4px 0; background: #5a5a62; }
+    .dvg .grey { background: #8a8a92; }
+    .dvg .green { background: var(--green); }
+    .lrow .dim, .frow2 .dim { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    .lrow .dim b, .frow2 .dim b { font-weight: 500; }
+    .lrow .dim b.under { color: var(--ink); font-weight: 600; }
+    .frow2 { display: block; padding: 11px 0 3px; border-top: 1px solid var(--card2); }
+    .frow2:first-of-type { border-top: 0; }
+    .frow2 .l1 { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+    .frow2 .l1 i { font-style: normal; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .frow2 .l1 b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .mrow.tap { width: 100%; text-align: left; }
+    .mrow .hb { display: block; height: 10px; }
+    .mrow .hb i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--green); }
     .lrow { display: block; width: 100%; text-align: left; padding: 12px 0; border-top: 1px solid var(--card2); }
     .lrow:first-of-type { border-top: 0; }
     .lrow .l1 { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; }
@@ -444,6 +469,7 @@ const ICON = {
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L17 7M9 7h8v8"/></svg>',
   box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>',
+  filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 };
 
@@ -672,12 +698,16 @@ function viewProduct(p, tab) {
 const LOGC = { erfasst: 'var(--blue)', 'preis-runter': 'var(--green)', 'preis-hoch': 'var(--orange)', archiv: 'var(--purple)', zurueck: 'var(--blue)', geaendert: '#8a8a92' };
 
 // ── Hub ────────────────────────────────────────────────────────────────────
-// One row of filters on top scopes every number and chart below it.
-// Charts use a single hue: green for the data, white for the median, grey for context.
+// Every card answers one trading question and says the answer in a sentence above its chart.
+// Filters on top scope everything; tapping a price band or a week in a chart filters as well.
+// Charts use a single hue: green for what matters, grey for context, white for the median.
 const startPrice = a => [...a.prices].sort((x, y) => new Date(x.at) - new Date(y.at))[0].price;
 const dropPct = a => (startPrice(a) - a.price) / startPrice(a) * 100;
 const pct = (v, lo, hi) => hi === lo ? 50 : (v - lo) / (hi - lo) * 100;
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const since = n => n === 1 ? 'seit 1 Tag' : `seit ${n} Tagen`;
+const deals0 = (set, gap) => set.reduce((m, a) => gap(a) < gap(m) ? a : m, set[0]);
+const signed = v => `${v < 0 ? '−' : v > 0 ? '+' : '±'}${nf.format(Math.abs(Math.round(v)))} €`;
 const tipAttr = lines => `tabindex="0" data-tip="${esc(lines.filter(Boolean).join('\n'))}"`;
 // A column with a rounded top that stands square on the baseline
 const col = (x, y, w, h, r) => { r = Math.max(0, Math.min(r, w / 2, h)); return `M${x.toFixed(1)} ${(y + h).toFixed(1)}V${(y + r).toFixed(1)}q0 ${-r} ${r} ${-r}h${(w - 2 * r).toFixed(1)}q${r} 0 ${r} ${r}V${(y + h).toFixed(1)}Z`; };
@@ -690,76 +720,105 @@ function rngMarks(vals, lo, hi) {
   return `<i class="w" style="left:${X(mn).toFixed(1)}%;width:${(X(mx) - X(mn)).toFixed(1)}%"></i><i class="b" style="left:${X(a).toFixed(1)}%;width:${Math.max(1.2, X(b) - X(a)).toFixed(1)}%"></i><i class="m" style="left:${X(median(vals)).toFixed(1)}%"></i>`;
 }
 
-function chartHist(prices, q1, med) {
+// ── Hub filters ──
+// Built from the product's own criteria plus a few facts every listing has.
+// one = one option at a time, many = all chosen must hold, range = set by tapping a chart.
+function hubDims(p) {
+  const dims = [];
+  for (const c of p.criteria) {
+    if (c.type === 'select') dims.push({ key: c.key, label: c.label, kind: 'one', opts: c.options, chip: v => (c.options.find(o => o[0] === v) || [, v])[1], test: (a, v) => critVal(a, c) === v });
+    if (c.type === 'scale') dims.push({ key: c.key, label: c.label, kind: 'one', opts: c.levels.slice(0, -1).map((l, i) => [l[0], i ? `ab ${l[0]}` : `nur ${l[0]}`]).reverse(), chip: v => `${c.label} ${v === c.levels[0][0] ? v : 'ab ' + v}`, test: (a, v) => +critVal(a, c) >= +v });
+  }
+  const tri = p.criteria.filter(c => c.type === 'tri' && !c.bad);
+  if (tri.length) dims.push({ key: 'has', label: 'Laut Anzeige dabei', kind: 'many', opts: tri.map(c => [c.key, c.short || c.label]), chip: v => `mit ${(tri.find(c => c.key === v) || {}).short || v}`, test: (a, v) => a.criteria[v]?.v === 'ja' });
+  dims.push({ key: 'art', label: 'Preisart', kind: 'one', opts: [['fest', 'Festpreis'], ['vb', 'VB']], chip: v => v === 'fest' ? 'Festpreis' : 'VB', test: (a, v) => a.priceType === v });
+  dims.push({ key: 'alter', label: 'Online seit', kind: 'one', opts: [['7', 'höchstens 7 Tagen'], ['30', 'höchstens 30 Tagen'], ['31', 'über 30 Tagen']], chip: v => v === '31' ? 'über 30 Tage online' : `höchstens ${v} Tage online`, test: (a, v) => v === '31' ? standzeit(a) > 30 : standzeit(a) <= +v });
+  dims.push({ key: 'mehr', label: 'Außerdem', kind: 'many', opts: [['gesenkt', 'Preis gesenkt'], ['versand', 'mit Versand']], chip: v => v === 'gesenkt' ? 'Preis gesenkt' : 'mit Versand', test: (a, v) => v === 'gesenkt' ? a.price < startPrice(a) : a.shipping === 'versand' });
+  dims.push({ key: 'preis', kind: 'range', chip: v => `${nf.format(v[0])}–${nf.format(v[1])} €`, test: (a, v) => a.price >= v[0] && a.price <= v[1] });
+  dims.push({ key: 'woche', kind: 'range', chip: v => `eingestellt ${dShort(v[0])} bis ${dShort(v[1])}`, test: (a, v) => { const t = sod(startOf(a)).getTime(); return t >= v[0] && t <= v[1]; } });
+  return dims;
+}
+const hubF = p => { const all = db.ui.hubF = db.ui.hubF || {}; return all[p.id] = all[p.id] || {}; };
+const isSet = v => v != null && v !== '' && !(Array.isArray(v) && !v.length);
+// The listings that pass every filter, optionally leaving one out so a chart can show its own dimension in full
+function hubSet(p, ads, except) {
+  const F = hubF(p);
+  return hubDims(p).reduce((set, d) => d.key === except || !isSet(F[d.key]) ? set : set.filter(a => d.kind === 'many' ? F[d.key].every(x => d.test(a, x)) : d.test(a, F[d.key])), ads);
+}
+
+// Columns per price step. Tapping one filters to that span; with a span chosen the others step back.
+function chartHist(prices, q1, med, sel) {
   const lo = Math.min(...prices), hi = Math.max(...prices);
   const step = [10, 20, 25, 50, 100, 200, 500].find(s => (hi - lo) / s <= 12) || 1000;
   const b0 = Math.floor(lo / step) * step, nb = Math.floor((hi - b0) / step) + 1;
-  const bins = Array.from({ length: nb }, (_, i) => ({ from: b0 + i * step, n: 0 }));
+  const bins = Array.from({ length: nb }, (_, i) => ({ from: b0 + i * step, to: b0 + (i + 1) * step - 1, n: 0 }));
   prices.forEach(v => bins[Math.floor((v - b0) / step)].n++);
   const W = 320, H = 164, L = 18, T = 20, base = H - 20, max = Math.max(...bins.map(b => b.n));
   const slot = (W - L) / nb, bw = Math.min(24, slot - 2), X = v => L + (v - b0) / (nb * step) * (W - L), Y = n => base - n / max * (base - T);
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verteilung der Preise in Schritten von ${step} Euro">`;
-  if (q1 > b0) s += `<rect x="${L}" y="${T}" width="${(X(q1) - L).toFixed(1)}" height="${base - T}" fill="var(--green)" opacity=".08"/>`;
+  if (!sel && q1 > b0) s += `<rect x="${L}" y="${T}" width="${(X(q1) - L).toFixed(1)}" height="${base - T}" fill="var(--green)" opacity=".08"/>`;
   [...new Set([max, Math.round(max / 2)])].filter(t => t > 0).forEach(t => { s += `<path d="M${L} ${Y(t).toFixed(1)}H${W}" stroke="#26262a"/><text x="${L - 6}" y="${(Y(t) + 3.5).toFixed(1)}" text-anchor="end">${t}</text>`; });
   s += `<path d="M${L} ${base}H${W}" stroke="#3a3a40"/>`;
   bins.forEach((b, i) => {
     if (!b.n) return;
-    const x = L + i * slot + (slot - bw) / 2;
-    s += `<g ${tipAttr([plural(b.n, 'Inserat', 'Inserate'), `${nf.format(b.from)} bis ${nf.format(b.from + step - 1)} €`])}><rect x="${(L + i * slot).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${base - T}" fill="transparent"/><path d="${col(x, Y(b.n), bw, base - Y(b.n), 4)}" fill="var(--green)"/></g>`;
+    const x = L + i * slot + (slot - bw) / 2, on = !sel || (b.from >= sel[0] && b.to <= sel[1]);
+    s += `<g data-act="hfrange" data-k="preis" data-a="${b.from}" data-b="${b.to}" ${tipAttr([plural(b.n, 'Inserat', 'Inserate'), `${nf.format(b.from)} bis ${nf.format(b.to)} €`])}><rect x="${(L + i * slot).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${base - T}" fill="transparent"/><path d="${col(x, Y(b.n), bw, base - Y(b.n), 4)}" fill="${on ? 'var(--green)' : '#3a3a40'}"/></g>`;
   });
   const mx = X(med), right = mx > W * .62;
   s += `<path d="M${mx.toFixed(1)} ${T - 8}V${base}" stroke="#fff" stroke-opacity=".75"/><text x="${(mx + (right ? -5 : 5)).toFixed(1)}" y="${T - 9}" text-anchor="${right ? 'end' : 'start'}" style="fill:var(--ink)">Median ${eur(med)}</text>`;
   const k = Math.ceil((nb + 1) / 5);
-  for (let i = 0; i <= nb; i += k) s += `<text x="${X(b0 + i * step).toFixed(1)}" y="${H - 5}" text-anchor="${i === 0 ? 'start' : i + k > nb && i === nb ? 'end' : 'middle'}">${nf.format(b0 + i * step)}</text>`;
+  for (let i = 0; i <= nb; i += k) s += `<text x="${X(b0 + i * step).toFixed(1)}" y="${H - 5}" text-anchor="${i === 0 ? 'start' : i === nb ? 'end' : 'middle'}">${nf.format(b0 + i * step)}</text>`;
   return s + '</svg>';
 }
-// One bar per listing, cheapest on the left
-function chartBars(ads, med) {
-  const W = 320, H = 164, T = 20, n = ads.length;
-  const max = Math.max(...ads.map(a => a.price)) * 1.03 || 1;
-  const slot = Math.min(40, W / n), bw = Math.max(3, Math.min(24, slot - 2)), x0 = (W - slot * n) / 2;
-  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preis jedes Inserats, das günstigste links">`;
-  ads.forEach((a, i) => {
-    const x = x0 + i * slot + (slot - bw) / 2, h = Math.max(6, a.price / max * (H - T));
-    s += `<g data-act="edit" data-id="${esc(a.id)}" ${tipAttr([eur(a.price), a.title, a.place])}><rect x="${(x0 + i * slot).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${H - T}" fill="transparent"/><path d="${col(x, T, bw, H - T, 4)}" fill="#212124"/><path d="${col(x, H - h, bw, h, 4)}" fill="var(--green)"/></g>`;
-  });
-  if (med != null && n > 1) {
-    const y = H - med / max * (H - T);
-    s += `<path d="M0 ${y.toFixed(1)}H${W}" stroke="#fff" stroke-opacity=".75"/><text x="${W}" y="${T - 9}" text-anchor="end" style="fill:var(--ink)">Median ${eur(med)}</text>`;
-  }
-  return s + '</svg>';
-}
-// Price against days online: do listings that sit longer ask more?
-function chartScatter(ads) {
-  const W = 320, H = 180, L = 34, R = 8, T = 8, base = H - 22, cap = 120;
-  const age = a => Math.min(cap, standzeit(a)), p = ads.map(a => a.price);
-  const xmax = Math.max(30, Math.ceil(Math.max(...ads.map(age)) / 30) * 30), capped = ads.some(a => standzeit(a) > cap);
-  let lo = Math.floor(Math.min(...p) / 50) * 50, hi = Math.ceil(Math.max(...p) / 50) * 50; if (lo === hi) hi += 50;
-  const X = d => L + d / xmax * (W - L - R), Y = v => base - (v - lo) / (hi - lo) * (base - T);
-  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preis und Tage online je Inserat">`;
+
+// One line per listing over the last 90 days: where it started, when it fell, where it stands today.
+// A price that fell between two looks at the market, day unknown, is drawn as a slope between them.
+function chartPaths(ads) {
+  const W = 320, H = 196, L = 34, R = 10, T = 10, base = H - 22, span = 90;
+  const t1 = Date.now(), t0 = sod(new Date()).getTime() - span * 864e5;
+  const lines = ads.map(a => {
+    const pr = [...a.prices].sort((x, y) => new Date(x.at) - new Date(y.at)).map(e => ({ t: Math.min(t1, new Date(e.at).getTime()), p: e.price, soft: /unbekannt|gesehen|letzter/.test(e.note || '') }));
+    let v = [{ t: pr[0].t, p: pr[0].p }];
+    for (let i = 1; i < pr.length; i++) { if (!pr[i].soft) v.push({ t: pr[i].t, p: pr[i - 1].p }); v.push({ t: pr[i].t, p: pr[i].p }); }
+    v.push({ t: t1, p: a.price });
+    // cut at the left edge, keeping the price the line has there
+    const cut = [];
+    v.forEach((q, i) => {
+      if (q.t >= t0) { if (!cut.length && i && v[i - 1].t < t0) { const o = v[i - 1]; cut.push({ t: t0, p: q.t === o.t ? q.p : o.p + (q.p - o.p) * (t0 - o.t) / (q.t - o.t) }); } cut.push(q); }
+    });
+    return { a, v: cut, fell: a.price < startPrice(a), born: pr[0].t >= t0 };
+  }).filter(l => l.v.length);
+  const all = lines.flatMap(l => l.v.map(q => q.p));
+  let lo = Math.floor(Math.min(...all) / 50) * 50, hi = Math.ceil(Math.max(...all) / 50) * 50; if (lo === hi) hi += 50;
+  const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => base - (v - lo) / (hi - lo) * (base - T);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preis jedes Inserats über die letzten ${span} Tage">`;
   [lo, (lo + hi) / 2, hi].forEach(v => { s += `<path d="M${L} ${Y(v).toFixed(1)}H${W - R}" stroke="${v === lo ? '#3a3a40' : '#26262a'}"/><text x="${L - 6}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${nf.format(v)}</text>`; });
-  [0, xmax / 2, xmax].forEach((d, i) => { s += `<text x="${X(d).toFixed(1)}" y="${H - 5}" text-anchor="${i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}">${i === 2 ? `${d}${capped && d === cap ? '+' : ''} Tage` : d}</text>`; });
-  [...ads].sort((a, b) => b.price - a.price).forEach(a => {
-    const x = X(age(a)).toFixed(1), y = Y(a.price).toFixed(1);
-    s += `<g data-act="edit" data-id="${esc(a.id)}" ${tipAttr([eur(a.price), `${days(standzeit(a))} online`, a.title])}><circle cx="${x}" cy="${y}" r="12" fill="transparent"/><circle cx="${x}" cy="${y}" r="4.5" fill="var(--green)" stroke="#17171a" stroke-width="2"/></g>`;
+  [0, 30, 60].forEach((d, i) => { const t = new Date(t0 + d * 864e5); s += `<text x="${X(t.getTime()).toFixed(1)}" y="${H - 5}" text-anchor="${i ? 'middle' : 'start'}">${dShort(t)}</text>`; });
+  s += `<text x="${W - R}" y="${H - 5}" text-anchor="end">heute</text>`;
+  [...lines].sort((x, y) => x.fell - y.fell).forEach(({ a, v, fell, born }) => {
+    const d = 'M' + v.map(q => `${X(q.t).toFixed(1)} ${Y(q.p).toFixed(1)}`).join('L'), c = fell ? 'var(--green)' : '#6f6f77', end = v[v.length - 1];
+    s += `<g data-act="edit" data-id="${esc(a.id)}" ${tipAttr([eur(a.price), fell ? `gestartet mit ${eur(startPrice(a))}` : 'Preis unverändert', a.title])}><path d="${d}" fill="none" stroke="transparent" stroke-width="13" stroke-linecap="round"/>`
+      + `<path d="${d}" fill="none" stroke="${c}" stroke-width="${fell ? 1.8 : 1.4}" stroke-linejoin="round" stroke-linecap="round" opacity="${fell ? 1 : .75}"/>`
+      + (born ? `<circle cx="${X(v[0].t).toFixed(1)}" cy="${Y(v[0].p).toFixed(1)}" r="2" fill="${c}"/>` : '')
+      + `<circle cx="${X(end.t).toFixed(1)}" cy="${Y(end.p).toFixed(1)}" r="3.6" fill="${c}" stroke="#17171a" stroke-width="2"/></g>`;
   });
   return s + '</svg>';
 }
-// How many of today's listings were posted in each of the last weeks
+
+// How many of the listings were posted in each of the last weeks. Tapping a week filters to it.
 function weekBins(ads, weeks) {
   const today = new Date();
-  const b = Array.from({ length: weeks }, (_, i) => { const d = sod(today); d.setDate(d.getDate() - (7 * (weeks - i) - 1)); return { from: d, n: 0 }; });
+  const b = Array.from({ length: weeks }, (_, i) => { const d = sod(today); d.setDate(d.getDate() - (7 * (weeks - i) - 1)); const e = new Date(d); e.setDate(e.getDate() + 7); return { from: d, to: new Date(e.getTime() - 1), n: 0 }; });
   ads.forEach(a => { const w = Math.floor(dayDiff(startOf(a), today) / 7); if (w < weeks) b[weeks - 1 - w].n++; });
   return b;
 }
-function chartWeeks(bins) {
+function chartWeeks(bins, sel) {
   const W = 320, H = 140, T = 16, base = H - 20, max = Math.max(1, ...bins.map(b => b.n)), slot = W / bins.length, bw = Math.min(24, slot - 2);
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Neu eingestellte Inserate je Woche"><path d="M0 ${base}H${W}" stroke="#3a3a40"/>`;
   bins.forEach((b, i) => {
-    const cx = i * slot + slot / 2, h = b.n / max * (base - T), last = i === bins.length - 1;
-    const end = new Date(b.from); end.setDate(end.getDate() + 6);
-    s += `<g ${tipAttr([plural(b.n, 'Inserat', 'Inserate'), `eingestellt ${dShort(b.from)} bis ${dShort(end)}`])}><rect x="${(i * slot).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${base}" fill="transparent"/>`
-      + (b.n ? `<path d="${col(cx - bw / 2, base - h, bw, h, 4)}" fill="${last ? '#fff' : 'var(--green)'}"/><text x="${cx.toFixed(1)}" y="${(base - h - 5).toFixed(1)}" text-anchor="middle" style="fill:var(--ink)">${b.n}</text>` : '')
+    const cx = i * slot + slot / 2, h = b.n / max * (base - T), last = i === bins.length - 1, on = !sel || sel[0] === b.from.getTime();
+    s += `<g data-act="hfrange" data-k="woche" data-a="${b.from.getTime()}" data-b="${b.to.getTime()}" ${tipAttr([plural(b.n, 'Inserat', 'Inserate'), `eingestellt ${dShort(b.from)} bis ${dShort(b.to)}`])}><rect x="${(i * slot).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${base}" fill="transparent"/>`
+      + (b.n ? `<path d="${col(cx - bw / 2, base - h, bw, h, 4)}" fill="${!on ? '#3a3a40' : last && !sel ? '#fff' : 'var(--green)'}"/><text x="${cx.toFixed(1)}" y="${(base - h - 5).toFixed(1)}" text-anchor="middle" style="fill:var(--ink)">${b.n}</text>` : '')
       + `</g><text x="${cx.toFixed(1)}" y="${H - 5}" text-anchor="middle">${last ? 'diese' : dShort(b.from)}</text>`;
   });
   return s + '</svg>';
@@ -770,103 +829,114 @@ function tabHub(p) {
   const inboxRow = ib ? `<a class="row" style="--c:var(--blue);margin:0 0 12px" data-tab href="#/p/${p.id}/erfassen"><b>${ib === 1 ? 'Ein neues Inserat' : ib + ' neue Inserate'} von Claude erfasst</b><span>Im Tab „Erfassen“ prüfen und übernehmen</span></a>` : '';
   if (!onAll.length) return `${inboxRow}<div class="card empty"><b>Noch nichts erfasst</b>${ib ? 'Übernimm die Inserate im Tab „Erfassen“.' : 'Schick Claude einen Anzeigen-Link, dann erscheint das Inserat unter „Erfassen“.'}<br><a class="btn" data-tab href="#/p/${p.id}/erfassen">Zum Erfassen</a></div>`;
 
-  const split = p.criteria.find(c => c.key === p.split);
-  const variants = split ? split.options.map(o => ({ k: o[0], label: o[1], n: onAll.filter(a => critVal(a, split) === o[0]).length })).filter(v => v.n) : [];
-  let cur = db.ui.hubVar || ''; if (!variants.some(v => v.k === cur)) cur = '';
-  const S = cur ? onAll.filter(a => critVal(a, split) === cur) : onAll, n = S.length, today = new Date();
+  const split = p.criteria.find(c => c.key === p.split), F = hubF(p), dims = hubDims(p), today = new Date();
+  const S = hubSet(p, onAll), n = S.length;
+  // What a listing is measured against: the median of its own variant among everything online
+  const medOf = new Map(), medAll = median(onAll.map(a => a.price));
+  if (split) split.options.forEach(o => { const v = onAll.filter(a => critVal(a, split) === o[0]).map(a => a.price); if (v.length) medOf.set(o[0], median(v)); });
+  const ref = a => medOf.get(split && critVal(a, split)) ?? medAll, gap = a => a.price - ref(a);
+  const scales = p.criteria.filter(c => c.type === 'scale');
+  const scaleTags = a => scales.map(c => { const v = critVal(a, c), r = v ? (v - 1) / (c.levels.length - 1) : null; return `<span class="tag ${v ? (r >= .66 ? 'ok' : r <= .34 ? 'no' : '') : 'q'}">${esc(c.label)} ${v ? `${esc(v)}/${c.levels.length}` : 'offen'}</span>`; }).join('');
+  const town = a => (a.place || 'Ort unbekannt').replace(/^\d{5}\s+/, '');
+
+  // ── filter rows ──
+  const vBase = split ? hubSet(p, onAll, split.key) : onAll;
+  const variants = split ? split.options.map(o => ({ k: o[0], label: o[1], n: vBase.filter(a => critVal(a, split) === o[0]).length })).filter(v => v.n || F[split.key] === v.k) : [];
+  const rowA = variants.length > 1 ? `<div class="chips scroll" style="margin-bottom:8px"><button class="chip ${!isSet(F[split.key]) ? 'on' : ''}" data-act="hf" data-k="${split.key}" data-v="">Alle<small>${vBase.length}</small></button>${variants.map(v => `<button class="chip ${F[split.key] === v.k ? 'on' : ''}" data-act="hf" data-k="${split.key}" data-v="${v.k}">${esc(v.label)}<small>${v.n}</small></button>`).join('')}</div>` : '';
+  const active = dims.flatMap(d => !isSet(F[d.key]) || (split && d.key === split.key) ? [] : d.kind === 'many' ? F[d.key].map(x => ({ k: d.key, v: x, t: d.chip(x) })) : [{ k: d.key, v: '', t: d.chip(F[d.key]) }]);
+  const rowB = `<div class="chips scroll" style="margin-bottom:12px"><button class="chip sm" data-act="hfopen">${ICON.filter}Filter${active.length ? `<small>${active.length}</small>` : ''}</button>${active.map(x => `<button class="chip sm on" data-act="hfx" data-k="${x.k}" data-v="${esc(x.v)}" aria-label="${esc(x.t)} entfernen">${esc(x.t)}<small>✕</small></button>`).join('')}${active.length ? '<button class="chip sm" data-act="hfreset">Alle Filter aus</button>' : ''}</div>`;
+  if (!n) return `${inboxRow}${rowA}${rowB}<div class="card empty"><b>Kein Inserat passt</b>Mit diesen Filtern bleibt von ${onAll.length} Inseraten keines übrig.<br><button class="btn" data-act="hfreset">Alle Filter aus</button></div>`;
+
   const prices = S.map(a => a.price), lo = Math.min(...prices), hi = Math.max(...prices), q1 = quant(prices, .25), q3 = quant(prices, .75), med = median(prices);
-  const ages = S.map(standzeit), sorted = [...S].sort((a, b) => a.price - b.price);
   const dropped = S.filter(a => a.price < startPrice(a)).sort((a, b) => dropPct(b) - dropPct(a));
-  const newToday = S.filter(a => dayDiff(startOf(a), today) === 0).length, new7 = S.filter(a => dayDiff(startOf(a), today) < 7).length, new28 = S.filter(a => dayDiff(startOf(a), today) < 28).length;
-  const np = cur && p.newPrice ? p.newPrice[cur] : null, top = np ? Math.max(hi, np.price) : hi;
-  const ui = (k, cur, opts, wide) => `<div class="seg${wide ? ' wide' : ''}">${opts.map(o => `<button class="${cur === o[0] ? 'on' : ''}" data-act="ui" data-k="${k}" data-v="${o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
+  const newToday = S.filter(a => dayDiff(startOf(a), today) === 0).length, new7 = S.filter(a => dayDiff(startOf(a), today) < 7).length;
+  const np = isSet(F[p.split]) && p.newPrice ? p.newPrice[F[p.split]] : null, top = np ? Math.max(hi, np.price) : hi;
+  const cheapest = [...S].sort((a, b) => a.price - b.price)[0];
   const tile = (label, value, sub) => `<div class="tile"><span>${label}</span><b>${value}</b><small>${sub}</small></div>`;
+  const say = (kicker, text, sub) => `<div class="ctitle">${kicker}</div><p class="say">${text}</p>${sub ? `<p class="say-sub">${sub}</p>` : ''}`;
 
-  const filter = variants.length > 1 ? `<div class="chips scroll" style="margin-bottom:12px"><button class="chip ${!cur ? 'on' : ''}" data-act="ui" data-k="hubVar" data-v="">Alle<small>${onAll.length}</small></button>${variants.map(v => `<button class="chip ${cur === v.k ? 'on' : ''}" data-act="ui" data-k="hubVar" data-v="${v.k}">${esc(v.label)}<small>${v.n}</small></button>`).join('')}</div>` : '';
-
-  const hero = `<div class="card"><div class="chead" style="margin-bottom:16px"><div><div class="ctitle">Median der Angebotspreise</div><div class="hero-num">${eur(med)}</div><div class="hero-sub">${plural(n, 'Inserat', 'Inserate')} online${cur ? ' · ' + esc(variants.find(v => v.k === cur).label) : ''}</div></div>${newToday ? `<span class="pill blue">${newToday} neu heute</span>` : ''}</div>
+  const hero = `<div class="card"><div class="chead" style="margin-bottom:16px"><div><div class="ctitle">Median der Angebotspreise</div><div class="hero-num">${eur(med)}</div><div class="hero-sub">${n === onAll.length ? `${plural(n, 'Inserat', 'Inserate')} online` : `${n} von ${onAll.length} Inseraten`}</div></div>${newToday ? `<span class="pill blue">${newToday} neu heute</span>` : ''}</div>
       <div class="rng big">${rngMarks(prices, lo, top)}${np ? `<i class="np" style="left:${pct(np.price, lo, top).toFixed(1)}%"></i>` : ''}</div>
       <div class="five"><div><span>Min</span><b>${eur(lo)}</b></div><div><span>25 %</span><b>${eur(q1)}</b></div><div><span>Median</span><b>${eur(med)}</b></div><div><span>75 %</span><b>${eur(q3)}</b></div><div><span>Max</span><b>${eur(hi)}</b></div></div>
       ${np ? `<p class="note">Neu kostet er ${eur(np.price)} bei ${esc(np.src)} (Stand ${dDate(np.at)}). Der Median liegt bei ${Math.round(med / np.price * 100)} % davon.</p>` : ''}</div>`;
-
-  const vb = S.filter(a => a.priceType === 'vb').length;
   const tiles = `<div class="tiles sec">
       ${tile('Online', n, `${new7} neu in 7 Tagen`)}
+      ${tile('Günstigstes', eur(lo), `${esc(town(cheapest))} · ${signed(gap(cheapest))} zum Median`)}
       ${tile('Kaufzone', `bis ${eur(q1)}`, `${plural(S.filter(a => a.price <= q1).length, 'Inserat', 'Inserate')} im günstigsten Viertel`)}
       ${tile('Preis gesenkt', `${dropped.length} von ${n}`, dropped.length ? `im Mittel um ${Math.round(median(dropped.map(dropPct)))} %` : 'bisher keines')}
-      ${tile('Online seit', days(Math.round(median(ages))), `im Median · ältestes ${days(Math.max(...ages))}`)}
-      ${tile('Neu je Woche', nf1.format(new28 / 4), 'Schnitt aus 4 Wochen')}
-      ${np ? tile('Zum Neupreis', `${Math.round(med / np.price * 100)} %`, `neu ${eur(np.price)} bei ${esc(np.src)}`) : tile('Verhandelbar', `${vb} von ${n}`, 'mit „VB“ im Preis')}
     </div>`;
 
-  const pm = db.ui.hubPrice || 'verteilung';
-  const priceCard = `<div class="card"><div class="chead"><div><div class="ctitle">Preise</div><div class="cnum">${nf.format(lo)}–${nf.format(hi)} €</div></div>${ui('hubPrice', pm, [['verteilung', 'Verteilung'], ['einzeln', 'Einzeln']])}</div>
-      ${pm === 'verteilung' ? chartHist(prices, q1, med) + `<div class="legend"><span><i style="--c:rgba(168,232,16,.3)"></i>Kaufzone: das günstigste Viertel, bis ${eur(q1)}</span></div>` : chartBars(sorted, med) + '<div class="legend"><span>Ein Balken je Inserat, das günstigste links. Antippen öffnet es.</span></div>'}</div>`;
+  // ── Wo liegt ein Schnäppchen? ──
+  const deals = [...S].sort((a, b) => gap(a) - gap(b)), gmax = Math.max(1, Math.abs(gap(deals0(S, gap))), quant(S.map(a => Math.abs(gap(a))), .9));
+  const strong = S.filter(a => gap(a) <= -.05 * ref(a)).length;
+  const scoreText = a => scales.map(c => critVal(a, c) ? ` · ${esc(c.label)} ${esc(critVal(a, c))}/${c.levels.length}` : '').join('');
+  const dealRow = a => { const g = gap(a), w = Math.min(50, Math.abs(g) / gmax * 50), d = standzeit(a);
+    return `<button class="lrow" data-act="edit" data-id="${esc(a.id)}"><span class="l1"><i>${esc(a.title)}</i><b>${eur(a.price)}</b></span>
+      <span class="l1 dim"><i>${d ? days(d) : 'heute'}${scoreText(a)} · ${esc(town(a))}</i><b class="${g < 0 ? 'under' : ''}">${signed(g)}</b></span>
+      <span class="dvg"><i class="${g < 0 ? 'neg' : 'pos'}" style="width:${w.toFixed(1)}%"></i></span></button>`; };
+  const refNote = split && medOf.size > 1 && !isSet(F[split.key]) ? `Jedes Inserat wird mit dem Median seiner eigenen Variante verglichen: ${split.options.filter(o => medOf.has(o[0])).map(o => `${o[1]} ${eur(medOf.get(o[0]))}`).join(', ')}.` : `Verglichen mit dem Median aller ${isSet(F[p.split]) ? esc(dims.find(d => d.key === p.split).chip(F[p.split])) + '-' : ''}Inserate: ${eur(ref(S[0]))}.`;
+  const dealCard = `<div class="card">${say('Wo liegt ein Schnäppchen?', strong ? `${strong === 1 ? 'Ein Inserat liegt' : strong + ' Inserate liegen'} mindestens 5 % unter dem Median.` : 'Keines liegt deutlich unter dem Median.', `Am weitesten drunter: ${esc(town(deals[0]))} für ${eur(deals[0].price)}.`)}
+      ${deals.slice(0, 6).map(dealRow).join('')}
+      ${deals.length > 6 ? `<details class="more" ${db.ui.hubDeals ? 'open' : ''} data-keep="hubDeals"><summary>Alle ${deals.length} zeigen</summary>${deals.slice(6).map(dealRow).join('')}</details>` : ''}
+      <div class="legend"><span><i style="--c:var(--green)"></i>unter dem Median</span><span><i style="--c:#5a5a62"></i>darüber</span></div><p class="note">${refNote}</p></div>`;
 
-  const byOpts = [...(!cur && variants.length > 1 ? [[split.key, split.label]] : []), ...p.criteria.filter(c => c.type === 'scale').map(c => [c.key, c.label]), ['_preisart', 'Preisart']];
-  let by = db.ui.hubBy; if (!byOpts.some(o => o[0] === by)) by = byOpts[0][0];
-  const groups = (() => {
-    if (by === '_preisart') return [['fest', 'Festpreis'], ['vb', 'VB'], ['', 'Ohne Angabe']].map(o => ({ label: o[1], ads: S.filter(a => (a.priceType || '') === o[0]) }));
-    const c = p.criteria.find(c => c.key === by), opts = c.type === 'scale' ? c.levels.map(l => [l[0], `${l[0]} · ${l[1]}`]) : c.options;
-    return [...opts.map(o => ({ label: o[1], ads: S.filter(a => critVal(a, c) === o[0]) })), { label: 'Offen', ads: S.filter(a => !critVal(a, c)) }];
-  })().filter(g => g.ads.length);
-  const byCard = `<div class="card sec"><div class="ctitle" style="margin-bottom:10px">Preis nach …</div>${ui('hubBy', by, byOpts, true)}
-      <div style="margin-top:10px">${groups.map(g => { const v = g.ads.map(a => a.price); return `<div class="mrow" ${tipAttr([`${eur(median(v))} im Median`, `${plural(v.length, 'Inserat', 'Inserate')} · ${eur(Math.min(...v))} bis ${eur(Math.max(...v))}`])}><span>${esc(g.label)}<small>${v.length}</small></span><div class="rng">${rngMarks(v, lo, hi)}</div><span class="v">${eur(median(v))}</span></div>`; }).join('')}</div>
-      <div class="legend"><span><i style="--c:#5a5a62"></i>Spanne</span><span><i style="--c:var(--green)"></i>mittlere Hälfte</span><span><i style="--c:#fff"></i>Median</span></div>
-      <p class="note">Alle Zeilen teilen sich eine Skala von ${eur(lo)} bis ${eur(hi)}. Unter 3 Inseraten steht jedes als Punkt.</p></div>`;
+  // ── Was wird verlangt? ── (shows every price band, also with a band chosen)
+  const pBase = hubSet(p, onAll, 'preis'), pp = pBase.map(a => a.price), pq1 = quant(pp, .25), pq3 = quant(pp, .75);
+  const priceCard = `<div class="card sec">${say('Was wird verlangt?', pp.length > 3 ? `Die Hälfte will zwischen ${eur(pq1)} und ${eur(pq3)}.` : `Zu wenige Inserate für eine Verteilung.`, isSet(F.preis) ? `Gewählt: ${dims.find(d => d.key === 'preis').chip(F.preis)}. Noch einmal antippen hebt die Auswahl auf.` : 'Tippe eine Säule an, um nur diese Preisspanne zu sehen.')}
+      ${chartHist(pp, pq1, median(pp), F.preis)}${isSet(F.preis) ? '' : `<div class="legend"><span><i style="--c:rgba(168,232,16,.3)"></i>Kaufzone: das günstigste Viertel, bis ${eur(pq1)}</span></div>`}</div>`;
 
-  const young = S.filter(a => standzeit(a) <= 30), old = S.filter(a => standzeit(a) > 30);
-  const scatterCard = n > 2 ? `<div class="card sec"><div class="chead" style="margin-bottom:10px"><div><div class="ctitle">Preis und Tage online</div>${young.length > 2 && old.length > 2 ? `<div class="hero-sub" style="margin-top:4px">Median bis 30 Tage: <b style="color:var(--ink)">${eur(median(young.map(a => a.price)))}</b> · länger: <b style="color:var(--ink)">${eur(median(old.map(a => a.price)))}</b></div>` : ''}</div></div>
-      ${chartScatter(S)}<p class="note">Ein Punkt je Inserat. Antippen öffnet es.</p></div>` : '';
-
+  // ── Wer senkt den Preis? ──
+  const sm = median(S.map(startPrice)), hiS = S.filter(a => startPrice(a) > sm), loS = S.filter(a => startPrice(a) <= sm);
   const dLo = Math.min(...dropped.map(a => a.price)), dHi = Math.max(...dropped.map(startPrice));
   const dropRow = a => `<button class="drow" data-act="edit" data-id="${esc(a.id)}"><span class="t"><span>${esc(a.title)}</span><b>−${Math.round(dropPct(a))} %</b></span>
       <span class="dumb"><i class="l" style="left:${pct(a.price, dLo, dHi).toFixed(1)}%;width:${(pct(startPrice(a), dLo, dHi) - pct(a.price, dLo, dHi)).toFixed(1)}%"></i><i class="a" style="left:${pct(startPrice(a), dLo, dHi).toFixed(1)}%"></i><i class="z" style="left:${pct(a.price, dLo, dHi).toFixed(1)}%"></i></span>
-      <em><span>${esc(a.place || '')}</span><span>${eur(startPrice(a))} → ${eur(a.price)}</span></em></button>`;
-  const dropCard = dropped.length ? `<div class="card sec"><div class="chead" style="margin-bottom:6px"><div><div class="ctitle">Preissenkungen</div><div class="cnum">${dropped.length} von ${n}</div></div><span class="pill green">im Mittel −${Math.round(median(dropped.map(dropPct)))} %</span></div>
-      ${dropped.slice(0, 5).map(dropRow).join('')}
-      ${dropped.length > 5 ? `<details class="more" ${db.ui.hubDrops ? 'open' : ''} data-keep="hubDrops"><summary>Alle ${dropped.length} zeigen</summary>${dropped.slice(5).map(dropRow).join('')}</details>` : ''}
-      <div class="legend"><span><i style="--c:#6f6f77;border-radius:50%"></i>Startpreis</span><span><i style="--c:var(--green);border-radius:50%"></i>Preis heute</span></div></div>` : '';
+      <em><span>${esc(town(a))} · ${since(standzeit(a))}</span><span>${eur(startPrice(a))} → ${eur(a.price)}</span></em></button>`;
+  const pathCard = `<div class="card sec">${say('Wer senkt den Preis?', dropped.length ? `${dropped.length} von ${n} haben gesenkt, im Mittel um ${Math.round(median(dropped.map(dropPct)))} %.` : `Von ${plural(n, 'Inserat', 'Inseraten')} hat keines gesenkt.`, hiS.length > 4 && loS.length > 4 ? `Start über ${eur(sm)}: ${hiS.filter(a => a.price < startPrice(a)).length} von ${hiS.length} gesenkt. Start bis ${eur(sm)}: ${loS.filter(a => a.price < startPrice(a)).length} von ${loS.length}.` : '')}
+      ${chartPaths(S)}
+      <div class="legend"><span><i style="--c:var(--green)"></i>gesenkt</span><span><i style="--c:#6f6f77"></i>unverändert</span></div>
+      <p class="note">Eine Linie je Inserat, vom Einstellen bis heute. Schräg heißt: Der Preis fiel zwischen zwei Abrufen, der Tag ist nicht bekannt.</p>
+      ${dropped.length ? `<details class="more" ${db.ui.hubDrops ? 'open' : ''} data-keep="hubDrops"><summary>${dropped.length === 1 ? 'Die Senkung' : 'Die ' + dropped.length + ' Senkungen'} im Einzelnen</summary>${dropped.map(dropRow).join('')}</details>` : ''}</div>`;
 
-  const weekCard = `<div class="card sec"><div class="chead"><div><div class="ctitle">Neu eingestellt je Woche</div><div class="cnum">${nf1.format(new28 / 4)}<span style="font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0">im Schnitt</span></div></div></div>
-      ${chartWeeks(weekBins(S, 8))}<p class="note">Zählt nur Inserate, die heute noch online sind. Was schon wieder weg ist, fehlt.</p></div>`;
+  // ── Ab welchem Preis bleibt er liegen? ── four bands with about the same number of listings
+  let bandCard = '';
+  if (pp.length >= 8) {
+    const e = [Math.min(...pp), Math.round(pq1), Math.round(median(pp)), Math.round(pq3), Math.max(...pp)];
+    const bands = [0, 1, 2, 3].map(i => { const from = i ? e[i] + 1 : e[0], to = e[i + 1], ads = pBase.filter(a => a.price >= from && a.price <= to); return { from, to, ads, d: ads.length ? median(ads.map(standzeit)) : null, old: ads.filter(a => standzeit(a) > 30).length, label: i === 0 ? `bis ${eur(to)}` : i === 3 ? `ab ${eur(from)}` : `${nf.format(from)}–${nf.format(to)} €` }; }).filter(b => b.ads.length);
+    const dmax = Math.max(1, ...bands.map(b => b.d)), slow = bands.reduce((m, b) => b.d > m.d ? b : m), fast = bands.reduce((m, b) => b.d < m.d ? b : m);
+    const mixed = split && !isSet(F[split.key]) && new Set(pBase.map(a => critVal(a, split))).size > 1;
+    bandCard = `<div class="card sec">${say('Ab welchem Preis bleibt er liegen?', bands.length > 1 && slow.d - fast.d >= 5 ? `Am längsten online: ${slow.label}, im Median ${since(Math.round(slow.d))}. Am kürzesten: ${fast.label}, ${since(Math.round(fast.d))}.` : 'Der Preis macht bei der Standzeit bisher kaum einen Unterschied.', mixed ? 'Hier sind die Varianten gemischt. Wähle oben eine Variante, dann wird das Bild klarer.' : 'Tippe eine Zeile an, um nur diese Preisspanne zu sehen.')}
+      ${bands.map(b => { const on = !isSet(F.preis) || (F.preis[0] === b.from && F.preis[1] === b.to); return `<button class="mrow w3 tap" data-act="hfrange" data-k="preis" data-a="${b.from}" data-b="${b.to}" ${tipAttr([`${days(Math.round(b.d))} im Median`, `${plural(b.ads.length, 'Inserat', 'Inserate')}, davon ${b.old} länger als 30 Tage`])}><span>${b.label}<small>${b.ads.length}</small></span><span class="hb"><i style="width:${Math.max(3, b.d / dmax * 100).toFixed(1)}%;${on ? '' : 'background:#3a3a40'}"></i></span><span class="v">${days(Math.round(b.d))}</span></button>`; }).join('')}
+      <p class="note">Balken = Tage online im Median. Was schon verkauft ist, fehlt hier; günstige Inserate verschwinden schneller, alte sind deshalb meist die teuren.</p></div>`;
+  }
 
-  const scaleCards = p.criteria.filter(c => c.type === 'scale').map(c => {
-    const cnt = l => S.filter(a => critVal(a, c) === l[0]).length, vals = S.map(a => +critVal(a, c)).filter(Boolean), open = n - vals.length, max = Math.max(1, ...c.levels.map(cnt));
-    const mine = S.filter(a => critVal(a, c) && a.criteria[c.key].src !== 'text').length;
-    return `<div class="card sec"><div class="chead" style="margin-bottom:8px"><div><div class="ctitle">${esc(c.label)}</div><div class="cnum">${vals.length ? `${nf1.format(mean(vals))}<span style="font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0">von ${c.levels.length} Punkten</span>` : 'noch offen'}</div></div>${open ? `<span class="pill plain">${open} offen</span>` : ''}</div>
-      ${c.levels.map(l => { const k = cnt(l); return `<div class="hbar"><span>${l[0]} · ${esc(l[1])}</span><div class="track"><div class="fill" style="width:${k ? Math.max(4, k / max * 100).toFixed(1) : 0}%"></div></div><span class="v">${k}</span></div>`; }).join('')}
-      ${vals.length ? `<p class="note">${mine} von ${vals.length} hast du selbst bewertet${vals.length - mine ? ', der Rest ist aus dem Anzeigentext vorbelegt' : ''}.</p>` : `<p class="note">Vergib die Punkte je Inserat unter „Ändern“.</p>`}</div>`;
-  }).join('');
+  // ── Was treibt den Preis? ── difference to the variant's median, with against without
+  const tests = [
+    ...p.criteria.filter(c => c.type === 'tri').map(c => ({ label: `${c.short || c.label} genannt`, a: 'mit', b: 'ohne Angabe', yes: x => critVal(x, c) === 'ja', pool: () => true })),
+    ...scales.map(c => { const cut = c.levels[1][0]; return { label: `${c.label} ab ${cut}`, a: `ab ${cut}`, b: 'darunter', yes: x => +critVal(x, c) >= +cut, pool: x => !!critVal(x, c) }; }),
+    { label: 'Festpreis statt VB', a: 'Festpreis', b: 'VB', yes: x => x.priceType === 'fest', pool: x => !!x.priceType },
+    { label: 'Länger als 30 Tage online', a: 'länger', b: 'kürzer', yes: x => standzeit(x) > 30, pool: () => true },
+  ].map(t => { const pool = S.filter(t.pool), A = pool.filter(t.yes), B = pool.filter(x => !t.yes(x)); return { ...t, nA: A.length, nB: B.length, eff: A.length > 4 && B.length > 4 ? median(A.map(gap)) - median(B.map(gap)) : null }; }).filter(t => t.eff != null).sort((x, y) => Math.abs(y.eff) - Math.abs(x.eff));
+  const moves = tests.filter(t => Math.abs(t.eff) >= 5), flat = tests.filter(t => Math.abs(t.eff) < 5), emax = Math.max(1, ...tests.map(t => Math.abs(t.eff)));
+  const driverCard = tests.length ? `<div class="card sec">${say('Was treibt den Preis?', moves.length ? `${esc(moves[0].label)}: ${signed(moves[0].eff)} im Median.` : 'Kein Merkmal verschiebt den Preis um 5 € oder mehr.', moves.length ? `${moves[0].nA} ${esc(moves[0].a)} gegen ${moves[0].nB} ${esc(moves[0].b)}.` : '')}
+      ${moves.map(t => `<div class="frow2" ${tipAttr([`${signed(t.eff)} im Median`, `${t.nA} ${t.a} · ${t.nB} ${t.b}`])}><span class="l1"><i>${esc(t.label)}</i><b>${signed(t.eff)}</b></span><span class="l1 dim"><i>${t.nA} ${esc(t.a)} · ${t.nB} ${esc(t.b)}</i></span><span class="dvg"><i class="${t.eff < 0 ? 'neg grey' : 'pos green'}" style="width:${(Math.abs(t.eff) / emax * 50).toFixed(1)}%"></i></span></div>`).join('')}
+      ${moves.length ? '<div class="legend"><span><i style="--c:var(--green)"></i>teurer</span><span><i style="--c:#8a8a92"></i>günstiger</span></div>' : ''}
+      ${flat.length ? `<p class="say-sub" style="margin-top:14px">Kaum Einfluss, unter 5 €: ${flat.map(t => esc(t.label)).join(', ')}.</p>` : ''}
+      <p class="note">Verglichen wird der Abstand zum Median der eigenen Variante. Merkmale mit weniger als 5 Inseraten auf einer Seite fehlen; auch darüber kann ein Unterschied bei so wenigen noch Zufall sein.</p></div>` : '';
 
-  const tris = p.criteria.filter(c => c.type === 'tri');
-  const triCard = tris.length ? `<div class="card sec"><div class="ctitle" style="margin-bottom:8px">Lieferumfang und Merkmale</div>
-      ${tris.map(c => { const ja = S.filter(a => critVal(a, c) === 'ja').length, nein = S.filter(a => critVal(a, c) === 'nein').length, off = n - ja - nein;
-        return `<div class="mrow w3" ${tipAttr([`${ja} von ${n} ja`, `${nein} nein · ${off} ohne Angabe`])}><span>${esc(c.short || c.label)}</span><div class="mbar">${ja ? `<i style="flex:${ja}"></i>` : ''}${nein ? `<i style="flex:${nein};--c:#6f6f77"></i>` : ''}${off ? `<i style="flex:${off};--c:var(--card2)"></i>` : ''}</div><span class="v">${ja}<small>von ${n}</small></span></div>`; }).join('')}
-      <div class="legend"><span><i style="--c:var(--green)"></i>ja</span><span><i style="--c:#6f6f77"></i>nein</span><span><i style="--c:var(--card2)"></i>keine Angabe</span></div></div>` : '';
-
-  const known = S.filter(a => a.sellerSince), five = new Date(today); five.setFullYear(five.getFullYear() - 5);
-  const offerCard = `<div class="card sec"><div class="ctitle" style="margin-bottom:12px">Angebot und Verkäufer</div><div class="stats">
-      <div><span>Mit Versand</span><b>${S.filter(a => a.shipping === 'versand').length}</b></div><div><span>Nur Abholung</span><b>${S.filter(a => a.shipping === 'abholung').length}</b></div><div><span>Festpreis</span><b>${S.filter(a => a.priceType === 'fest').length}</b></div>
-      <div><span>Mit VB</span><b>${vb}</b></div><div><span>Konto 5+ Jahre</span><b>${known.filter(a => new Date(a.sellerSince) <= five).length}</b></div><div><span>Konto &lt; 1 Jahr</span><b>${known.filter(a => dayDiff(a.sellerSince, today) < 365).length}</b></div></div></div>`;
-
-  const lm = db.ui.hubList || 'guenstig';
-  const list = { guenstig: sorted, neu: [...S].sort((a, b) => new Date(startOf(b)) - new Date(startOf(a))), alt: [...S].sort((a, b) => standzeit(b) - standzeit(a)) }[lm].slice(0, 5);
-  const scales = p.criteria.filter(c => c.type === 'scale');
-  const listCard = `<div class="card sec"><div class="chead" style="margin-bottom:4px"><div class="ctitle" style="padding-top:7px">Top 5</div>${ui('hubList', lm, [['guenstig', 'Günstigste'], ['neu', 'Neueste'], ['alt', 'Älteste']])}</div>
-      ${list.map(a => `<button class="lrow" data-act="edit" data-id="${esc(a.id)}"><span class="l1"><i>${esc(a.title)}</i><b>${eur(a.price)}</b></span><span class="l2">${esc(a.place || 'Ort unbekannt')} · ${standzeit(a) ? `seit ${days(standzeit(a))} online` : 'heute eingestellt'}</span>
-        <span class="tags" style="margin:8px 0 0">${scales.map(c => { const v = critVal(a, c), r = v ? (v - 1) / (c.levels.length - 1) : null; return `<span class="tag ${v ? (r >= .66 ? 'ok' : r <= .34 ? 'no' : '') : 'q'}">${esc(c.label)} ${v ? `${esc(v)}/${c.levels.length}` : 'offen'}</span>`; }).join('')}</span></button>`).join('')}</div>`;
+  // ── Wie viel kommt nach? ──
+  const wBase = hubSet(p, onAll, 'woche'), wb = weekBins(wBase, 8);
+  const weekCard = `<div class="card sec">${say('Wie viel kommt nach?', `${wb[7].n} von ${wBase.length} Inseraten sind höchstens 7 Tage alt.`, isSet(F.woche) ? `Gewählt: ${dims.find(d => d.key === 'woche').chip(F.woche)}. Noch einmal antippen hebt die Auswahl auf.` : 'Tippe eine Woche an, um nur ihre Inserate zu sehen.')}
+      ${chartWeeks(wb, F.woche)}<p class="note">Zählt nur Inserate, die heute noch online sind. Ältere Wochen wirken kleiner, weil Verkauftes fehlt; der echte Nachschub je Woche zeigt sich erst mit den Abrufen der nächsten Wochen.</p></div>`;
 
   const tl = timeline(S, 60), mode = db.ui.hubChart || 'median';
-  const trend = `<div class="card sec"><div class="chead"><div><div class="ctitle">Verlauf</div><div class="cnum">${mode === 'median' ? eur(med) : n}</div></div>${ui('hubChart', mode, [['median', 'Median'], ['anzahl', 'Anzahl']])}</div>
-      ${mode === 'median' ? chartLine(tl) : chartCount(tl)}
-      ${tl.length > 1 ? `<div class="cfoot"><span>${dShort(tl[0].d)}</span><span>heute</span></div>` : ''}
-      <p class="note">${tl.length ? `Beginnt mit dem ersten Abruf am ${dShort(tl[0].d)} und` : 'Die Linie'} wächst mit jedem weiteren Abruf.</p></div>`;
+  const trend = tl.length > 3 ? `<div class="card sec"><div class="chead"><div><div class="ctitle">Verlauf seit dem ersten Abruf</div><div class="cnum">${mode === 'median' ? eur(med) : n}</div></div><div class="seg">${[['median', 'Median'], ['anzahl', 'Anzahl']].map(o => `<button class="${mode === o[0] ? 'on' : ''}" data-act="ui" data-k="hubChart" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>
+      ${mode === 'median' ? chartLine(tl) : chartCount(tl)}<div class="cfoot"><span>${dShort(tl[0].d)}</span><span>heute</span></div></div>`
+    : `<p class="hint" style="margin-top:16px">Der Verlauf des Medians erscheint ab dem vierten Tag mit Abruf. Bisher: ${plural(tl.length, 'Tag', 'Tage')}.</p>`;
 
-  const logs = adsOf(p.id).flatMap(a => a.log.map(l => ({ ...l, title: a.title }))).sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 6);
-  return `${inboxRow}${filter}${hero}${tiles}${priceCard}${byCard}${scatterCard}${dropCard}${weekCard}${scaleCards}${triCard}${offerCard}${listCard}${trend}
+  const logs = adsOf(p.id).flatMap(a => a.log.filter(l => l.type !== 'erfasst' && new Date(l.at) > new Date(a.capturedAt)).map(l => ({ ...l, title: a.title }))).sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 5);
+  return `${inboxRow}${rowA}${rowB}${hero}${tiles}${dealCard}${priceCard}${pathCard}${bandCard}${driverCard}${weekCard}${trend}
     ${ar.length ? `<a class="row sec" style="--c:var(--purple)" data-tab href="#/p/${p.id}/archiv"><b>${plural(ar.length, 'Inserat ist', 'Inserate sind')} nicht mehr online</b><span>Im Archiv ansehen</span></a>` : ''}
-    ${logs.length ? `<p class="lbl sec" style="margin-top:20px">Letzte Änderungen</p><div class="rows">${logs.map(l => `<div class="row" style="--c:${LOGC[l.type] || '#8a8a92'}"><b>${esc(l.text)}</b><span>${esc(l.title)} · ${dTime(l.at)}</span></div>`).join('')}</div>` : ''}`;
+    ${logs.length ? `<p class="lbl sec" style="margin-top:20px">Seit dem ersten Abruf geändert</p><div class="rows">${logs.map(l => `<div class="row" style="--c:${LOGC[l.type] || '#8a8a92'}"><b>${esc(l.text)}</b><span>${esc(l.title)} · ${dDate(l.at)}</span></div>`).join('')}</div>` : ''}`;
 }
 
 function adTags(p, a) {
@@ -1095,6 +1165,14 @@ const SHEETS = {
     return `${head(sheet.title)}<div class="sheet-body"><p class="lbl" style="font-size:15px">${esc(sheet.text)}</p></div>
       <div class="sheet-foot"><button class="btn ghost" data-act="close">Abbrechen</button><button class="btn danger" data-act="confirmed">${esc(sheet.yes)}</button></div>`;
   },
+  hubfilter() {
+    const p = curP(), F = hubF(p), all = adsOf(p.id, 'online'), n = hubSet(p, all).length;
+    return `${head('Filter')}<div class="sheet-body">
+      ${hubDims(p).filter(d => d.kind !== 'range').map(d => { const base = hubSet(p, all, d.key);
+        return `<h3>${esc(d.label)}</h3><div class="chips">${d.opts.map(o => { const on = d.kind === 'many' ? (F[d.key] || []).includes(o[0]) : F[d.key] === o[0]; return `<button class="chip sm ${on ? 'on' : ''}" data-act="hf" data-k="${d.key}" data-v="${o[0]}">${esc(o[1])}<small>${base.filter(a => d.test(a, o[0])).length}</small></button>`; }).join('')}</div>`; }).join('')}
+      <p class="note" style="margin-top:20px">Die Zahl an jeder Auswahl sagt, wie viele Inserate mit ihr übrig bleiben. Bei Zustand und Vertrauen fallen Inserate ohne Bewertung raus. Preisspanne und Woche wählst du direkt in den Grafiken.</p></div>
+      <div class="sheet-foot"><button class="btn ghost" data-act="hfreset">Alle aus</button><button class="btn" data-act="close">${plural(n, 'Inserat', 'Inserate')} zeigen</button></div>`;
+  },
   settings() {
     return `${head('Sichern')}<div class="sheet-body">
       <p class="lbl">Deine Daten liegen nur in diesem Browser. Sichere sie regelmäßig als Datei.</p>
@@ -1168,6 +1246,14 @@ const ACT = {
   close: () => { closeSheet(); render(); },
   settings: () => openSheet({ type: 'settings' }),
   ui: t => { db.ui[t.dataset.k] = t.dataset.v; save(); render(); },
+  // Hub filters: toggle an option, drop one, drop all, or take a span from a chart
+  hf: t => { const p = curP(), F = hubF(p), k = t.dataset.k, v = t.dataset.v, d = hubDims(p).find(d => d.key === k);
+    if (d.kind === 'many') F[k] = (F[k] || []).includes(v) ? F[k].filter(x => x !== v) : [...(F[k] || []), v]; else F[k] = !v || F[k] === v ? null : v;
+    save(); if (sheet) renderSheet(); else render(); },
+  hfx: t => { const F = hubF(curP()), k = t.dataset.k, v = t.dataset.v; F[k] = v ? F[k].filter(x => x !== v) : null; save(); render(); },
+  hfreset: () => { db.ui.hubF[route.pid] = {}; save(); if (sheet) renderSheet(); else render(); },
+  hfopen: () => openSheet({ type: 'hubfilter' }),
+  hfrange: t => { const F = hubF(curP()), k = t.dataset.k, v = [+t.dataset.a, +t.dataset.b]; F[k] = F[k] && F[k][0] === v[0] && F[k][1] === v[1] ? null : v; save(); render(); },
   lvopen: t => { const k = t.dataset.k; sheet.lvOpen = sheet.lvOpen || {}; sheet.lvOpen[k] = !(sheet.lvOpen[k] ?? !sheet.draft.criteria[k]?.v); renderSheet(); },
   sort: t => { db.ui.sort = t.dataset.v; save(); render(); },
   reload: () => { toast('Lädt …'); loadFeed(curP()).then(() => toast(feeds[route.pid].error ? 'Abruf fehlgeschlagen' : 'Aktuell')); },
