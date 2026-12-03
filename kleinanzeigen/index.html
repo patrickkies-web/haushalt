@@ -311,6 +311,21 @@
     .mrow.tap { width: 100%; text-align: left; }
     .mrow .hb { display: block; height: 10px; }
     .mrow .hb i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--green); }
+    /* one bar per listing: solid to today's price, see-through on to the first price */
+    .bscale { position: relative; display: flex; justify-content: space-between; color: var(--faint); font-size: 11px; margin: 16px 0 2px; font-variant-numeric: tabular-nums; }
+    .bscale i { position: absolute; top: 0; transform: translateX(-50%); font-style: normal; color: var(--ink); white-space: nowrap; }
+    .brow { display: block; width: 100%; text-align: left; padding: 8px 0 7px; }
+    .brow .l1 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; }
+    .brow .l1 i { font-style: normal; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brow .l1 small { color: var(--muted); font-size: 12px; margin-left: 7px; }
+    .brow .l1 b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .brow .l1 s { color: var(--faint); font-weight: 400; font-size: 12px; margin-right: 7px; }
+    .brow .bar { position: relative; display: block; height: 14px; margin-top: 5px; }
+    .brow .bar i { position: absolute; left: 0; top: 0; height: 100%; display: block; border-radius: 0 4px 4px 0; }
+    .brow .now { background: var(--green); }
+    .brow .was { background: var(--green); opacity: .28; }
+    .brow .bar .med { top: -3px; height: 20px; width: 2px; margin-left: -1px; border-radius: 1px; background: #fff; box-shadow: 0 0 0 1.5px var(--card); }
+    .brow:active .now { opacity: .85; }
     .lrow { display: block; width: 100%; text-align: left; padding: 12px 0; border-top: 1px solid var(--card2); }
     .lrow:first-of-type { border-top: 0; }
     .lrow .l1 { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; }
@@ -866,6 +881,23 @@ function tabHub(p) {
       ${tile('Preis gesenkt', `${dropped.length} von ${n}`, dropped.length ? `im Mittel um ${Math.round(median(dropped.map(dropPct)))} %` : 'bisher keines')}
     </div>`;
 
+  // ── Was kostet jedes Inserat? ── one bar per listing, top to bottom:
+  // solid up to today's price, see-through from there up to the price it started with
+  const bSort = db.ui.hubBarSort || 'preis', fromZero = db.ui.hubBarZoom === 'null';
+  const bTop = Math.max(...S.map(a => Math.max(a.price, startPrice(a)))), b0 = fromZero ? 0 : Math.floor(lo * .85 / 50) * 50;
+  const bX = v => Math.max(0, Math.min(100, pct(v, b0, bTop))).toFixed(1);
+  const bOrder = { preis: (a, b) => a.price - b.price || standzeit(a) - standzeit(b), senkung: (a, b) => (startPrice(b) - b.price) - (startPrice(a) - a.price) || a.price - b.price, neu: (a, b) => new Date(startOf(b)) - new Date(startOf(a)) || a.price - b.price }[bSort];
+  const mixedVar = split && !isSet(F[split.key]) && medOf.size > 1;
+  const barRow = a => { const st = startPrice(a), cut = st > a.price, d = standzeit(a);
+    return `<button class="brow" data-act="edit" data-id="${esc(a.id)}" aria-label="${esc(town(a))}: ${eur(a.price)}${cut ? `, gestartet mit ${eur(st)}` : ''}"><span class="l1"><i>${esc(town(a))}<small>${d ? days(d) : 'heute'}${mixedVar ? ' · ' + esc(critLabel(a, split)) : ''}</small></i><b>${cut ? `<s>${eur(st)}</s>` : ''}${eur(a.price)}</b></span>
+      <span class="bar">${cut ? `<i class="was" style="width:${bX(st)}%"></i>` : ''}<i class="now" style="width:${bX(a.price)}%"></i><i class="med" style="left:${bX(med)}%"></i></span></button>`; };
+  const barCard = `<div class="card">${say('Was kostet jedes Inserat?', `${plural(n, 'Inserat', 'Inserate')} von ${eur(lo)} bis ${eur(hi)}${dropped.length ? `, ${dropped.length} davon gesenkt` : ''}.`)}
+      <p class="lbl" style="margin:14px 0 6px">Sortiert nach</p><div class="seg wide">${[['preis', 'Preis'], ['senkung', 'Senkung'], ['neu', 'Neueste']].map(o => `<button class="${bSort === o[0] ? 'on' : ''}" data-act="ui" data-k="hubBarSort" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
+      <div class="bscale"><span>${eur(b0)}</span><i style="left:${Math.max(24, Math.min(76, +bX(med)))}%">Median ${eur(med)}</i><span>${eur(bTop)}</span></div>
+      ${[...S].sort(bOrder).map(barRow).join('')}
+      <div class="legend"><span><i style="--c:var(--green)"></i>Preis heute</span><span><i style="--c:rgba(168,232,16,.3)"></i>bis zum ersten Preis</span><span><i style="--c:#fff;width:2px;border-radius:1px"></i>Median</span></div>
+      <p class="note">${fromZero ? 'Die Balken beginnen bei 0 €.' : `Die Balken beginnen bei ${eur(b0)}, damit die Unterschiede sichtbar bleiben.`} <button class="lv-toggle" style="margin:0" data-act="ui" data-k="hubBarZoom" data-v="${fromZero ? 'ausschnitt' : 'null'}">${fromZero ? 'Ausschnitt zeigen' : 'Ab 0 € zeigen'}</button></p></div>`;
+
   // ── Wo liegt ein Schnäppchen? ──
   const deals = [...S].sort((a, b) => gap(a) - gap(b)), gmax = Math.max(1, Math.abs(gap(deals0(S, gap))), quant(S.map(a => Math.abs(gap(a))), .9));
   const strong = S.filter(a => gap(a) <= -.05 * ref(a)).length;
@@ -875,7 +907,7 @@ function tabHub(p) {
       <span class="l1 dim"><i>${d ? days(d) : 'heute'}${scoreText(a)} · ${esc(town(a))}</i><b class="${g < 0 ? 'under' : ''}">${signed(g)}</b></span>
       <span class="dvg"><i class="${g < 0 ? 'neg' : 'pos'}" style="width:${w.toFixed(1)}%"></i></span></button>`; };
   const refNote = split && medOf.size > 1 && !isSet(F[split.key]) ? `Jedes Inserat wird mit dem Median seiner eigenen Variante verglichen: ${split.options.filter(o => medOf.has(o[0])).map(o => `${o[1]} ${eur(medOf.get(o[0]))}`).join(', ')}.` : `Verglichen mit dem Median aller ${isSet(F[p.split]) ? esc(dims.find(d => d.key === p.split).chip(F[p.split])) + '-' : ''}Inserate: ${eur(ref(S[0]))}.`;
-  const dealCard = `<div class="card">${say('Wo liegt ein Schnäppchen?', strong ? `${strong === 1 ? 'Ein Inserat liegt' : strong + ' Inserate liegen'} mindestens 5 % unter dem Median.` : 'Keines liegt deutlich unter dem Median.', `Am weitesten drunter: ${esc(town(deals[0]))} für ${eur(deals[0].price)}.`)}
+  const dealCard = `<div class="card sec">${say('Wo liegt ein Schnäppchen?', strong ? `${strong === 1 ? 'Ein Inserat liegt' : strong + ' Inserate liegen'} mindestens 5 % unter dem Median.` : 'Keines liegt deutlich unter dem Median.', `Am weitesten drunter: ${esc(town(deals[0]))} für ${eur(deals[0].price)}.`)}
       ${deals.slice(0, 6).map(dealRow).join('')}
       ${deals.length > 6 ? `<details class="more" ${db.ui.hubDeals ? 'open' : ''} data-keep="hubDeals"><summary>Alle ${deals.length} zeigen</summary>${deals.slice(6).map(dealRow).join('')}</details>` : ''}
       <div class="legend"><span><i style="--c:var(--green)"></i>unter dem Median</span><span><i style="--c:#5a5a62"></i>darüber</span></div><p class="note">${refNote}</p></div>`;
@@ -934,7 +966,7 @@ function tabHub(p) {
     : `<p class="hint" style="margin-top:16px">Der Verlauf des Medians erscheint ab dem vierten Tag mit Abruf. Bisher: ${plural(tl.length, 'Tag', 'Tage')}.</p>`;
 
   const logs = adsOf(p.id).flatMap(a => a.log.filter(l => l.type !== 'erfasst' && new Date(l.at) > new Date(a.capturedAt)).map(l => ({ ...l, title: a.title }))).sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 5);
-  return `${inboxRow}${rowA}${rowB}${hero}${tiles}${dealCard}${priceCard}${pathCard}${bandCard}${driverCard}${weekCard}${trend}
+  return `${inboxRow}${rowA}${rowB}${hero}${tiles}${barCard}${dealCard}${priceCard}${pathCard}${bandCard}${driverCard}${weekCard}${trend}
     ${ar.length ? `<a class="row sec" style="--c:var(--purple)" data-tab href="#/p/${p.id}/archiv"><b>${plural(ar.length, 'Inserat ist', 'Inserate sind')} nicht mehr online</b><span>Im Archiv ansehen</span></a>` : ''}
     ${logs.length ? `<p class="lbl sec" style="margin-top:20px">Seit dem ersten Abruf geändert</p><div class="rows">${logs.map(l => `<div class="row" style="--c:${LOGC[l.type] || '#8a8a92'}"><b>${esc(l.text)}</b><span>${esc(l.title)} · ${dDate(l.at)}</span></div>`).join('')}</div>` : ''}`;
 }
