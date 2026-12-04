@@ -452,7 +452,7 @@ const PRODUCTS = [{
 }];
 const P = id => PRODUCTS.find(p => p.id === id);
 const SRC = [['text', 'Text'], ['foto', 'Foto'], ['erfragt', 'Erfragt']];
-const REASONS = [['weg', 'Bei Kleinanzeigen verschwunden'], ['reserviert', 'Reserviert oder verkauft markiert'], ['aussortiert', 'Von mir aussortiert']];
+const REASONS = [['weg', 'Bei Kleinanzeigen verschwunden'], ['reserviert', 'Reserviert oder verkauft markiert'], ['neu', 'Neu eingestellt, gleiches Gerät'], ['aussortiert', 'Von mir aussortiert']];
 
 // ── Helfer ─────────────────────────────────────────────────────────────────
 const $ = s => document.querySelector(s);
@@ -617,8 +617,9 @@ function applyChecks(p) {
       if (a.feedApplied && new Date(c.at) <= new Date(a.feedApplied)) continue;
       if (c.online === false) {
         if (a.status === 'online') {
-          addLog(a, 'archiv', a.lastSeenAt ? `Nicht mehr online, verschwunden zwischen ${dShort(a.lastSeenAt)} und ${dShort(c.at)}` : 'Nicht mehr online', c.at);
-          Object.assign(a, { status: 'archiv', removedAt: c.at, removedApprox: !!a.lastSeenAt, removedReason: 'weg', removedBy: 'claude', updatedAt: nowIso() });
+          // "endedAt" is set when the moment is known, e.g. when the device was posted again
+          addLog(a, 'archiv', c.relist ? 'Gelöscht und neu eingestellt, die Linie läuft im neuen Inserat weiter' : a.lastSeenAt && !c.endedAt ? `Nicht mehr online, verschwunden zwischen ${dShort(a.lastSeenAt)} und ${dShort(c.at)}` : 'Nicht mehr online', c.endedAt || c.at);
+          Object.assign(a, { status: 'archiv', removedAt: c.endedAt || c.at, removedApprox: !c.endedAt && !!a.lastSeenAt, removedReason: c.relist ? 'neu' : 'weg', removedBy: 'claude', updatedAt: nowIso(), ...(c.relist ? { relistedAs: String(c.relist) } : {}) });
         }
       } else {
         if (a.status === 'archiv' && a.removedBy === 'claude') { Object.assign(a, { status: 'online', removedAt: null, removedApprox: false, removedReason: null, removedBy: null }); addLog(a, 'zurueck', 'Wieder online', c.at); }
@@ -785,38 +786,72 @@ function chartHist(prices, q1, med, sel) {
   return s + '</svg>';
 }
 
-// One line per listing over the last 90 days: where it started, when it fell, where it stands today.
-// A price that fell between two looks at the market, day unknown, is drawn as a slope between them.
-function chartPaths(ads) {
-  const W = 320, H = 196, L = 34, R = 10, T = 10, base = H - 22, span = 90;
-  const t1 = Date.now(), t0 = sod(new Date()).getTime() - span * 864e5;
-  const lines = ads.map(a => {
-    const pr = [...a.prices].sort((x, y) => new Date(x.at) - new Date(y.at)).map(e => ({ t: Math.min(t1, new Date(e.at).getTime()), p: e.price, soft: /unbekannt|gesehen|letzter/.test(e.note || '') }));
-    let v = [{ t: pr[0].t, p: pr[0].p }];
-    for (let i = 1; i < pr.length; i++) { if (!pr[i].soft) v.push({ t: pr[i].t, p: pr[i - 1].p }); v.push({ t: pr[i].t, p: pr[i].p }); }
-    v.push({ t: t1, p: a.price });
-    // cut at the left edge, keeping the price the line has there
-    const cut = [];
-    v.forEach((q, i) => {
-      if (q.t >= t0) { if (!cut.length && i && v[i - 1].t < t0) { const o = v[i - 1]; cut.push({ t: t0, p: q.t === o.t ? q.p : o.p + (q.p - o.p) * (t0 - o.t) / (q.t - o.t) }); } cut.push(q); }
-    });
-    return { a, v: cut, fell: a.price < startPrice(a), born: pr[0].t >= t0 };
-  }).filter(l => l.v.length);
-  const all = lines.flatMap(l => l.v.map(q => q.p));
-  let lo = Math.floor(Math.min(...all) / 50) * 50, hi = Math.ceil(Math.max(...all) / 50) * 50; if (lo === hi) hi += 50;
-  const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => base - (v - lo) / (hi - lo) * (base - T);
-  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preis jedes Inserats über die letzten ${span} Tage">`;
-  [lo, (lo + hi) / 2, hi].forEach(v => { s += `<path d="M${L} ${Y(v).toFixed(1)}H${W - R}" stroke="${v === lo ? '#3a3a40' : '#26262a'}"/><text x="${L - 6}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${nf.format(v)}</text>`; });
-  [0, 30, 60].forEach((d, i) => { const t = new Date(t0 + d * 864e5); s += `<text x="${X(t.getTime()).toFixed(1)}" y="${H - 5}" text-anchor="${i ? 'middle' : 'start'}">${dShort(t)}</text>`; });
-  s += `<text x="${W - R}" y="${H - 5}" text-anchor="end">heute</text>`;
-  [...lines].sort((x, y) => x.fell - y.fell).forEach(({ a, v, fell, born }) => {
-    const d = 'M' + v.map(q => `${X(q.t).toFixed(1)} ${Y(q.p).toFixed(1)}`).join('L'), c = fell ? 'var(--green)' : '#6f6f77', end = v[v.length - 1];
-    s += `<g data-act="edit" data-id="${esc(a.id)}" ${tipAttr([eur(a.price), fell ? `gestartet mit ${eur(startPrice(a))}` : 'Preis unverändert', a.title])}><path d="${d}" fill="none" stroke="transparent" stroke-width="13" stroke-linecap="round"/>`
-      + `<path d="${d}" fill="none" stroke="${c}" stroke-width="${fell ? 1.8 : 1.4}" stroke-linejoin="round" stroke-linecap="round" opacity="${fell ? 1 : .75}"/>`
-      + (born ? `<circle cx="${X(v[0].t).toFixed(1)}" cy="${Y(v[0].p).toFixed(1)}" r="2" fill="${c}"/>` : '')
-      + `<circle cx="${X(end.t).toFixed(1)}" cy="${Y(end.p).toFixed(1)}" r="3.6" fill="${c}" stroke="#17171a" stroke-width="2"/></g>`;
+// ── Lebenslinien ──
+// One line per listing, from the day it was posted to today, or to the day it vanished.
+// A vanished listing ends in a dot at its last price: where those dots gather, buyers were found.
+// A price that fell between two looks at the market, day unknown, is drawn as a slope.
+// A device deleted and posted again continues in its new listing: in the age view the new
+// line picks up where the first one began, joined by a dashed stroke.
+function lifeLines(set, all) {
+  const now = Date.now(), byId = new Map(all.map(a => [a.id, a]));
+  const t = a => new Date(startOf(a).length === 10 ? startOf(a) + 'T12:00:00' : startOf(a)).getTime();
+  return set.map(a => {
+    const pr = [...a.prices].sort((x, y) => new Date(x.at) - new Date(y.at)).map(e => ({ t: new Date(e.at).getTime(), p: e.price, soft: /unbekannt|gesehen|letzter/.test(e.note || '') }));
+    const start = Math.min(t(a), pr[0].t), gone = a.status === 'archiv', end = gone ? new Date(endOf(a)).getTime() : now;
+    const v = [{ t: start, p: pr[0].p }];
+    for (let i = 1; i < pr.length; i++) { const at = Math.min(end, Math.max(start, pr[i].t)); if (!pr[i].soft) v.push({ t: at, p: pr[i - 1].p }); v.push({ t: at, p: pr[i].p }); }
+    v.push({ t: end, p: a.price });
+    let root = a, k = 0; while (root.relistOf && byId.has(root.relistOf) && k++ < 9) root = byId.get(root.relistOf);
+    return { a, v, start, end, gone, relisted: gone && a.removedReason === 'neu', origin: root === a ? start : t(root), pred: a.relistOf || null };
   });
-  return s + '</svg>';
+}
+// Keeps the part of a line between x0 and x1, cut where it crosses the edges
+function clipX(pts, x0, x1) {
+  const out = [], at = (a, b, x) => ({ x, p: a.p + (b.p - a.p) * (x - a.x) / (b.x - a.x) });
+  for (let i = 0; i < pts.length; i++) {
+    const q = pts[i], prev = pts[i - 1];
+    if (prev && prev.x < x0 && q.x > x0) out.push(at(prev, q, Math.min(x0, x1)));
+    if (prev && prev.x < x1 && q.x > x1) { out.push(at(prev, q, x1)); break; }
+    if (q.x > x1) break;
+    if (q.x >= x0) out.push(q);
+  }
+  return out;
+}
+function chartLife(lines, mode, full, band) {
+  const W = 320, H = 224, L = 34, R = 12, T = 12, base = H - 22, day = 864e5, now = Date.now();
+  const age = mode !== 'kalender', cap = 120;
+  const xOf = (l, t) => age ? (t - l.origin) / day : t;
+  const maxAge = Math.max(1, ...lines.map(l => (l.end - l.origin) / day));
+  const x0 = age ? 0 : full ? sod(Math.min(...lines.map(l => l.start))).getTime() - day : Math.max(sod(Math.min(...lines.map(l => l.start))).getTime() - 2 * day, now - 90 * day);
+  const x1 = age ? Math.max(30, Math.ceil((full ? maxAge : Math.min(maxAge, cap)) / 30) * 30) : now;
+  const drawn = lines.map(l => { const pts = l.v.map(q => ({ x: xOf(l, q.t), p: q.p })), c = clipX(pts, x0, x1); return { ...l, c, cutR: pts[pts.length - 1].x > x1 + 1e-6 }; }).filter(l => l.c.length > 1);
+  const ps = drawn.flatMap(l => l.c.map(q => q.p)).concat(band ? [band.q1, band.q3] : []);
+  let lo = Math.floor(Math.min(...ps) / 50) * 50, hi = Math.ceil(Math.max(...ps) / 50) * 50; if (hi - lo < 100) hi = lo + 100;
+  const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = v => base - (v - lo) / (hi - lo) * (base - T);
+  const P = q => `${X(q.x).toFixed(1)} ${Y(q.p).toFixed(1)}`;
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preis jedes Inserats vom Einstellen bis heute oder bis es verschwand">`;
+  if (band) s += `<rect x="${L}" y="${Y(band.q3).toFixed(1)}" width="${W - L - R}" height="${Math.max(2, Y(band.q1) - Y(band.q3)).toFixed(1)}" fill="var(--green)" opacity=".13"/>`;
+  [lo, (lo + hi) / 2, hi].forEach(v => { s += `<path d="M${L} ${Y(v).toFixed(1)}H${W - R}" stroke="${v === lo ? '#3a3a40' : '#26262a'}"/><text x="${L - 6}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${nf.format(v)}</text>`; });
+  if (age) [0, x1 / 2, x1].forEach((d, i) => { s += `<text x="${X(d).toFixed(1)}" y="${H - 5}" text-anchor="${['start', 'middle', 'end'][i]}">${i === 2 ? `${d} Tage` : d}</text>`; });
+  else { [x0, (x0 + x1) / 2].forEach((t, i) => { s += `<text x="${X(t).toFixed(1)}" y="${H - 5}" text-anchor="${i ? 'middle' : 'start'}">${dShort(t)}</text>`; }); s += `<text x="${W - R}" y="${H - 5}" text-anchor="end">heute</text>`; }
+  if (band) s += `<path d="M${L} ${Y(band.med).toFixed(1)}H${W - R}" stroke="var(--green)" stroke-width="1.2"/><text x="${W - R}" y="${(Y(band.q3) - 5).toFixed(1)}" text-anchor="end" style="fill:var(--ink)">Endpreise · Median ${eur(band.med)}</text>`;
+  const byId = new Map(drawn.map(l => [l.a.id, l]));
+  const tip = l => { const a = l.a, d = Math.max(0, Math.round((l.end - l.start) / day)), st = startPrice(a);
+    return tipAttr([l.relisted ? `neu eingestellt, vorher ${eur(a.price)}` : l.gone ? `verschwunden bei ${eur(a.price)}` : `${eur(a.price)} heute`,
+      `${(a.place || '').replace(/^\d{5}\s+/, '')} · ${l.gone ? 'etwa ' : ''}${days(d)} online${st !== a.price ? ` · Start ${eur(st)}` : ''}`, 'Noch einmal tippen öffnet das Inserat']); };
+  const line = (l, color, width, op) => { const d = 'M' + l.c.map(P).join('L');
+    return `<g data-act="peek" data-id="${esc(l.a.id)}" ${tip(l)}><path d="${d}" fill="none" stroke="transparent" stroke-width="12" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" opacity="${op}"/>`; };
+  // still online and relisted first, grey; then the vanished ones in green on top
+  drawn.filter(l => !l.gone || l.relisted).forEach(l => {
+    const e = l.c[l.c.length - 1];
+    s += line(l, '#8a8a92', 1.3, .5) + (!l.gone && !l.cutR ? `<circle cx="${X(e.x).toFixed(1)}" cy="${Y(e.p).toFixed(1)}" r="2.6" fill="#17171a" stroke="#8a8a92" stroke-width="1.3"/>` : '') + '</g>';
+  });
+  drawn.filter(l => l.pred && byId.has(l.pred)).forEach(l => { const a = byId.get(l.pred).c, b = l.c; s += `<path d="M${P(a[a.length - 1])}L${P(b[0])}" stroke="#8a8a92" stroke-width="1.3" stroke-dasharray="2 3" fill="none"/>`; });
+  drawn.filter(l => l.gone && !l.relisted).forEach(l => {
+    const e = l.c[l.c.length - 1];
+    s += line(l, 'var(--green)', 1.8, 1) + (!l.cutR ? `<circle cx="${X(e.x).toFixed(1)}" cy="${Y(e.p).toFixed(1)}" r="4.2" fill="var(--green)" stroke="#17171a" stroke-width="2"/>` : '') + '</g>';
+  });
+  return { svg: s + '</svg>', clipped: drawn.some(l => l.cutR) || (!age && lines.some(l => l.start < x0)), x1, age };
 }
 
 // How many of the listings were posted in each of the last weeks. Tapping a week filters to it.
@@ -891,7 +926,8 @@ function tabHub(p) {
   const edge = x => x < 6 ? '0' : x > 94 ? '-100%' : '-50%';
   const barRow = a => { const st = startPrice(a), cut = st > a.price, d = standzeit(a);
     return `<button class="brow" data-act="peek" data-id="${esc(a.id)}" data-tip="${esc([`${eur(a.price)}${cut ? ` · vorher ${eur(st)}` : ''}`, `${town(a)} · ${d ? days(d) : 'heute'}`, 'Noch einmal tippen öffnet das Inserat'].join('\n'))}" aria-label="${eur(a.price)}${cut ? `, vorher ${eur(st)}` : ''}, ${esc(town(a))}"><span class="bar">${cut ? `<i class="was" style="width:${bX(st).toFixed(1)}%"></i>` : ''}<i class="now" style="width:${bX(a.price).toFixed(1)}%"></i></span></button>`; };
-  const barCard = `<div class="card">${say('Was kostet jedes Inserat?', `${plural(n, 'Inserat', 'Inserate')} von ${eur(lo)} bis ${eur(hi)}${dropped.length ? `, ${dropped.length} davon gesenkt` : ''}.`)}
+  const sm = median(S.map(startPrice)), hiS = S.filter(a => startPrice(a) > sm), loS = S.filter(a => startPrice(a) <= sm);
+  const barCard = `<div class="card">${say('Was kostet jedes Inserat?', `${plural(n, 'Inserat', 'Inserate')} von ${eur(lo)} bis ${eur(hi)}${dropped.length ? `, ${dropped.length} davon gesenkt` : ''}.`, hiS.length > 4 && loS.length > 4 ? `Gestartet über ${eur(sm)}: ${hiS.filter(a => a.price < startPrice(a)).length} von ${hiS.length} haben gesenkt. Bis ${eur(sm)}: ${loS.filter(a => a.price < startPrice(a)).length} von ${loS.length}.` : '')}
       <div class="bscale">${ticks.map((v, k) => `<span style="left:${bX(v).toFixed(1)}%;transform:translateX(${edge(bX(v))})">${nf.format(v)}${k === ticks.length - 1 ? ' €' : ''}</span>`).join('')}</div>
       <div class="bplot">${ticks.map(v => `<i class="gl" style="left:${bX(v).toFixed(1)}%"></i>`).join('')}${[...S].sort((a, b) => a.price - b.price || startPrice(a) - startPrice(b)).map(barRow).join('')}<i class="medl" style="left:${bX(med).toFixed(1)}%"></i></div>
       <div class="bscale under"><span style="left:${Math.max(14, Math.min(86, bX(med))).toFixed(1)}%;transform:translateX(-50%)">Median ${eur(med)}</span></div>
@@ -917,17 +953,29 @@ function tabHub(p) {
   const priceCard = `<div class="card sec">${say('Was wird verlangt?', pp.length > 3 ? `Die Hälfte will zwischen ${eur(pq1)} und ${eur(pq3)}.` : `Zu wenige Inserate für eine Verteilung.`, isSet(F.preis) ? `Gewählt: ${dims.find(d => d.key === 'preis').chip(F.preis)}. Noch einmal antippen hebt die Auswahl auf.` : 'Tippe eine Säule an, um nur diese Preisspanne zu sehen.')}
       ${chartHist(pp, pq1, median(pp), F.preis)}${isSet(F.preis) ? '' : `<div class="legend"><span><i style="--c:rgba(168,232,16,.3)"></i>Kaufzone: das günstigste Viertel, bis ${eur(pq1)}</span></div>`}</div>`;
 
-  // ── Wer senkt den Preis? ──
-  const sm = median(S.map(startPrice)), hiS = S.filter(a => startPrice(a) > sm), loS = S.filter(a => startPrice(a) <= sm);
+  // ── Wo endet die Suche nach dem Preis? ── every listing, still online or not
   const dLo = Math.min(...dropped.map(a => a.price)), dHi = Math.max(...dropped.map(startPrice));
   const dropRow = a => `<button class="drow" data-act="edit" data-id="${esc(a.id)}"><span class="t"><span>${esc(a.title)}</span><b>−${Math.round(dropPct(a))} %</b></span>
       <span class="dumb"><i class="l" style="left:${pct(a.price, dLo, dHi).toFixed(1)}%;width:${(pct(startPrice(a), dLo, dHi) - pct(a.price, dLo, dHi)).toFixed(1)}%"></i><i class="a" style="left:${pct(startPrice(a), dLo, dHi).toFixed(1)}%"></i><i class="z" style="left:${pct(a.price, dLo, dHi).toFixed(1)}%"></i></span>
       <em><span>${esc(town(a))} · ${since(standzeit(a))}</span><span>${eur(startPrice(a))} → ${eur(a.price)}</span></em></button>`;
-  const pathCard = `<div class="card sec">${say('Wer senkt den Preis?', dropped.length ? `${dropped.length} von ${n} haben gesenkt, im Mittel um ${Math.round(median(dropped.map(dropPct)))} %.` : `Von ${plural(n, 'Inserat', 'Inseraten')} hat keines gesenkt.`, hiS.length > 4 && loS.length > 4 ? `Start über ${eur(sm)}: ${hiS.filter(a => a.price < startPrice(a)).length} von ${hiS.length} gesenkt. Start bis ${eur(sm)}: ${loS.filter(a => a.price < startPrice(a)).length} von ${loS.length}.` : '')}
-      ${chartPaths(S)}
-      <div class="legend"><span><i style="--c:var(--green)"></i>gesenkt</span><span><i style="--c:#6f6f77"></i>unverändert</span></div>
-      <p class="note">Eine Linie je Inserat, vom Einstellen bis heute. Schräg heißt: Der Preis fiel zwischen zwei Abrufen, der Tag ist nicht bekannt.</p>
-      ${dropped.length ? `<details class="more" ${db.ui.hubDrops ? 'open' : ''} data-keep="hubDrops"><summary>${dropped.length === 1 ? 'Die Senkung' : 'Die ' + dropped.length + ' Senkungen'} im Einzelnen</summary>${dropped.map(dropRow).join('')}</details>` : ''}</div>`;
+  const lifeAll = adsOf(p.id), lines = lifeLines(hubSet(p, lifeAll), lifeAll);
+  const exits = lines.filter(l => l.gone && !l.relisted), ex = exits.map(l => l.a.price), relists = lines.filter(l => l.relisted).length;
+  const band = ex.length >= 3 ? { q1: quant(ex, .25), q3: quant(ex, .75), med: median(ex) } : null;
+  const lMode = db.ui.hubLife || 'alter', lFull = db.ui.hubLifeAll === '1';
+  const life = lines.length ? chartLife(lines, lMode, lFull, band) : null;
+  const lifeMixed = split && !isSet(F[split.key]) && new Set(lines.map(l => critVal(l.a, split))).size > 1;
+  const lifeSay = band ? `Verschwunden sind sie im Median bei ${eur(band.med)}.`
+    : ex.length ? `${ex.length === 1 ? 'Erst ein Inserat ist' : 'Erst zwei Inserate sind'} verschwunden: ${exits.map(l => `${esc(town(l.a))} bei ${eur(l.a.price)}`).join(', ')}.`
+    : 'Noch ist keines verschwunden.';
+  const lifeSub = band ? `Die mittlere Hälfte endete zwischen ${eur(band.q1)} und ${eur(band.q3)}. Was noch online ist, will im Median ${eur(med)}.`
+    : ex.length ? `Wo sich solche Endpunkte sammeln, liegt der Preis, zu dem verkauft wird. Ab 3 Endpunkten zeigt die Grafik dieses Band.`
+    : 'Sobald ein Inserat fehlt, endet seine Linie mit einem Punkt beim letzten Preis. Wo sich die Punkte sammeln, liegt der Preis, zu dem verkauft wird.';
+  const lifeCard = life ? `<div class="card sec">${say('Wo endet die Suche nach dem Preis?', lifeSay, lifeSub)}${lifeMixed ? '<p class="say-sub">Standard, Limited und XL sind gemischt. Wähle oben eine Variante, dann liegen die Linien sauber übereinander.</p>' : ''}
+      <div class="seg wide" style="margin:14px 0 4px">${[['alter', 'Ab Einstellen'], ['kalender', 'Kalender']].map(o => `<button class="${lMode === o[0] ? 'on' : ''}" data-act="ui" data-k="hubLife" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
+      ${life.svg}
+      <div class="legend"><span><i style="--c:#8a8a92;height:2px;border-radius:1px"></i>noch online</span><span><i style="--c:var(--green);border-radius:50%"></i>verschwunden, Punkt = letzter Preis</span>${band ? '<span><i style="--c:rgba(168,232,16,.3)"></i>mittlere Hälfte der Endpreise</span>' : ''}${relists ? '<span><i style="--c:none;width:12px;height:0;border-top:1.5px dashed #8a8a92;border-radius:0"></i>neu eingestellt</span>' : ''}</div>
+      <p class="note">${life.age ? 'Alle Linien beginnen links am Tag des Einstellens; je länger eine Linie, desto länger stand das Inserat.' : 'Jede Linie steht an ihren echten Tagen.'} Schräg heißt: Der Preis fiel zwischen zwei Abrufen, der Tag ist nicht bekannt. Ob ein verschwundenes Inserat verkauft wurde, sieht man von außen nicht; gelöscht oder abgelaufen zählt mit.${relists ? ' Gelöscht und neu eingestellt zählt nicht als Ende: Die Linie läuft gestrichelt im neuen Inserat weiter.' : ''} Eine Linie endet erst mit dem nächsten Abruf. ${life.clipped || lFull ? `<button class="lv-toggle" style="margin:0" data-act="ui" data-k="hubLifeAll" data-v="${lFull ? '' : '1'}">${lFull ? 'Ausschnitt zeigen' : life.age ? `Linien über ${life.x1} Tage ganz zeigen` : 'Ganzen Zeitraum zeigen'}</button>` : ''}</p>
+      ${dropped.length ? `<details class="more" ${db.ui.hubDrops ? 'open' : ''} data-keep="hubDrops"><summary>${dropped.length === 1 ? 'Die Senkung' : 'Die ' + dropped.length + ' Senkungen'} der Inserate online</summary>${dropped.map(dropRow).join('')}</details>` : ''}</div>` : '';
 
   // ── Ab welchem Preis bleibt er liegen? ── four bands with about the same number of listings
   let bandCard = '';
@@ -966,7 +1014,7 @@ function tabHub(p) {
     : `<p class="hint" style="margin-top:16px">Der Verlauf des Medians erscheint ab dem vierten Tag mit Abruf. Bisher: ${plural(tl.length, 'Tag', 'Tage')}.</p>`;
 
   const logs = adsOf(p.id).flatMap(a => a.log.filter(l => l.type !== 'erfasst' && new Date(l.at) > new Date(a.capturedAt)).map(l => ({ ...l, title: a.title }))).sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 5);
-  return `${inboxRow}${rowA}${rowB}${hero}${tiles}${barCard}${dealCard}${priceCard}${pathCard}${bandCard}${driverCard}${weekCard}${trend}
+  return `${inboxRow}${rowA}${rowB}${hero}${tiles}${barCard}${lifeCard}${dealCard}${priceCard}${bandCard}${driverCard}${weekCard}${trend}
     ${ar.length ? `<a class="row sec" style="--c:var(--purple)" data-tab href="#/p/${p.id}/archiv"><b>${plural(ar.length, 'Inserat ist', 'Inserate sind')} nicht mehr online</b><span>Im Archiv ansehen</span></a>` : ''}
     ${logs.length ? `<p class="lbl sec" style="margin-top:20px">Seit dem ersten Abruf geändert</p><div class="rows">${logs.map(l => `<div class="row" style="--c:${LOGC[l.type] || '#8a8a92'}"><b>${esc(l.text)}</b><span>${esc(l.title)} · ${dDate(l.at)}</span></div>`).join('')}</div>` : ''}`;
 }
@@ -1108,7 +1156,8 @@ function newDraft(p, src) {
     sellerBadges: (s.sellerBadges || []).join(', '), sellerAds: s.sellerAds ?? '', photos: s.photos ?? '', summary: s.summary || '',
     criteria: upgradeCrit(p, JSON.parse(JSON.stringify(s.criteria || {}))), note: '', capturedAt: s.capturedAt || nowIso(), capturedBy: src ? 'claude' : 'ich',
     history: Array.isArray(s.prices) && s.prices.length ? s.prices.map(e => ({ price: e.price, at: e.at, note: e.note || '' })).sort((x, y) => new Date(x.at) - new Date(y.at)) : null,
-    gone: s.status === 'archiv' ? { removedAt: s.removedAt || s.capturedAt || nowIso(), lastSeenAt: s.lastSeenAt || null, removedApprox: !!s.removedApprox, removedReason: s.removedReason || 'weg' } : null,
+    gone: s.status === 'archiv' ? { removedAt: s.removedAt || s.capturedAt || nowIso(), lastSeenAt: s.lastSeenAt || null, removedApprox: !!s.removedApprox, removedReason: s.removedReason || 'weg', relistedAs: s.relistedAs || null } : null,
+    relistOf: s.relistOf ? String(s.relistOf) : null,
   };
 }
 // What the listing itself says about the seller, shown next to the trust levels
@@ -1244,9 +1293,10 @@ function buildAd(d) {
     : [{ price, at: start, by }];
   const a = { id, productId: p.id, ...draftFields(d), price, prices, criteria: d.criteria, status: 'online', capturedAt: d.capturedAt, capturedBy: by, createdAt: now, updatedAt: now, lastSeenAt: d.capturedAt, log: [] };
   if (by === 'claude') a.feedApplied = d.capturedAt;
+  if (d.relistOf) a.relistOf = d.relistOf;
   for (let i = 1; i < prices.length; i++) addLog(a, prices[i].price < prices[i - 1].price ? 'preis-runter' : 'preis-hoch', `Preis ${eur(prices[i - 1].price)} → ${eur(prices[i].price)}`, prices[i].at);
   if (d.gone) {
-    Object.assign(a, { status: 'archiv', removedAt: d.gone.removedAt, removedApprox: d.gone.removedApprox, removedReason: d.gone.removedReason, lastSeenAt: d.gone.lastSeenAt });
+    Object.assign(a, { status: 'archiv', removedAt: d.gone.removedAt, removedApprox: d.gone.removedApprox, removedReason: d.gone.removedReason, lastSeenAt: d.gone.lastSeenAt, ...(d.gone.relistedAs ? { relistedAs: d.gone.relistedAs } : {}) });
     addLog(a, 'archiv', windowed(a) ? `Aus dem Markt zwischen ${dShort(a.lastSeenAt)} und ${dShort(a.removedAt)}` : `Aus dem Markt: ${(REASONS.find(r => r[0] === a.removedReason) || [, a.removedReason])[1]}`, endOf(a));
   }
   addLog(a, 'erfasst', `Erfasst mit ${eur(price)}`, now);
