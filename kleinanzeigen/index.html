@@ -325,48 +325,6 @@
     .brow .now { background: var(--green); }
     .brow .was { background: var(--green); opacity: .28; }
     .brow:active .now { opacity: .8; }
-    /* ── Börse ──────────────────────────────────────────── */
-    .ticker { overflow: hidden; margin: 0 -18px 12px; padding: 9px 0; border-block: 1px solid var(--card2);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-    .ticker .track { display: flex; width: max-content; animation: tick var(--dur) linear infinite; }
-    .ticker .track > div { display: flex; gap: 26px; padding-right: 26px; }
-    .tk { white-space: nowrap; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .tk b { margin-right: 6px; font-size: 11.5px; letter-spacing: .02em; }
-    .tk em { font-style: normal; margin-left: 6px; color: var(--faint); }
-    .tk.down b { color: var(--red); } .tk.up b { color: var(--green); } .tk.neu b { color: var(--blue); } .tk.weg b { color: var(--purple); }
-    @keyframes tick { to { transform: translateX(-50%); } }
-    .quote .q-top { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; }
-    .q-num { font-size: 50px; line-height: 1; font-weight: 700; letter-spacing: -.045em; margin: 10px 0 6px; font-variant-numeric: tabular-nums; }
-    .q-chg { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .q-chg.up { color: var(--green); } .q-chg.down { color: var(--red); } .q-chg.flat { color: var(--muted); }
-    .q-sub { color: var(--faint); font-size: 12.5px; margin: 4px 0 0; }
-    .kv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 18px; margin-top: 12px; }
-    .kv div { min-width: 0; padding: 9px 0; border-top: 1px solid var(--card2); }
-    .kv span { display: block; color: var(--muted); font-size: 12px; }
-    .kv b { display: block; font-size: 16px; margin-top: 2px; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .kv small { color: var(--faint); font-size: 12px; font-weight: 400; }
-    .sb { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
-    .sb.kaufen { background: var(--green); color: #0b0b0c; }
-    .sb.pruefen { background: rgba(245, 138, 44, .18); color: var(--orange); }
-    .sb.teuer { background: var(--card2); color: var(--muted); }
-    .shint { display: block; color: var(--faint); font-size: 12px; margin-top: 3px; }
-    .ind { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--card2); }
-    .say-sub + .ind, .say + .ind { margin-top: 8px; border-top: 0; }
-    .ind span { font-size: 14px; }
-    .ind small { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
-    .ind b { font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .ind b.up { color: var(--green); } .ind b.down { color: var(--red); } .ind b.flat { color: var(--ink); }
-    .ob-head { display: grid; grid-template-columns: 64px 1fr 50px 58px; gap: 10px; color: var(--faint); font-size: 11.5px; margin: 14px 0 2px; }
-    .ob-head span:nth-child(n+3) { text-align: right; }
-    .ob { display: grid; grid-template-columns: 64px 1fr 50px 58px; gap: 10px; align-items: center; width: 100%; padding: 6px 0; text-align: left; font-variant-numeric: tabular-nums; font-size: 13.5px; }
-    .ob .p em { font-style: normal; font-size: 10.5px; color: var(--blue); margin-left: 5px; }
-    .ob-bar { display: block; height: 12px; }
-    .ob-bar i { display: block; height: 100%; border-radius: 0 3px 3px 0; background: #5a5a62; }
-    .ob.zone .ob-bar i { background: var(--green); }
-    .ob.off { opacity: .35; }
-    .ob[disabled] { cursor: default; }
-    .ob .c { text-align: right; } .ob .c.dim { color: var(--faint); }
-    @media (prefers-reduced-motion: reduce) { .ticker { overflow-x: auto; } .ticker .track { animation: none; } }
     .lrow { display: block; width: 100%; text-align: left; padding: 12px 0; border-top: 1px solid var(--card2); }
     .lrow:first-of-type { border-top: 0; }
     .lrow .l1 { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; }
@@ -461,9 +419,6 @@ const PRODUCTS = [{
   search: 'https://www.kleinanzeigen.de/s-line6-hx-stomp/k0',
   split: 'variante',
   newPrice: { standard: { price: 599, src: 'Thomann', at: '2026-12-02' } },
-  // Annahmen der Kauf-Signale: Versand zu dir (DHL Paket 2 kg / 5 kg), Käuferschutz von Kleinanzeigen,
-  // Verpackung; Kaufen ab 10 % Rendite, Prüfen ab 4 %; Abschlag auf Angebotspreise, solange Abschlüsse fehlen
-  market: { ship: { standard: 6.19, limited: 6.19, xl: 7.69, default: 6.19 }, feeFix: .5, feePct: .045, packing: 1, buy: .10, check: .04, haircut: .10 },
   criteria: [
     { key: 'variante', label: 'Variante', type: 'select', options: [['standard', 'Standard'], ['limited', 'Limited Edition'], ['xl', 'XL']] },
     { key: 'zustand', label: 'Zustand', type: 'scale', legacy: { neu: '5', wieneu: '4', gut: '3', spuren: '2', defekt: '1' },
@@ -596,8 +551,7 @@ function timeline(ads, maxDays) {
   for (const d = sod(from); d <= t0; d.setDate(d.getDate() + 1)) {
     const t = d.getTime();
     const on = ads.filter(a => sod(startOf(a)).getTime() <= t && (a.status === 'online' || sod(endOf(a)).getTime() > t));
-    const ps = on.map(a => priceAt(a, d));
-    out.push({ d: new Date(t), n: on.length, med: ps.length ? median(ps) : null, q1: ps.length ? quant(ps, .25) : null, q3: ps.length ? quant(ps, .75) : null, lo: ps.length ? Math.min(...ps) : null, hi: ps.length ? Math.max(...ps) : null });
+    out.push({ d: new Date(t), n: on.length, med: on.length ? median(on.map(a => priceAt(a, d))) : null });
   }
   return out;
 }
@@ -920,93 +874,6 @@ function chartWeeks(bins, sel) {
   return s + '</svg>';
 }
 
-// ── Börse ──────────────────────────────────────────────────────────────────
-// The hub reads like a stock quote: an index (median asking price) with daily candles,
-// a ticker of what moved, an order book of asks, the last "trades" (listings that vanished),
-// the market mood and buy signals worked out against a fair price.
-const pctS = v => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${nf1.format(Math.abs(v))} %`;
-const isExit = a => a.status === 'archiv' && (a.removedReason === 'weg' || a.removedReason === 'reserviert');
-const tAt = s => new Date(String(s).length === 10 ? s + 'T12:00:00' : s).getTime();
-const splitOf = p => p.criteria.find(c => c.key === p.split);
-// Price changes a check actually saw, after the listing was first captured. A cut found at capture has no date.
-const seenChanges = a => { const since = tAt(a.capturedAt || a.createdAt) + 6e4, pr = [...a.prices].sort((x, y) => new Date(x.at) - new Date(y.at)), out = [];
-  for (let i = 1; i < pr.length; i++) { const t = tAt(pr[i].at); if (t > since && !/unbekannt/i.test(pr[i].note || '') && pr[i].price !== pr[i - 1].price) out.push({ t, from: pr[i - 1].price, to: pr[i].price }); }
-  return out; };
-
-// Fair price per variant: the median end price once three listings of that variant have vanished;
-// until then the median asking price less a haircut, since asking prices sit above what buyers pay.
-function fairValues(p) {
-  const all = adsOf(p.id), split = splitOf(p), m = p.market, out = new Map();
-  const make = mine => { const ex = mine.filter(isExit).map(a => a.price), on = mine.filter(a => a.status === 'online').map(a => a.price);
-    return ex.length >= 3 ? { v: Math.round(median(ex)), n: ex.length, est: false } : on.length ? { v: Math.round(median(on) * (1 - m.haircut)), n: on.length, est: true } : null; };
-  for (const [k] of split ? split.options : []) { const f = make(all.filter(a => critVal(a, split) === k)); if (f) out.set(k, f); }
-  const any = make(all); if (any) out.set('*', any);
-  return out;
-}
-const fvOf = (p, fvs, a) => { const split = splitOf(p); return (split && fvs.get(critVal(a, split))) || fvs.get('*'); };
-const shipFor = (p, key) => p.market.ship[key] ?? p.market.ship.default;
-// Highest price that still leaves the return r after shipping to you, buyer protection and packing
-const maxBid = (p, fv, ship, r) => { const m = p.market; return Math.floor((fv / (1 + r) - ship - m.feeFix - m.packing) / (1 + m.feePct)); };
-// What buying this listing and selling it again at the fair price would leave
-function dealOf(p, a, fv) {
-  const m = p.market, split = splitOf(p);
-  const pickup = a.shipping === 'abholung', free = /im Preis enthalten/i.test(a.shippingNote || '');
-  const ship = pickup || free ? 0 : shipFor(p, split ? critVal(a, split) : 'default');
-  const cost = a.price + ship + m.feeFix + m.feePct * a.price + m.packing, gain = fv.v - cost, ret = gain / cost;
-  return { ship, pickup, free, cost, gain, ret, sig: ret >= m.buy ? 'kaufen' : ret >= m.check ? 'pruefen' : 'teuer', maxCheck: maxBid(p, fv.v, ship, m.check), maxBuy: maxBid(p, fv.v, ship, m.buy) };
-}
-
-// Days of the chosen range, filled from the timeline where checks exist
-function candleDays(set, range) {
-  const t0 = sod(new Date()), firstCap = Math.min(...set.map(a => sod(a.capturedAt || a.createdAt).getTime()));
-  const span = range === 'alles' ? Math.max(7, Math.round((t0 - firstCap) / 864e5) + 1) : range === '1m' ? 30 : 7;
-  const have = new Map(timeline(set, span + 1).map(x => [x.d.getTime(), x]));
-  const out = Array.from({ length: span }, (_, i) => { const d = new Date(t0); d.setDate(d.getDate() - (span - 1 - i)); return have.get(d.getTime()) || { d, n: 0 }; });
-  const before = new Date(out[0].d); before.setDate(before.getDate() - 1);
-  out.prev = have.get(before.getTime())?.med ?? null; // so the first candle also gets its colour
-  return out;
-}
-// One candle per day: wick from the cheapest to the dearest ask, body the middle half, white tick the median.
-// Green when the median rose against the day before, red when it fell.
-function chartCandles(days, fv) {
-  const W = 320, H = 196, L = 34, R = 8, T = 12, base = H - 22, has = days.filter(x => x.n);
-  const vals = has.flatMap(x => [x.lo, x.hi]).concat(fv ? [fv] : []);
-  let lo = Math.floor(Math.min(...vals) / 25) * 25, hi = Math.ceil(Math.max(...vals) / 25) * 25; if (hi - lo < 50) hi = lo + 50;
-  const slot = (W - L - R) / days.length, bw = Math.max(3, Math.min(14, slot * .62)), Y = v => base - (v - lo) / (hi - lo) * (base - T);
-  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tageskerzen der Angebotspreise">`;
-  [lo, (lo + hi) / 2, hi].forEach(v => { s += `<path d="M${L} ${Y(v).toFixed(1)}H${W - R}" stroke="${v === lo ? '#3a3a40' : '#26262a'}"/><text x="${L - 6}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${nf.format(v)}</text>`; });
-  if (fv) s += `<path d="M${L} ${Y(fv).toFixed(1)}H${W - R}" stroke="var(--blue)" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${L + 4}" y="${(Y(fv) - 5).toFixed(1)}" style="fill:var(--blue)">fair ${eur(fv)}</text>`;
-  let prev = days.prev ?? null;
-  days.forEach((x, i) => {
-    const cx = L + slot * i + slot / 2;
-    if (!x.n) return;
-    const dir = prev == null ? 0 : Math.sign(Math.round(x.med) - Math.round(prev)), c = dir > 0 ? 'var(--green)' : dir < 0 ? 'var(--red)' : '#8a8a92';
-    s += `<g ${tipAttr([`${dDate(x.d)} · Median ${eur(x.med)}`, `mittlere Hälfte ${eur(x.q1)} bis ${eur(x.q3)}`, `${eur(x.lo)} bis ${eur(x.hi)} · ${plural(x.n, 'Angebot', 'Angebote')}`])}><rect x="${(cx - slot / 2).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${base - T}" fill="transparent"/>`
-      + `<path d="M${cx.toFixed(1)} ${Y(x.hi).toFixed(1)}V${Y(x.lo).toFixed(1)}" stroke="${c}" stroke-width="1.4"/>`
-      + `<rect x="${(cx - bw / 2).toFixed(1)}" y="${Y(x.q3).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, Y(x.q1) - Y(x.q3)).toFixed(1)}" rx="2" fill="${c}"/>`
-      + `<path d="M${(cx - bw / 2 - 2).toFixed(1)} ${Y(x.med).toFixed(1)}h${(bw + 4).toFixed(1)}" stroke="#fff" stroke-width="1.8"/></g>`;
-    prev = x.med;
-  });
-  const lab = (i, a) => `<text x="${(L + slot * i + slot / 2).toFixed(1)}" y="${H - 5}" text-anchor="${a}">${i === days.length - 1 ? 'heute' : dShort(days[i].d)}</text>`;
-  s += lab(0, 'start') + (days.length > 4 ? lab(Math.floor((days.length - 1) / 2), 'middle') : '') + lab(days.length - 1, 'end');
-  return s + '</svg>';
-}
-
-// What moved in the last seven days: price changes seen by a check, new and vanished listings
-function tickerItems(set) {
-  const now = Date.now(), wk = 7 * 864e5, out = [], town = a => (a.place || '').replace(/^\d{5}\s+/, '') || 'Ort unbekannt';
-  for (const a of set) {
-    for (const c of seenChanges(a)) if (now - c.t < wk) out.push({ t: c.t, k: c.to < c.from ? 'down' : 'up', txt: `${town(a)} ${nf.format(c.from)} → ${eur(c.to)}`, sub: pctS((c.to - c.from) / c.from * 100) });
-    if (a.status === 'online' && now - tAt(startOf(a)) < 3 * 864e5 && !a.relistOf) out.push({ t: tAt(startOf(a)), k: 'neu', txt: `${town(a)} ${eur(a.price)}` });
-    if (a.status === 'archiv' && now - tAt(endOf(a)) < wk) {
-      const nx = a.relistedAs && adById(a.relistedAs);
-      if (nx) out.push({ t: tAt(endOf(a)), k: nx.price < a.price ? 'down' : 'up', txt: `${town(a)} ${nf.format(a.price)} → ${eur(nx.price)}`, sub: 'neu eingestellt' });
-      else if (isExit(a)) out.push({ t: tAt(endOf(a)), k: 'weg', txt: `${town(a)} ${eur(a.price)}` });
-    }
-  }
-  return out.sort((x, y) => y.t - x.t).slice(0, 14);
-}
-
 function tabHub(p) {
   const onAll = adsOf(p.id, 'online'), ar = adsOf(p.id, 'archiv'), ib = inbox(p).length;
   const inboxRow = ib ? `<a class="row" style="--c:var(--blue);margin:0 0 12px" data-tab href="#/p/${p.id}/erfassen"><b>${ib === 1 ? 'Ein neues Inserat' : ib + ' neue Inserate'} von Claude erfasst</b><span>Im Tab „Erfassen“ prüfen und übernehmen</span></a>` : '';
@@ -1034,85 +901,20 @@ function tabHub(p) {
   const dropped = S.filter(a => a.price < startPrice(a)).sort((a, b) => dropPct(b) - dropPct(a));
   const newToday = S.filter(a => dayDiff(startOf(a), today) === 0).length, new7 = S.filter(a => dayDiff(startOf(a), today) < 7).length;
   const np = isSet(F[p.split]) && p.newPrice ? p.newPrice[F[p.split]] : null, top = np ? Math.max(hi, np.price) : hi;
+  const cheapest = [...S].sort((a, b) => a.price - b.price)[0];
+  const tile = (label, value, sub) => `<div class="tile"><span>${label}</span><b>${value}</b><small>${sub}</small></div>`;
   const say = (kicker, text, sub) => `<div class="ctitle">${kicker}</div><p class="say">${text}</p>${sub ? `<p class="say-sub">${sub}</p>` : ''}`;
 
-  // ── Börse: Laufband, Kurs, Signale, Marktlage, Orderbuch, Abschlüsse ──
-  const LA = hubSet(p, adsOf(p.id)), fvs = fairValues(p), mkt = p.market, now = Date.now(), wk = 7 * 864e5;
-  const vSel = split && isSet(F[split.key]) ? F[split.key] : null, vLabel = vSel ? split.options.find(o => o[0] === vSel)[1] : null;
-  const fvSel = vSel ? fvs.get(vSel) : null;
-
-  const tk = tickerItems(LA), mark = { down: '▼', up: '▲', neu: 'NEU', weg: 'WEG' };
-  const tkHtml = tk.map(x => `<span class="tk ${x.k}"><b>${mark[x.k]}</b>${esc(x.txt)}${x.sub ? `<em>${esc(x.sub)}</em>` : ''}</span>`).join('');
-  const ticker = tk.length ? `<div class="ticker" style="--dur:${Math.max(18, tk.length * 6)}s" aria-label="Bewegungen der letzten 7 Tage"><div class="track"><div>${tkHtml}</div><div aria-hidden="true">${tkHtml}</div></div></div>` : '';
-
-  const range = db.ui.hubRange || '1w', cd = candleDays(LA, range), withData = cd.filter(x => x.n);
-  const todayC = withData[withData.length - 1], prevC = withData.length > 1 ? withData[withData.length - 2] : null;
-  const chg = prevC && todayC ? todayC.med - prevC.med : null, dirCls = chg == null || Math.round(chg) === 0 ? 'flat' : chg > 0 ? 'up' : 'down';
-  const lastCheck = feeds[p.id]?.updatedAt || onAll.map(a => a.lastSeenAt).filter(Boolean).sort().pop();
-  const exAll = LA.filter(isExit), ex7 = exAll.filter(a => now - tAt(endOf(a)) < wk);
-  const exDays = exAll.map(a => Math.max(0, Math.round((tAt(endOf(a)) - tAt(startOf(a))) / 864e5)));
-  const kv = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
-  const quote = `<div class="card quote"><div class="q-top"><span>${esc(p.name)}${vLabel ? ' · ' + esc(vLabel) : ''}</span><span>${lastCheck ? 'Abruf ' + dTime(lastCheck) : ''}</span></div>
-      <div class="q-num">${eur(med)}</div>
-      <div class="q-chg ${dirCls}">${chg == null ? 'Erster Abruf, noch kein Vergleich' : `${dirCls === 'up' ? '▲' : dirCls === 'down' ? '▼' : '■'} ${signed(chg)} (${pctS(chg / prevC.med * 100)}) seit ${dDate(prevC.d)}`}</div>
-      <p class="q-sub">Kurs = Median der Angebotspreise von ${plural(n, 'Inserat', 'Inseraten')}</p>
-      <div class="seg wide" style="margin:14px 0 6px">${[['1w', '1 Woche'], ['1m', '1 Monat'], ['alles', 'Alles']].map(o => `<button class="${range === o[0] ? 'on' : ''}" data-act="ui" data-k="hubRange" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
-      ${chartCandles(cd, fvSel?.v)}
-      <p class="note">Eine Kerze je Tag mit Abruf: Docht vom günstigsten bis zum teuersten Angebot, Körper die mittlere Hälfte, weißer Strich der Median. Grün: Median gestiegen, rot: gefallen.${fvSel ? ' Blau gestrichelt: fairer Preis.' : ''}${withData.length < 3 ? ` Bisher ${plural(withData.length, 'Tag', 'Tage')} mit Abruf, jeden Tag kommt eine Kerze dazu.` : ''}</p>
-      <div class="kv">${kv('Tagestief', eur(lo))}${kv('Tageshoch', eur(hi))}
-        ${kv('Fairer Preis', fvSel ? `${eur(fvSel.v)}${fvSel.est ? '*' : ''}` : 'je Variante')}${kv('Kurs zu fair', fvSel ? pctS((med - fvSel.v) / fvSel.v * 100) : '–')}
-        ${kv('Angebote', n)}${kv('Neu in 7 Tagen', new7)}
-        ${kv('Abschlüsse 7 Tage', ex7.length)}${kv('Tage bis weg', exDays.length ? `${days(Math.round(median(exDays)))} <small>${exDays.length < 3 ? `aus ${exDays.length}` : 'Median'}</small>` : '–')}</div>
-      ${fvSel?.est ? `<p class="note">* geschätzt: Median der Angebote minus ${Math.round(mkt.haircut * 100)} %, bis ${3 - Math.min(3, exAll.filter(a => critVal(a, split) === vSel).length)} weitere Inserate dieser Variante verschwunden sind. Danach zählt der Median der Endpreise.</p>` : ''}</div>`;
-
-  // Buy signals: buy here, sell again at the fair price of the variant
-  const sigs = S.map(a => ({ a, fv: fvOf(p, fvs, a) })).filter(x => x.fv).map(x => ({ ...x, d: dealOf(p, x.a, x.fv) })).sort((x, y) => y.d.ret - x.d.ret);
-  const nBuy = sigs.filter(x => x.d.sig === 'kaufen').length, nChk = sigs.filter(x => x.d.sig === 'pruefen').length;
-  const SIG = { kaufen: 'Kaufen', pruefen: 'Prüfen', teuer: 'Zu teuer' };
-  const sigRow = ({ a, d }) => `<button class="lrow" data-act="edit" data-id="${esc(a.id)}"><span class="l1"><i><span class="sb ${d.sig}">${SIG[d.sig]}</span>${esc(a.title)}</i><b>${eur(a.price)}</b></span>
-      <span class="l1 dim"><i>${esc(town(a))} · ${a.priceType === 'vb' ? 'VB' : 'Festpreis'} · ${d.pickup ? 'nur Abholung' : d.free ? 'Versand inklusive' : `Versand ${nf1.format(d.ship)} €`}</i><b class="${d.gain > 0 ? 'under' : ''}">${signed(d.gain)} · ${pctS(d.ret * 100)}</b></span>
-      ${d.sig !== 'kaufen' && d.maxCheck > 0 ? `<span class="shint">${a.priceType === 'vb' ? 'Biete' : 'Lohnt erst'} bis ${eur(d.maxCheck)} für ${Math.round(mkt.check * 100)} %, bis ${eur(d.maxBuy)} für ${Math.round(mkt.buy * 100)} %</span>` : ''}</button>`;
-  const fvList = (split ? split.options.filter(o => fvs.has(o[0]) && LA.some(a => critVal(a, split) === o[0])).filter(o => !vSel || o[0] === vSel) : []).map(o => { const f = fvs.get(o[0]); return `${o[1]} ${eur(f.v)}${f.est ? '*' : ''} (bieten bis ${eur(maxBid(p, f.v, shipFor(p, o[0]), mkt.check))})`; });
-  const sigCard = sigs.length ? `<div class="card sec">${say('Signale', nBuy ? `${nBuy === 1 ? 'Ein Kaufsignal' : nBuy + ' Kaufsignale'}${nChk ? `, ${nChk} zum Prüfen` : ''}.` : nChk ? `Kein Kaufsignal, ${nChk === 1 ? 'eines' : nChk} zum Prüfen.` : 'Kein Inserat ist billig genug.', fvList.length ? `Fairer Preis: ${fvList.join(' · ')}.` : '')}
-      ${sigs.slice(0, 6).map(sigRow).join('')}
-      ${sigs.length > 6 ? `<details class="more" ${db.ui.hubSigs ? 'open' : ''} data-keep="hubSigs"><summary>Alle ${sigs.length} zeigen</summary>${sigs.slice(6).map(sigRow).join('')}</details>` : ''}
-      <p class="note">Gerechnet je Inserat: Preis + Versand zu dir + Käuferschutz (${nf1.format(mkt.feeFix)} € + ${nf1.format(mkt.feePct * 100)} %) + ${nf.format(mkt.packing)} € Verpackung, verkauft zum fairen Preis seiner Variante; den Versand beim Weiterverkauf zahlt der Käufer. Kaufen ab ${Math.round(mkt.buy * 100)} % Rendite, Prüfen ab ${Math.round(mkt.check * 100)} %. * geschätzt, bis Abschlüsse vorliegen. Zeit und Steuern sind nicht eingerechnet.</p></div>` : '';
-
-  // Market mood: supply against sales, price pressure, direction of the index
-  const cuts7 = LA.flatMap(a => { const out = seenChanges(a).filter(c => now - c.t < wk && c.to < c.from).map(c => (c.from - c.to) / c.from * 100);
-    const nx = a.relistedAs && adById(a.relistedAs); if (nx && now - tAt(endOf(a)) < wk && nx.price < a.price) out.push((a.price - nx.price) / a.price * 100);
-    return out; });
-  const w7 = candleDays(LA, '1w').filter(x => x.n), idx7 = w7.length > 1 ? (w7[w7.length - 1].med - w7[0].med) / w7[0].med * 100 : null;
-  const sell7 = n + ex7.length ? ex7.length / (n + ex7.length) * 100 : 0;
-  const score = Math.sign(new7 - ex7.length) + (cuts7.length >= 2 ? 1 : 0) + (idx7 == null ? 0 : idx7 < -1 ? 1 : idx7 > 1 ? -1 : 0);
-  const mood = score >= 2 ? ['Käufermarkt', 'Mehr kommt dazu, als verschwindet, und Verkäufer senken: gut zum Kaufen, Zeit zum Verhandeln.']
-    : score <= -1 ? ['Verkäufermarkt', 'Es verschwindet mehr, als nachkommt: Gute Angebote sind schnell weg.']
-    : ['Ausgeglichen', 'Weder Käufer noch Verkäufer haben gerade klar die Oberhand.'];
-  const ind = (label, val, cls, sub) => `<div class="ind"><span>${label}<small>${sub}</small></span><b class="${cls}">${val}</b></div>`;
-  const moodCard = `<div class="card sec">${say('Marktlage', `${mood[0]}.`, mood[1])}
-      ${ind('Angebot', `${new7 >= ex7.length ? '▲' : '▼'} ${new7 - ex7.length >= 0 ? '+' : '−'}${Math.abs(new7 - ex7.length)}`, new7 > ex7.length ? 'up' : new7 < ex7.length ? 'down' : 'flat', `${new7} neu, ${ex7.length} verschwunden in 7 Tagen`)}
-      ${ind('Preissenkungen', `${cuts7.length}`, cuts7.length ? 'down' : 'flat', cuts7.length ? `in 7 Tagen, im Mittel −${nf1.format(median(cuts7))} %` : 'in 7 Tagen keine gesehen')}
-      ${ind('Kurs', idx7 == null ? '–' : `${idx7 > 0 ? '▲' : idx7 < 0 ? '▼' : '■'} ${pctS(idx7)}`, idx7 == null || Math.abs(idx7) < .05 ? 'flat' : idx7 > 0 ? 'up' : 'down', idx7 == null ? 'braucht zwei Tage mit Abruf' : `seit ${dDate(w7[0].d)}`)}
-      ${ind('Abverkauf', `${nf1.format(sell7)} %`, 'flat', `${ex7.length} von ${n + ex7.length} Angeboten in 7 Tagen verschwunden`)}
-      <p class="note">Gezählt wird erst ab dem ersten Abruf. Mit jedem Tag werden die Werte belastbarer.</p></div>`;
-
-  // Order book: asks per price step, cheapest on top; a tap filters to that step
-  const obBase = hubSet(p, onAll, 'preis'), op = obBase.map(a => a.price), oLo = Math.min(...op), oHi = Math.max(...op);
-  const oStep = [10, 20, 25, 50, 100].find(st => (oHi - oLo) / st <= 11) || 200, oFrom = Math.floor(oLo / oStep) * oStep, oQ1 = quant(op, .25);
-  const levels = Array.from({ length: Math.floor((oHi - oFrom) / oStep) + 1 }, (_, i) => ({ from: oFrom + i * oStep, to: oFrom + (i + 1) * oStep - 1 })).map(l => ({ ...l, n: obBase.filter(a => a.price >= l.from && a.price <= l.to).length }));
-  let cum = 0; levels.forEach(l => { cum += l.n; l.cum = cum; });
-  const oMax = Math.max(...levels.map(l => l.n)), fvLv = fvSel && levels.find(l => fvSel.v >= l.from && fvSel.v <= l.to);
-  const bookCard = `<div class="card sec">${say('Orderbuch', `Bestes Angebot ${eur(oLo)}, ${plural(op.filter(v => v <= oQ1).length, 'Angebot', 'Angebote')} bis ${eur(oQ1)}.`, isSet(F.preis) ? `Gewählt: ${dims.find(d => d.key === 'preis').chip(F.preis)}. Noch einmal antippen hebt die Auswahl auf.` : 'Tippe eine Preisstufe an, um nur diese Angebote zu sehen.')}
-      <div class="ob-head"><span>Preis ab</span><span></span><span>Anzahl</span><span>bis hier</span></div>
-      ${levels.map(l => { const on = !isSet(F.preis) || (F.preis[0] === l.from && F.preis[1] === l.to); return `<button class="ob${l.from < oQ1 ? ' zone' : ''}${on ? '' : ' off'}" data-act="hfrange" data-k="preis" data-a="${l.from}" data-b="${l.to}" ${l.n ? '' : 'disabled'}><span class="p">${nf.format(l.from)}${fvLv === l ? '<em>fair</em>' : ''}</span><span class="ob-bar"><i style="width:${l.n ? Math.max(6, l.n / oMax * 100).toFixed(1) : 0}%"></i></span><span class="c">${l.n || ''}</span><span class="c dim">${l.cum}</span></button>`; }).join('')}
-      <div class="legend"><span><i style="--c:var(--green)"></i>Kaufzone: das günstigste Viertel</span>${fvLv ? '<span><i style="--c:var(--blue)"></i>Stufe mit dem fairen Preis</span>' : ''}</div></div>`;
-
-  // Last trades: listings that vanished, at their last price
-  const trades = [...exAll].sort((x, y) => tAt(endOf(y)) - tAt(endOf(x)));
-  const tradeRow = a => { const d = Math.max(0, Math.round((tAt(endOf(a)) - tAt(startOf(a))) / 864e5)), st = startPrice(a);
-    return `<button class="lrow" data-act="edit" data-id="${esc(a.id)}"><span class="l1"><i>${dShort(endOf(a))} · ${esc(town(a))}</i><b>${eur(a.price)}</b></span><span class="l1 dim"><i>${a.title ? esc(a.title) : ''}</i><b>${a.removedApprox ? 'etwa ' : ''}${days(d)}${st !== a.price ? ` · Start ${eur(st)}` : ''}</b></span></button>`; };
-  const tradeCard = `<div class="card sec">${say('Letzte Abschlüsse', trades.length ? `${trades.length === 1 ? 'Ein Inserat ist' : trades.length + ' Inserate sind'} verschwunden, zuletzt ${esc(town(trades[0]))} bei ${eur(trades[0].price)}.` : 'Noch kein Abschluss.', 'Ein verschwundenes Inserat zählt hier als Abschluss zu seinem letzten Preis. Ob wirklich verkauft wurde und zu welchem Endpreis, sieht man von außen nicht.')}
-      ${trades.slice(0, 6).map(tradeRow).join('')}${trades.length > 6 ? `<details class="more"><summary>Alle ${trades.length} zeigen</summary>${trades.slice(6).map(tradeRow).join('')}</details>` : ''}</div>`;
+  const hero = `<div class="card"><div class="chead" style="margin-bottom:16px"><div><div class="ctitle">Median der Angebotspreise</div><div class="hero-num">${eur(med)}</div><div class="hero-sub">${n === onAll.length ? `${plural(n, 'Inserat', 'Inserate')} online` : `${n} von ${onAll.length} Inseraten`}</div></div>${newToday ? `<span class="pill blue">${newToday} neu heute</span>` : ''}</div>
+      <div class="rng big">${rngMarks(prices, lo, top)}${np ? `<i class="np" style="left:${pct(np.price, lo, top).toFixed(1)}%"></i>` : ''}</div>
+      <div class="five"><div><span>Min</span><b>${eur(lo)}</b></div><div><span>25 %</span><b>${eur(q1)}</b></div><div><span>Median</span><b>${eur(med)}</b></div><div><span>75 %</span><b>${eur(q3)}</b></div><div><span>Max</span><b>${eur(hi)}</b></div></div>
+      ${np ? `<p class="note">Neu kostet er ${eur(np.price)} bei ${esc(np.src)} (Stand ${dDate(np.at)}). Der Median liegt bei ${Math.round(med / np.price * 100)} % davon.</p>` : ''}</div>`;
+  const tiles = `<div class="tiles sec">
+      ${tile('Online', n, `${new7} neu in 7 Tagen`)}
+      ${tile('Günstigstes', eur(lo), `${esc(town(cheapest))} · ${signed(gap(cheapest))} zum Median`)}
+      ${tile('Kaufzone', `bis ${eur(q1)}`, `${plural(S.filter(a => a.price <= q1).length, 'Inserat', 'Inserate')} im günstigsten Viertel`)}
+      ${tile('Preis gesenkt', `${dropped.length} von ${n}`, dropped.length ? `im Mittel um ${Math.round(median(dropped.map(dropPct)))} %` : 'bisher keines')}
+    </div>`;
 
   // ── Was kostet jedes Inserat? ── bars only, one thin bar per listing, cheapest on top:
   // solid up to today's price, see-through from there up to the price it started with.
@@ -1126,15 +928,31 @@ function tabHub(p) {
   const barRow = a => { const st = startPrice(a), cut = st > a.price, d = standzeit(a);
     return `<button class="brow" data-act="peek" data-id="${esc(a.id)}" data-tip="${esc([`${eur(a.price)}${cut ? ` · vorher ${eur(st)}` : ''}`, `${town(a)} · ${d ? days(d) : 'heute'}`, 'Noch einmal tippen öffnet das Inserat'].join('\n'))}" aria-label="${eur(a.price)}${cut ? `, vorher ${eur(st)}` : ''}, ${esc(town(a))}"><span class="bar">${cut ? `<i class="was" style="width:${bX(st).toFixed(1)}%"></i>` : ''}<i class="now" style="width:${bX(a.price).toFixed(1)}%"></i></span></button>`; };
   const sm = median(S.map(startPrice)), hiS = S.filter(a => startPrice(a) > sm), loS = S.filter(a => startPrice(a) <= sm);
-  const barCard = `<div class="card sec">${say('Was kostet jedes Inserat?', `${plural(n, 'Inserat', 'Inserate')} von ${eur(lo)} bis ${eur(hi)}${dropped.length ? `, ${dropped.length} davon gesenkt` : ''}.`, hiS.length > 4 && loS.length > 4 ? `Gestartet über ${eur(sm)}: ${hiS.filter(a => a.price < startPrice(a)).length} von ${hiS.length} haben gesenkt. Bis ${eur(sm)}: ${loS.filter(a => a.price < startPrice(a)).length} von ${loS.length}.` : '')}
+  const barCard = `<div class="card">${say('Was kostet jedes Inserat?', `${plural(n, 'Inserat', 'Inserate')} von ${eur(lo)} bis ${eur(hi)}${dropped.length ? `, ${dropped.length} davon gesenkt` : ''}.`, hiS.length > 4 && loS.length > 4 ? `Gestartet über ${eur(sm)}: ${hiS.filter(a => a.price < startPrice(a)).length} von ${hiS.length} haben gesenkt. Bis ${eur(sm)}: ${loS.filter(a => a.price < startPrice(a)).length} von ${loS.length}.` : '')}
       <div class="bscale">${ticks.map((v, k) => `<span style="left:${bX(v).toFixed(1)}%;transform:translateX(${edge(bX(v))})">${nf.format(v)}${k === ticks.length - 1 ? ' €' : ''}</span>`).join('')}</div>
       <div class="bplot">${ticks.map(v => `<i class="gl" style="left:${bX(v).toFixed(1)}%"></i>`).join('')}${[...S].sort((a, b) => a.price - b.price || startPrice(a) - startPrice(b)).map(barRow).join('')}<i class="medl" style="left:${bX(med).toFixed(1)}%"></i></div>
       <div class="bscale under"><span style="left:${Math.max(14, Math.min(86, bX(med))).toFixed(1)}%;transform:translateX(-50%)">Median ${eur(med)}</span></div>
       <div class="legend"><span><i style="--c:var(--green)"></i>Preis heute</span><span><i style="--c:rgba(168,232,16,.3)"></i>bis zum ersten Preis</span></div>
       <p class="note">Günstigstes oben. Ein Balken antippen zeigt Preis und Ort. ${fromZero ? 'Die Balken beginnen bei 0 €.' : `Die Balken beginnen bei ${eur(b0)}, damit die Unterschiede sichtbar bleiben.`} <button class="lv-toggle" style="margin:0" data-act="ui" data-k="hubBarZoom" data-v="${fromZero ? 'ausschnitt' : 'null'}">${fromZero ? 'Ausschnitt zeigen' : 'Ab 0 € zeigen'}</button></p></div>`;
 
-  // Price band of everything online that passes the other filters (the band card below uses it)
+  // ── Wo liegt ein Schnäppchen? ──
+  const deals = [...S].sort((a, b) => gap(a) - gap(b)), gmax = Math.max(1, Math.abs(gap(deals0(S, gap))), quant(S.map(a => Math.abs(gap(a))), .9));
+  const strong = S.filter(a => gap(a) <= -.05 * ref(a)).length;
+  const scoreText = a => scales.map(c => critVal(a, c) ? ` · ${esc(c.label)} ${esc(critVal(a, c))}/${c.levels.length}` : '').join('');
+  const dealRow = a => { const g = gap(a), w = Math.min(50, Math.abs(g) / gmax * 50), d = standzeit(a);
+    return `<button class="lrow" data-act="edit" data-id="${esc(a.id)}"><span class="l1"><i>${esc(a.title)}</i><b>${eur(a.price)}</b></span>
+      <span class="l1 dim"><i>${d ? days(d) : 'heute'}${scoreText(a)} · ${esc(town(a))}</i><b class="${g < 0 ? 'under' : ''}">${signed(g)}</b></span>
+      <span class="dvg"><i class="${g < 0 ? 'neg' : 'pos'}" style="width:${w.toFixed(1)}%"></i></span></button>`; };
+  const refNote = split && medOf.size > 1 && !isSet(F[split.key]) ? `Jedes Inserat wird mit dem Median seiner eigenen Variante verglichen: ${split.options.filter(o => medOf.has(o[0])).map(o => `${o[1]} ${eur(medOf.get(o[0]))}`).join(', ')}.` : `Verglichen mit dem Median aller ${isSet(F[p.split]) ? esc(dims.find(d => d.key === p.split).chip(F[p.split])) + '-' : ''}Inserate: ${eur(ref(S[0]))}.`;
+  const dealCard = `<div class="card sec">${say('Wo liegt ein Schnäppchen?', strong ? `${strong === 1 ? 'Ein Inserat liegt' : strong + ' Inserate liegen'} mindestens 5 % unter dem Median.` : 'Keines liegt deutlich unter dem Median.', `Am weitesten drunter: ${esc(town(deals[0]))} für ${eur(deals[0].price)}.`)}
+      ${deals.slice(0, 6).map(dealRow).join('')}
+      ${deals.length > 6 ? `<details class="more" ${db.ui.hubDeals ? 'open' : ''} data-keep="hubDeals"><summary>Alle ${deals.length} zeigen</summary>${deals.slice(6).map(dealRow).join('')}</details>` : ''}
+      <div class="legend"><span><i style="--c:var(--green)"></i>unter dem Median</span><span><i style="--c:#5a5a62"></i>darüber</span></div><p class="note">${refNote}</p></div>`;
+
+  // ── Was wird verlangt? ── (shows every price band, also with a band chosen)
   const pBase = hubSet(p, onAll, 'preis'), pp = pBase.map(a => a.price), pq1 = quant(pp, .25), pq3 = quant(pp, .75);
+  const priceCard = `<div class="card sec">${say('Was wird verlangt?', pp.length > 3 ? `Die Hälfte will zwischen ${eur(pq1)} und ${eur(pq3)}.` : `Zu wenige Inserate für eine Verteilung.`, isSet(F.preis) ? `Gewählt: ${dims.find(d => d.key === 'preis').chip(F.preis)}. Noch einmal antippen hebt die Auswahl auf.` : 'Tippe eine Säule an, um nur diese Preisspanne zu sehen.')}
+      ${chartHist(pp, pq1, median(pp), F.preis)}${isSet(F.preis) ? '' : `<div class="legend"><span><i style="--c:rgba(168,232,16,.3)"></i>Kaufzone: das günstigste Viertel, bis ${eur(pq1)}</span></div>`}</div>`;
 
   // ── Wo endet die Suche nach dem Preis? ── every listing, still online or not
   const dLo = Math.min(...dropped.map(a => a.price)), dHi = Math.max(...dropped.map(startPrice));
@@ -1191,8 +1009,15 @@ function tabHub(p) {
   const weekCard = `<div class="card sec">${say('Wie viel kommt nach?', `${wb[7].n} von ${wBase.length} Inseraten sind höchstens 7 Tage alt.`, isSet(F.woche) ? `Gewählt: ${dims.find(d => d.key === 'woche').chip(F.woche)}. Noch einmal antippen hebt die Auswahl auf.` : 'Tippe eine Woche an, um nur ihre Inserate zu sehen.')}
       ${chartWeeks(wb, F.woche)}<p class="note">Zählt nur Inserate, die heute noch online sind. Ältere Wochen wirken kleiner, weil Verkauftes fehlt; der echte Nachschub je Woche zeigt sich erst mit den Abrufen der nächsten Wochen.</p></div>`;
 
-  return `${inboxRow}${ticker}${rowA}${rowB}${quote}${sigCard}${moodCard}${bookCard}${tradeCard}${barCard}${lifeCard}${bandCard}${driverCard}${weekCard}
-    ${ar.length ? `<a class="row sec" style="--c:var(--purple)" data-tab href="#/p/${p.id}/archiv"><b>${plural(ar.length, 'Inserat ist', 'Inserate sind')} nicht mehr online</b><span>Im Archiv ansehen</span></a>` : ''}`;
+  const tl = timeline(S, 60), mode = db.ui.hubChart || 'median';
+  const trend = tl.length > 3 ? `<div class="card sec"><div class="chead"><div><div class="ctitle">Verlauf seit dem ersten Abruf</div><div class="cnum">${mode === 'median' ? eur(med) : n}</div></div><div class="seg">${[['median', 'Median'], ['anzahl', 'Anzahl']].map(o => `<button class="${mode === o[0] ? 'on' : ''}" data-act="ui" data-k="hubChart" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>
+      ${mode === 'median' ? chartLine(tl) : chartCount(tl)}<div class="cfoot"><span>${dShort(tl[0].d)}</span><span>heute</span></div></div>`
+    : `<p class="hint" style="margin-top:16px">Der Verlauf des Medians erscheint ab dem vierten Tag mit Abruf. Bisher: ${plural(tl.length, 'Tag', 'Tage')}.</p>`;
+
+  const logs = adsOf(p.id).flatMap(a => a.log.filter(l => l.type !== 'erfasst' && new Date(l.at) > new Date(a.capturedAt)).map(l => ({ ...l, title: a.title }))).sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 5);
+  return `${inboxRow}${rowA}${rowB}${hero}${tiles}${barCard}${lifeCard}${dealCard}${priceCard}${bandCard}${driverCard}${weekCard}${trend}
+    ${ar.length ? `<a class="row sec" style="--c:var(--purple)" data-tab href="#/p/${p.id}/archiv"><b>${plural(ar.length, 'Inserat ist', 'Inserate sind')} nicht mehr online</b><span>Im Archiv ansehen</span></a>` : ''}
+    ${logs.length ? `<p class="lbl sec" style="margin-top:20px">Seit dem ersten Abruf geändert</p><div class="rows">${logs.map(l => `<div class="row" style="--c:${LOGC[l.type] || '#8a8a92'}"><b>${esc(l.text)}</b><span>${esc(l.title)} · ${dDate(l.at)}</span></div>`).join('')}</div>` : ''}`;
 }
 
 function adTags(p, a) {
