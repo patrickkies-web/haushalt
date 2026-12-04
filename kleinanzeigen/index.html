@@ -788,7 +788,8 @@ function chartHist(prices, q1, med, sel) {
 
 // ── Lebenslinien ──
 // One line per listing, from the day it was posted to today, or to the day it vanished.
-// A vanished listing ends in a dot at its last price: where those dots gather, buyers were found.
+// A vanished listing ends in a dot at its last price and lays a see-through line across the whole
+// chart at that price. The lines stack: the more listings ended at a price, the brighter it gets.
 // A price that fell between two looks at the market, day unknown, is drawn as a slope.
 // A device deleted and posted again continues in its new listing: in the age view the new
 // line picks up where the first one began, joined by a dashed stroke.
@@ -830,11 +831,11 @@ function chartLife(lines, mode, full, band) {
   const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = v => base - (v - lo) / (hi - lo) * (base - T);
   const P = q => `${X(q.x).toFixed(1)} ${Y(q.p).toFixed(1)}`;
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preis jedes Inserats vom Einstellen bis heute oder bis es verschwand">`;
-  if (band) s += `<rect x="${L}" y="${Y(band.q3).toFixed(1)}" width="${W - L - R}" height="${Math.max(2, Y(band.q1) - Y(band.q3)).toFixed(1)}" fill="var(--green)" opacity=".13"/>`;
   [lo, (lo + hi) / 2, hi].forEach(v => { s += `<path d="M${L} ${Y(v).toFixed(1)}H${W - R}" stroke="${v === lo ? '#3a3a40' : '#26262a'}"/><text x="${L - 6}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${nf.format(v)}</text>`; });
+  lines.filter(l => l.gone && !l.relisted).forEach(l => { s += `<path d="M${L} ${Y(l.a.price).toFixed(1)}H${W - R}" stroke="var(--green)" stroke-width="3" opacity=".2" pointer-events="none"/>`; });
   if (age) [0, x1 / 2, x1].forEach((d, i) => { s += `<text x="${X(d).toFixed(1)}" y="${H - 5}" text-anchor="${['start', 'middle', 'end'][i]}">${i === 2 ? `${d} Tage` : d}</text>`; });
   else { [x0, (x0 + x1) / 2].forEach((t, i) => { s += `<text x="${X(t).toFixed(1)}" y="${H - 5}" text-anchor="${i ? 'middle' : 'start'}">${dShort(t)}</text>`; }); s += `<text x="${W - R}" y="${H - 5}" text-anchor="end">heute</text>`; }
-  if (band) s += `<path d="M${L} ${Y(band.med).toFixed(1)}H${W - R}" stroke="var(--green)" stroke-width="1.2"/><text x="${W - R}" y="${(Y(band.q3) - 5).toFixed(1)}" text-anchor="end" style="fill:var(--ink)">Endpreise · Median ${eur(band.med)}</text>`;
+  if (band) s += `<text x="${W - R}" y="${(Y(band.q3) - 6).toFixed(1)}" text-anchor="end" style="fill:var(--ink)">Endpreise · Median ${eur(band.med)}</text>`;
   const byId = new Map(drawn.map(l => [l.a.id, l]));
   const tip = l => { const a = l.a, d = Math.max(0, Math.round((l.end - l.start) / day)), st = startPrice(a);
     return tipAttr([l.relisted ? `neu eingestellt, vorher ${eur(a.price)}` : l.gone ? `verschwunden bei ${eur(a.price)}` : `${eur(a.price)} heute`,
@@ -968,12 +969,12 @@ function tabHub(p) {
     : ex.length ? `${ex.length === 1 ? 'Erst ein Inserat ist' : 'Erst zwei Inserate sind'} verschwunden: ${exits.map(l => `${esc(town(l.a))} bei ${eur(l.a.price)}`).join(', ')}.`
     : 'Noch ist keines verschwunden.';
   const lifeSub = band ? `Die mittlere Hälfte endete zwischen ${eur(band.q1)} und ${eur(band.q3)}. Was noch online ist, will im Median ${eur(med)}.`
-    : ex.length ? `Wo sich solche Endpunkte sammeln, liegt der Preis, zu dem verkauft wird. Ab 3 Endpunkten zeigt die Grafik dieses Band.`
-    : 'Sobald ein Inserat fehlt, endet seine Linie mit einem Punkt beim letzten Preis. Wo sich die Punkte sammeln, liegt der Preis, zu dem verkauft wird.';
+    : ex.length ? `Jedes verschwundene Inserat legt bei seinem letzten Preis eine durchscheinende Linie quer über die Grafik. Wo sich die Linien stapeln, wird es heller: Dort liegt der Preis, zu dem verkauft wird.`
+    : 'Sobald ein Inserat fehlt, endet seine Linie mit einem Punkt und legt bei diesem Preis eine durchscheinende Linie quer über die Grafik. Wo sich die Linien stapeln, liegt der Preis, zu dem verkauft wird.';
   const lifeCard = life ? `<div class="card sec">${say('Wo endet die Suche nach dem Preis?', lifeSay, lifeSub)}${lifeMixed ? '<p class="say-sub">Standard, Limited und XL sind gemischt. Wähle oben eine Variante, dann liegen die Linien sauber übereinander.</p>' : ''}
       <div class="seg wide" style="margin:14px 0 4px">${[['alter', 'Ab Einstellen'], ['kalender', 'Kalender']].map(o => `<button class="${lMode === o[0] ? 'on' : ''}" data-act="ui" data-k="hubLife" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
       ${life.svg}
-      <div class="legend"><span><i style="--c:#8a8a92;height:2px;border-radius:1px"></i>noch online</span><span><i style="--c:var(--green);border-radius:50%"></i>verschwunden, Punkt = letzter Preis</span>${band ? '<span><i style="--c:rgba(168,232,16,.3)"></i>mittlere Hälfte der Endpreise</span>' : ''}${relists ? '<span><i style="--c:none;width:12px;height:0;border-top:1.5px dashed #8a8a92;border-radius:0"></i>neu eingestellt</span>' : ''}</div>
+      <div class="legend"><span><i style="--c:#8a8a92;height:2px;border-radius:1px"></i>noch online</span><span><i style="--c:var(--green);border-radius:50%"></i>verschwunden, Punkt = letzter Preis</span>${ex.length ? '<span><i style="--c:rgba(168,232,16,.35);height:3px;border-radius:1px"></i>Endpreis, je heller, desto öfter</span>' : ''}${relists ? '<span><i style="--c:none;width:12px;height:0;border-top:1.5px dashed #8a8a92;border-radius:0"></i>neu eingestellt</span>' : ''}</div>
       <p class="note">${life.age ? 'Alle Linien beginnen links am Tag des Einstellens; je länger eine Linie, desto länger stand das Inserat.' : 'Jede Linie steht an ihren echten Tagen.'} Schräg heißt: Der Preis fiel zwischen zwei Abrufen, der Tag ist nicht bekannt. Ob ein verschwundenes Inserat verkauft wurde, sieht man von außen nicht; gelöscht oder abgelaufen zählt mit.${relists ? ' Gelöscht und neu eingestellt zählt nicht als Ende: Die Linie läuft gestrichelt im neuen Inserat weiter.' : ''} Eine Linie endet erst mit dem nächsten Abruf. ${life.clipped || lFull ? `<button class="lv-toggle" style="margin:0" data-act="ui" data-k="hubLifeAll" data-v="${lFull ? '' : '1'}">${lFull ? 'Ausschnitt zeigen' : life.age ? `Linien über ${life.x1} Tage ganz zeigen` : 'Ganzen Zeitraum zeigen'}</button>` : ''}</p>
       ${dropped.length ? `<details class="more" ${db.ui.hubDrops ? 'open' : ''} data-keep="hubDrops"><summary>${dropped.length === 1 ? 'Die Senkung' : 'Die ' + dropped.length + ' Senkungen'} der Inserate online</summary>${dropped.map(dropRow).join('')}</details>` : ''}</div>` : '';
 
