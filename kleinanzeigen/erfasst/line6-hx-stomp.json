@@ -1,7 +1,104 @@
 {
  "product": "line6-hx-stomp",
- "updatedAt": "2026-12-04T13:00:00+01:00",
+ "updatedAt": "2026-12-05T06:50:00+01:00",
  "ads": [
+  {
+   "kaCondition": "Sehr Gut",
+   "shipping": "versand",
+   "shippingNote": "Versand möglich",
+   "securePay": "",
+   "sellerType": "gewerblich",
+   "sellerSince": "2022-11-26",
+   "sellerBadges": [],
+   "id": "3590403748",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-xl-multieffekt-amp-modeler/3590403748-74-1269",
+   "title": "Line 6 HX Stomp XL – Multieffekt & Amp Modeler",
+   "place": "59929 Brilon",
+   "price": 380,
+   "priceType": "vb",
+   "postedAt": "2026-12-04",
+   "sellerAds": 2,
+   "photos": 10,
+   "summary": "XL, laut Text etwa 1,5 Jahre alt, aus Erstbesitz. Der Text zählt fast nur Funktionen auf und sagt nichts zu Netzteil, OVP oder Gebrauchsspuren; gewerblicher Anbieter mit 2 Anzeigen, mit 380 € das günstigste XL im Bestand.",
+   "criteria": {
+    "variante": {
+     "v": "xl",
+     "src": "text"
+    }
+   },
+   "productId": "line6-hx-stomp",
+   "capturedAt": "2026-12-05T06:50:00+01:00",
+   "checks": [
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 380
+    }
+   ],
+   "rev": 2
+  },
+  {
+   "kaCondition": "Gut",
+   "shipping": "versand",
+   "shippingNote": "Versand ab 1,99 €",
+   "securePay": "",
+   "sellerType": "privat",
+   "sellerSince": "2013-12-30",
+   "sellerBadges": [
+    "TOP Zufriedenheit",
+    "Sehr freundlich",
+    "Besonders zuverlässig"
+   ],
+   "id": "3590259829",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-inkl-ampero-switch/3590259829-74-9185",
+   "title": "Line 6 HX Stomp inkl. Ampero switch",
+   "place": "69151 Neckargemünd",
+   "price": 429,
+   "priceType": "fest",
+   "postedAt": "2026-12-04",
+   "sellerAds": 9,
+   "photos": 7,
+   "summary": "Abgabe wegen Umstieg auf ein Anagram. Mit Netzteil, OVP und Anleitung, Ampero Switch (in OVP) und zwei Cioks-Flex-Adaptern; optisch leichte Gebrauchsspuren, Klett auf der Unterseite.",
+   "criteria": {
+    "variante": {
+     "v": "standard",
+     "src": "text"
+    },
+    "zustand": {
+     "v": "3",
+     "src": "text"
+    },
+    "netzteil": {
+     "v": "ja",
+     "src": "text"
+    },
+    "ovp": {
+     "v": "ja",
+     "src": "text"
+    },
+    "klett": {
+     "v": "ja",
+     "src": "text"
+    },
+    "zubehoer": {
+     "v": [
+      "fussschalter",
+      "kabel"
+     ],
+     "src": "text"
+    }
+   },
+   "productId": "line6-hx-stomp",
+   "capturedAt": "2026-12-05T06:50:00+01:00",
+   "checks": [
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 429
+    }
+   ],
+   "rev": 2
+  },
   {
    "id": "3589655394",
    "productId": "line6-hx-stomp",
@@ -55,6 +152,11 @@
    "checks": [
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 469
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 469
     }
@@ -120,6 +222,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 450
     }
    ],
    "rev": 2,
@@ -130,7 +237,7 @@
    "productId": "line6-hx-stomp",
    "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-gitarren-effektgeraet/3589459177-74-18652",
    "title": "Line 6 HX Stomp Gitarren-Effektgerät",
-   "price": 475,
+   "price": 449,
    "priceType": "fest",
    "place": "35418 Buseck",
    "postedAt": "2026-12-03",
@@ -184,9 +291,25 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 475
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 449
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "prices": [
+    {
+     "price": 475,
+     "at": "2026-12-03T12:00:00+01:00"
+    },
+    {
+     "price": 449,
+     "at": "2026-12-05T06:50:00+01:00",
+     "note": "gesehen, geändert seit dem letzten Abruf"
+    }
+   ]
   },
   {
    "id": "3589359865",
@@ -305,6 +428,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 450
     }
    ],
    "rev": 2
@@ -314,7 +442,7 @@
    "productId": "line6-hx-stomp",
    "url": "https://www.kleinanzeigen.de/s-anzeige/line6-hx-stomp/3589297311-74-16905",
    "title": "Line6 HX stomp",
-   "price": 415,
+   "price": 405,
    "priceType": "fest",
    "place": "25358 Horst (Holstein)",
    "postedAt": "2026-12-03",
@@ -352,9 +480,25 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 415
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 405
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "prices": [
+    {
+     "price": 415,
+     "at": "2026-12-03T12:00:00+01:00"
+    },
+    {
+     "price": 405,
+     "at": "2026-12-05T06:50:00+01:00",
+     "note": "gesehen, geändert seit dem letzten Abruf"
+    }
+   ]
   },
   {
    "id": "3587876003",
@@ -473,6 +617,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 420
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 420
     }
    ],
    "rev": 2
@@ -562,6 +711,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 500
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 500
     }
    ],
    "rev": 2
@@ -617,6 +771,11 @@
     },
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 450
     }
@@ -686,6 +845,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 650
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 650
     }
    ],
    "rev": 2
@@ -745,6 +909,11 @@
     },
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 499
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 499
     }
@@ -812,6 +981,11 @@
     },
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 479
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 479
     }
@@ -885,6 +1059,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 455
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 455
     }
    ],
    "rev": 2
@@ -941,6 +1120,11 @@
    "checks": [
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 430
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 430
     }
@@ -1019,6 +1203,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 500
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 500
     }
    ],
    "rev": 2
@@ -1074,6 +1263,11 @@
     },
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 580
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 580
     }
@@ -1137,6 +1331,11 @@
     },
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 525
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 525
     }
@@ -1225,6 +1424,11 @@
     },
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 440
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 440
     }
@@ -1378,6 +1582,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 457
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 457
     }
    ],
    "rev": 2
@@ -1451,6 +1660,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 450
     }
    ],
    "rev": 2
@@ -1516,6 +1730,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 490
     }
    ],
    "rev": 2
@@ -1566,6 +1785,11 @@
     },
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 550
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 550
     }
@@ -1767,6 +1991,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 490
     }
    ],
    "rev": 2
@@ -1818,6 +2047,11 @@
     },
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 450
     }
@@ -1908,6 +2142,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 470
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 470
     }
    ],
    "rev": 2
@@ -1993,6 +2232,11 @@
     },
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 490
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 490
     }
@@ -2084,6 +2328,11 @@
      "at": "2026-12-04T13:00:00+01:00",
      "online": true,
      "price": 449
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
+     "online": true,
+     "price": 449
     }
    ],
    "rev": 2
@@ -2159,6 +2408,11 @@
     },
     {
      "at": "2026-12-04T13:00:00+01:00",
+     "online": true,
+     "price": 490
+    },
+    {
+     "at": "2026-12-05T06:50:00+01:00",
      "online": true,
      "price": 490
     }
