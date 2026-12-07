@@ -1220,6 +1220,8 @@
     .ps-why > div:first-child { padding-top: calc(1.7 * var(--mm)); border-top: calc(.25 * var(--mm)) solid var(--p-line); }
     .ps-why span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ps-why em { white-space: nowrap; }
+    .ps-why > div.strong { color: var(--p-ink); font-weight: 600; }
+    .ps-way small { display: inline-block; width: calc(5 * var(--mm)); font-size: calc(7 * var(--pt)); font-weight: 400; color: var(--p-mut); }
 
     /* Gestapelter Balken mit Legende */
     .ps-stack { display: flex; gap: calc(.7 * var(--mm)); height: calc(5.4 * var(--mm)); }
@@ -5044,13 +5046,20 @@ function monthSheetHtml(P) {
       const d = s.balance[i];
       if (zero(d)) return;
       const wageOwn = payTo(m) === m.id ? getInc(P, m.id) : 0;
-      const sign = d > 0 ? 1 : -1;
-      moves.push({ from: d > 0 ? JOINT : m.id, to: d > 0 ? m.id : JOINT, amount: Math.abs(d),
-        // Wer einzahlt, behält seinen Anteil vom eigenen Lohn — das ist kein Minus für ihn
-        why: [[d > 0 ? 'steht zu' : `behält ${m.name}`, s.owed[i] * sign],
-              ...(paid[m.id] ? [['selbst gezahlt', paid[m.id] * sign]] : []),
-              ...(wageOwn ? [['eigener Lohn', -wageOwn * sign]] : [])]
-          .sort((a, b) => b[1] - a[1]) });
+      moves.push(d > 0
+        // Auszahlung: was zusteht, dazu was die Person schon für alle gezahlt hat
+        ? { from: JOINT, to: m.id, amount: d,
+            why: [[`steht ${m.name} zu`, s.owed[i]],
+                  ...(paid[m.id] ? [['dazu selbst gezahlt', paid[m.id]]] : []),
+                  ...(wageOwn ? [['eigener Lohn', -wageOwn]] : [])] }
+        // Einzahlung: der eigene Lohn teilt sich auf in das, was die Person
+        // behält, was sie schon für alle gezahlt hat, und was sie überweist.
+        // Alles ohne Vorzeichen — sie behält 900 €, nicht minus 900 €.
+        : { from: m.id, to: JOINT, amount: -d, plain: true,
+            why: [['eigener Lohn', wageOwn],
+                  [`davon behält ${m.name}`, s.owed[i]],
+                  ...(paid[m.id] ? [['davon selbst gezahlt', paid[m.id]]] : []),
+                  [`überweist ${m.name}`, -d, 'strong']] });
     });
     if (s.toHh > 0.005)
       moves.push({ from: JOINT, to: HH, amount: s.toHh, why: [['Keine Ausgabe: steht dem Haushalt frei zur Verfügung', null]] });
@@ -5078,13 +5087,13 @@ function monthSheetHtml(P) {
   const tile = v => { const f = acct(v.from), t = acct(v.to); return `<div class="ps-tile">
       <div class="ps-tile-top"><i class="ps-box"></i><b>${money(v.amount)}</b></div>
       <div class="ps-way">
-        <i class="ps-dot t-${f.tone}"></i><span>${esc(f.name)}</span>
+        <i class="ps-dot t-${f.tone}"></i><span><small>von</small>${esc(f.name)}</span>
         <i class="ps-down"></i><span></span>
-        <i class="ps-dot t-${t.tone}"></i><span>${esc(t.name)}</span>
+        <i class="ps-dot t-${t.tone}"></i><span><small>an</small>${esc(t.name)}</span>
       </div>
-      <div class="ps-why">${v.why.map(([l, x], i) => x === null
+      <div class="ps-why">${v.why.map(([l, x, cls], i) => x === null
         ? `<div class="txt"><span>${esc(l)}</span></div>`
-        : `<div><span>${esc(l)}</span><em>${x < 0 ? '−' : i ? '+' : ''}${money(Math.abs(x))}</em></div>`).join('')}${v.tag ? `<div><span>${esc(v.tag)}</span></div>` : ''}</div>
+        : `<div${cls ? ` class="${cls}"` : ''}><span>${esc(l)}</span><em>${v.plain ? '' : x < 0 ? '−' : i ? '+' : ''}${money(Math.abs(x))}</em></div>`).join('')}${v.tag ? `<div><span>${esc(v.tag)}</span></div>` : ''}</div>
     </div>`; };
   const secMoves = `<section class="ps-sec">
       <header><h2>Überweisungen am Monatsanfang</h2>${moves.length ? `<em class="ps-count">${moves.length}</em>` : ''}</header>
