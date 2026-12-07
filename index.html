@@ -1015,17 +1015,21 @@
     .bal-row > span { min-width: 0; }
     .bal-row small { display: block; margin-top: 1px; font-size: 11.5px; color: var(--faint); }
     .bal-row input {
-      width: 128px; flex: none; text-align: right; font: inherit; font-size: 13.5px; font-weight: 500;
+      width: 104px; flex: none; text-align: right; font: inherit; font-size: 13.5px; font-weight: 500;
       font-variant-numeric: tabular-nums; color: var(--ink);
       padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
     }
     .bal-row input:focus { outline: none; border-color: var(--accent); }
-    .bal-row.auto b { font-weight: 500; font-variant-numeric: tabular-nums; padding-right: 11px; white-space: nowrap; }
-    .bal-row.sub { padding: 5px 0 9px 12px; font-size: 12.5px; color: var(--muted); }
-    .bal-row.sub input { width: 116px; font-size: 12.5px; padding: 6px 10px; }
-    .bal-row.auto { border-bottom: none; padding-bottom: 3px; }
     .bal-row.total { border-bottom: none; padding: 10px 0; font-weight: 500; }
-    .bal-row.total b { font-weight: 500; font-variant-numeric: tabular-nums; padding-right: 11px; }
+    .bal-row > span { flex: 1; }
+    .bal-row > b, .bal-row > em {
+      flex: none; width: 96px; text-align: right; font-style: normal; white-space: nowrap;
+      font-weight: 500; font-variant-numeric: tabular-nums;
+    }
+    .bal-row.head { padding: 8px 0 4px; font-size: 11.5px; color: var(--faint); }
+    .bal-row.head em { font-weight: 400; }
+    .bal-row.head em:first-of-type { width: 104px; padding-right: 11px; }
+    .bal-row.total b:first-of-type { width: 104px; padding-right: 11px; }
     .bal-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
     .bal-edit {
       font: inherit; font-size: 12.5px; font-weight: 500; color: var(--ink); cursor: pointer;
@@ -1273,19 +1277,25 @@
     .ps-saved .ps-tag { margin-left: 0; font-size: calc(7.2 * var(--pt)); padding: calc(.5 * var(--mm)) calc(1.8 * var(--mm)); }
     .ps-saved > b { margin-left: auto; }
     .ps-hint { margin: calc(-.6 * var(--mm)) 0 calc(3.4 * var(--mm)); font-size: calc(7.6 * var(--pt)); line-height: 1.35; color: var(--p-mut); }
-    .ps-grid.bottom { display: grid; grid-template-columns: 1.3fr 1fr; gap: calc(2.6 * var(--mm)); margin-top: calc(2.6 * var(--mm)); }
+    .ps-grid.bottom { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2.6 * var(--mm)); margin-top: calc(2.6 * var(--mm)); }
     .ps-grid.bottom .ps-card { margin-top: 0; min-width: 0; }
     .ps-grid.bottom .ps-rot { grid-template-columns: 1fr; row-gap: calc(2.2 * var(--mm)); }
-    .ps-legend.bal > div { padding: calc(1.05 * var(--mm)) 0; border-bottom: calc(.25 * var(--mm)) solid var(--p-line); }
-    .ps-legend.bal > div:last-child { border-bottom: none; }
-    .ps-legend.bal > div.proj { padding-top: 0; margin-top: calc(-.5 * var(--mm)); font-size: calc(7.6 * var(--pt)); color: var(--p-mut); }
-    .ps-legend.bal > div.proj .ps-dot { visibility: hidden; }
-    .ps-legend.bal > div.proj b { color: var(--p-ink); }
-    .ps-legend.bal .ps-tag { font-size: calc(6.6 * var(--pt)); }
+    .ps-bal > div {
+      display: grid; grid-template-columns: calc(2.1 * var(--mm)) 1fr calc(21 * var(--mm)) calc(21 * var(--mm)); column-gap: calc(2.2 * var(--mm)); align-items: baseline;
+      padding: calc(1.2 * var(--mm)) 0; border-bottom: calc(.25 * var(--mm)) solid var(--p-line);
+    }
+    .ps-bal > div > .ps-dot { align-self: start; margin-top: calc(1.1 * var(--mm)); }
+    .ps-bal > div > span { min-width: 0; }
+    .ps-bal small { display: block; margin-top: calc(.3 * var(--mm)); font-size: calc(6.8 * var(--pt)); line-height: 1.3; color: var(--p-mut); }
+    .ps-bal b { text-align: right; font-weight: 500; white-space: nowrap; }
+    .ps-bal b:last-child { font-weight: 600; }
+    .ps-bal > div.head { grid-template-columns: 1fr calc(21 * var(--mm)) calc(21 * var(--mm)); padding: 0 0 calc(1 * var(--mm)); font-size: calc(7.2 * var(--pt)); color: var(--p-mut); }
+    .ps-bal > div.head em { text-align: right; }
+    .ps-bal > div.sum { grid-template-columns: 1fr calc(21 * var(--mm)) calc(21 * var(--mm)); border-bottom: none; padding-top: calc(1.8 * var(--mm)); font-weight: 600; }
+    .ps-bal > div.sum b { font-weight: 600; }
     .ps-facts > div.key { font-weight: 600; }
     .ps-facts > div.key > span { color: var(--p-ink); }
     .ps-facts > div.key b { font-weight: 600; }
-    .ps-legend.bal em { color: var(--t); font-size: calc(7.4 * var(--pt)); white-space: nowrap; }
     .ps-why > div.txt span { white-space: normal; overflow: visible; line-height: 1.35; }
 
     /* Rotierkonto: zwölf Monate als Balken, gestrichelt die Rate */
@@ -2605,6 +2615,10 @@
         <button type="button" data-k="save" onclick="pickKind('o','save')">Sparbetrag</button>
       </div>
     </div>
+    <div class="field" id="o-to-wrap" style="display:none">
+      <label>Auf welches Konto? <span style="font-weight:400;color:var(--muted)">— dort kommt der Betrag an</span></label>
+      <div class="chips" id="o-to"></div>
+    </div>
     <div class="field">
       <label>Aufteilung</label>
       <div id="o-split"></div>
@@ -2662,6 +2676,10 @@
           <button type="button" data-k="cost" onclick="pickKind('f','cost')">Ausgabe</button>
           <button type="button" data-k="save" onclick="pickKind('f','save')">Sparbetrag</button>
         </div>
+      </div>
+      <div class="field" id="f-to-wrap" style="display:none;margin-top:18px">
+        <label>Auf welches Konto? <span style="font-weight:400;color:var(--muted)">— dort kommt der Betrag an</span></label>
+        <div class="chips" id="f-to"></div>
       </div>
     </div>
     <div class="fstep" data-s="5">
@@ -2880,9 +2898,15 @@ function hhAccounts() {
     // Das Rotierkonto ist ein Konto wie jedes andere, sobald geglättet wird —
     // die Jahresrechnung soll ja von dort abgehen, nicht von jemandes eigenem.
     ...(smoothOn() ? [{ id: ROT, name: 'Rotierkonto', kind: 'rot' }] : []),
+    // Eigene Konten für die Kontostände: das Sparkonto eines Kindes, ein Depot
+    ...(Array.isArray(household.depots) ? household.depots : []).filter(d => d.name)
+      .map(d => ({ id: d.id, name: d.name, kind: 'depot' })),
     ...household.members.map(m => ({ id: m.id, name: m.name, kind: 'private', owner: m.id }))
   ];
 }
+// Erspartes: was hiervon bezahlt wird, kommt nicht aus dem Einkommen des
+// Monats und schmälert deshalb nicht den Überschuss, sondern den Kontostand.
+const isAsset = id => id === SPAR || (Array.isArray(household.depots) && household.depots.some(d => d.id === id));
 // Kurzform fürs Tabellenlabel — die Namensspalte trägt nicht viel
 const accShort = id => {
   const a = hhAccounts().find(x => x.id === id);
@@ -3812,13 +3836,15 @@ function costsInMonth(mk) {
     const bi = d.getFullYear() * 12 + d.getMonth();
     const phase = (((mk - bi) % step) + step) % step === 0;
     if (phase && (bi <= curMk || mk >= bi) && mk < subDeactMk(s))
-      out.push({ id: s.id, name: s.name, amount: s.amount, payer: s.payer, split: s.split, irr: step > 1, save: !!s.save });
+      out.push({ id: s.id, name: s.name, amount: s.amount, payer: s.payer, split: s.split, irr: step > 1, save: !!s.save, to: s.save ? (s.to || null) : null });
   });
   oneoffs.forEach(o => {
-    if (oneMk(o) === mk) out.push({ id: o.id, name: o.name, amount: o.amount, payer: o.payer, split: o.split, irr: false, save: !!o.save });
+    if (oneMk(o) === mk) out.push({ id: o.id, name: o.name, amount: o.amount, payer: o.payer, split: o.split, irr: false, save: !!o.save, to: o.save ? (o.to || null) : null });
   });
   return out;
 }
+// Was der Haushalt aus dem Einkommen trägt — ohne das, was vom Ersparten abgeht
+const houseCosts = mk => costsInMonth(mk).filter(c => !isAsset(c.payer));
 
 // A per-cost split overrides the household rule for that one item. Returns a
 // share per member summing to 1, or null when the household rule applies.
@@ -3850,7 +3876,7 @@ const paidByMember = paidByAccount;
 function dueByMember(mk, base) {
   const M = household.members;
   const out = M.map(() => 0);
-  costsInMonth(mk).forEach(c => {
+  houseCosts(mk).forEach(c => {
     const sp = splitOf(c);
     M.forEach((m, i) => { out[i] += c.amount * (sp ? sp[i] : base[i]); });
   });
@@ -3978,7 +4004,7 @@ function splitValue(pfx) {
 function duePartsByMember(mk, base) {
   const M = household.members;
   const reg = M.map(() => 0), irr = M.map(() => 0);
-  costsInMonth(mk).forEach(c => {
+  houseCosts(mk).forEach(c => {
     const sp  = splitOf(c);
     const bin = c.irr ? irr : reg;
     M.forEach((m, i) => { bin[i] += c.amount * (sp ? sp[i] : base[i]); });
@@ -4028,14 +4054,14 @@ function avgIrrByMember(fromMk, len) {
 function sollByMember(mk, base, plain) {
   const M = household.members;
   const flat = () => {
-    const tot = costsInMonth(mk).reduce((a, c) => a + c.amount, 0);
+    const tot = houseCosts(mk).reduce((a, c) => a + c.amount, 0);
     return base.map(v => tot * v);
   };
   if (!smoothOn() || !lastAvgIrrBy || mk < lastWinFromMk)
     return plain ? flat() : dueByMember(mk, base);
   const parts = duePartsByMember(mk, base);
   if (plain) {
-    const reg = costsInMonth(mk).filter(c => !c.irr).reduce((a, c) => a + c.amount, 0);
+    const reg = houseCosts(mk).filter(c => !c.irr).reduce((a, c) => a + c.amount, 0);
     const avg = lastAvgIrrBy.reduce((a, v) => a + v, 0);
     return base.map(v => reg * v + avg * v);
   }
@@ -4195,7 +4221,7 @@ function pickPayer(id) { draft.payer = id; buildPayers(); }
 // die fehlenden Stempel beim Laden nachgetragen.
 const SUB_FIELDS = {
   name: 'Name', amount: 'Betrag', cycle: 'Rhythmus', cat: 'Kategorie', payer: 'Konto',
-  date: 'Fälligkeit', since: 'Aktiv seit', deactivatedFrom: 'Deaktiviert ab', split: 'Aufteilung', save: 'Art'
+  date: 'Fälligkeit', since: 'Aktiv seit', deactivatedFrom: 'Deaktiviert ab', split: 'Aufteilung', save: 'Art', to: 'Zielkonto'
 };
 const sameVal = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 function subChanges(old, neu) {
@@ -4254,7 +4280,7 @@ function subValLabel(field, v) {
   if (v === null || v === undefined || v === '') return '–';
   if (field === 'amount') return eur.format(v);
   if (field === 'cycle') return (CYCLES[v] || {}).label || String(v);
-  if (field === 'payer') return accLabel(v);
+  if (field === 'payer' || field === 'to') return accLabel(v);
   if (field === 'date' || field === 'deactivatedFrom') return fmtStamp(v + 'T00:00:00') || String(v);
   if (field === 'since') return /^\d{4}-\d{2}$/.test(v) ? mkLabel(mkOf(v)) : String(v);
   if (field === 'split') return 'eigene Anteile';
@@ -4278,17 +4304,34 @@ const oneMk = o => {
 // Ein Posten ist entweder eine Ausgabe oder ein Sparbetrag: Geld, das vom
 // Konto abgeht, aber nicht weg ist (Sparplan, Depot, Rücklage fürs Kind).
 // Gerechnet wird er wie jede Zahlung, nur anders benannt und ausgewiesen.
-let oneSave = false;
+let oneSave = false, oneTo = '';
 function paintKind(pfx, on) {
   const host = $(pfx + '-kind');
   if (host) host.querySelectorAll('button').forEach(b => b.classList.toggle('active', (b.dataset.k === 'save') === !!on));
+  // Ein Sparbetrag kommt irgendwo an: auf dem Sparkonto oder einem eigenen Konto
+  const wrap = $(pfx + '-to-wrap');
+  if (wrap) wrap.style.display = on ? '' : 'none';
+  if (on) buildTargets(pfx);
+}
+const saveTargets = () => hhAccounts().filter(a => isAsset(a.id));
+function buildTargets(pfx) {
+  const host = $(pfx + '-to');
+  if (!host) return;
+  const cur = pfx === 'f' ? (draft.to || '') : oneTo;
+  host.innerHTML = [{ id: '', name: 'Offen' }, ...saveTargets()].map(a =>
+    `<button type="button" class="${cur === a.id ? 'active' : ''}" onclick="pickTarget('${pfx}','${a.id}')">${esc(a.name)}</button>`).join('');
+}
+function pickTarget(pfx, id) {
+  if (pfx === 'f') draft.to = id; else oneTo = id;
+  buildTargets(pfx);
 }
 function pickKind(pfx, k) {
   const on = k === 'save';
   if (pfx === 'f') draft.save = on; else oneSave = on;
   paintKind(pfx, on);
 }
-const saveTag = item => item && item.save ? ' · <span class="save-tag">Sparbetrag</span>' : '';
+const saveTag = item => item && item.save
+  ? ` · <span class="save-tag">Sparbetrag${item.to && saveTargets().some(a => a.id === item.to) ? ' → ' + esc(accLabel(item.to)) : ''}</span>` : '';
 
 let onePayer = '';
 function buildOnePayers() {
@@ -4313,6 +4356,7 @@ function openOneSheet(id) {
   $("o-note").value   = o ? (o.note || "") : "";
   onePayer = o ? (o.payer || "") : "";
   oneSave  = !!(o && o.save);
+  oneTo    = o && o.save ? (o.to || '') : '';
   paintKind('o', oneSave);
   splitDraft.o = o && o.split ? { ...o.split } : null;
   buildOnePayers();
@@ -4345,6 +4389,7 @@ async function saveOne() {
     payer: onePayer || null,
     split: splitValue('o'),
     save: oneSave ? true : null,
+    to: oneSave && oneTo ? oneTo : null,
     note: $("o-note").value.trim()
   };
   if (editingOne) {
@@ -4619,7 +4664,7 @@ const rotStartMk = () => ymMk(rotCfg.start) ?? nowMk() + 1;
 // Der Planungsmonat: gesetzt am Planungstag, und nie hinter dem Kalender —
 // ist der Monat vorbei, zeigt die App den laufenden.
 const planMk = () => Math.max(nowMk(), ymMk(rotCfg.plan) ?? nowMk());
-const irrItemsAt = mk => costsInMonth(mk).filter(c => c.irr);
+const irrItemsAt = mk => houseCosts(mk).filter(c => c.irr);
 const irrDueAt   = mk => irrItemsAt(mk).reduce((a, c) => a + c.amount, 0);
 
 function rotPlan() {
@@ -4669,29 +4714,44 @@ async function setBal(mk, id, v) {
     await persistRotCfg();
   }
 }
-// Die Stände eines Monats. Das Rotierkonto muss niemand eintragen: was am
-// Monatsanfang drauf sein muss, ergibt sich aus dem Plan. Beim Sparkonto steht
-// der Stand vom 1., dazu der Ausblick aufs Monatsende — falls der Monat so
-// aufgeht wie geplant und der Überschuss dorthin geht.
+// Die Stände eines Monats, je Konto zwei Zahlen: was am 1. drauf liegt, bevor
+// das Geld des Monats verteilt ist, und was am Monatsende voraussichtlich
+// drauf liegt, wenn der Monat so aufgeht wie geplant. Dazwischen liegt, was
+// dem Konto zugeordnet ist: Sparbeträge, die dort ankommen, Ausgaben, die von
+// dort abgehen, beim Sparkonto der Überschuss, beim Rotierkonto der Plan.
 function balState(mk) {
-  const plan = rotPlan();
-  const auto = smoothOn() && plan.hasIrr;
-  const mv   = auto ? rotMove(plan, mk) : null;
-  const rows = balAccounts().map(a => a.id === ROT && auto
-    ? { ...a, v: mv.need, auto: true }
-    : { ...a, v: balAt(mk, a.id) });
-  const typed = rows.filter(r => !r.auto && r.v !== null);
-  const known = rows.filter(r => r.v !== null);
-  const total = known.reduce((a, r) => a + r.v, 0);
-  const day1  = `01.${String(mk % 12 + 1).padStart(2, '0')}.`;
+  const plan  = rotPlan();
+  const mv    = smoothOn() && plan.hasIrr ? rotMove(plan, mk) : null;
+  const costs = costsInMonth(mk);
+  const sum   = list => list.reduce((a, c) => a + c.amount, 0);
   const st    = hhIncome() === 'shared' && hhHasSpar() ? sharedSettle(mk, baseAt(mk)) : null;
-  const sparV = balAt(mk, SPAR);
-  const rest  = st && st.has && st.rest > 0.005 ? st.rest : null;
-  return { rows, typed, known, total, mv,
-    spar: { v: sparV, rest, end: sparV !== null && rest !== null ? sparV + rest : null },
-    summary: !typed.length ? `Kontostände am ${day1} eintragen`
-      : `Kontostände am ${day1}: ${eur.format(total)}${known.length < rows.length ? ` (${known.length} von ${rows.length})` : ''}`,
-    totalText: typed.length ? eur.format(total) : '–' };
+  const rest  = st && st.has && st.rest > 0.005 ? st.rest : 0;
+  const rows  = balAccounts().map(a => {
+    const typed = balAt(mk, a.id);
+    if (a.id === ROT && mv) {
+      // Ohne Eingabe gilt der Soll-Stand; am Ende steht in jedem Fall, was der Plan vorsieht
+      const start = typed !== null ? typed : (mv.before ? null : mv.start);
+      return { ...a, start, typed: typed !== null, hint: mv.before ? null : mv.start,
+        end: mv.before ? null : mv.end,
+        flows: mv.before ? [] : [[mv.action, 'Überweisung'], [-mv.dueRot, 'Rechnungen']].filter(f => Math.abs(f[0]) > 0.005) };
+    }
+    const inn = sum(costs.filter(c => c.save && c.to === a.id));
+    const out = sum(costs.filter(c => c.payer === a.id && c.to !== a.id));
+    const flows = [...(a.id === SPAR && rest ? [[rest, 'Überschuss']] : []),
+      ...(inn > 0.005 ? [[inn, 'Sparbeträge']] : []),
+      ...(out > 0.005 ? [[-out, 'Abgänge']] : [])];
+    return { ...a, start: typed, typed: typed !== null, hint: null, flows,
+      end: typed !== null ? typed + flows.reduce((x, f) => x + f[0], 0) : null };
+  });
+  const typedN = rows.filter(r => r.typed).length;
+  const have   = rows.filter(r => r.start !== null && r.end !== null);
+  const total  = have.reduce((x, r) => x + r.start, 0);
+  const totalEnd = have.reduce((x, r) => x + r.end, 0);
+  const day1   = `01.${String(mk % 12 + 1).padStart(2, '0')}.`;
+  return { rows, typedN, total, totalEnd, mv,
+    summary: !typedN ? `Kontostände am ${day1} eintragen` : `Kontostände am ${day1}: ${eur.format(total)}`,
+    totalText: typedN ? eur.format(total) : '–',
+    totalEndText: typedN ? eur.format(totalEnd) : '–' };
 }
 
 // Eigene Konten für die Kontostände anlegen, umbenennen, entfernen
@@ -4867,7 +4927,7 @@ function renderPlanPanel(plan) {
   const P    = planMk();
   const cur  = nowMk();
   const long = mk => new Date(Math.floor(mk / 12), mk % 12, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
-  const mon  = mk => long(mk).split(' ')[0];
+  const first1 = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.`;
 
   const picker = `<div class="plan-month">
       <button class="plan-step" onclick="planShift(-1)" ${P <= cur ? 'disabled' : ''} aria-label="Monat zurück">‹</button>
@@ -4879,29 +4939,22 @@ function renderPlanPanel(plan) {
   const print = `<button class="plan-print" onclick="openMonthSheet()" aria-label="Monatsblatt für ${long(P)} als A4 ansehen und drucken">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>A4-Blatt</button>`;
 
-  // Kontostände zu Monatsbeginn. Das Rotierkonto steht von selbst da; wer
-  // will, trägt ein, was vor der Überweisung wirklich drauf liegt.
+  // Kontostände: eingetragen wird der Stand am 1., daneben steht, was am
+  // Monatsende voraussichtlich drauf liegt
   const st = balState(P);
-  const open = balOpen === null ? !st.typed.length : balOpen;
+  const open = balOpen === null ? !st.typedN : balOpen;
   const num = v => String(v).replace('.', ',');
-  const rotBefore = balAt(P, ROT);
+  const mon3 = new Date(Math.floor(P / 12), P % 12, 1).toLocaleDateString('de-DE', { month: 'short' }).replace('.', '');
   const more = `<details class="plan-more" id="plan-bal"${open ? ' open' : ''}>
     <summary id="bal-sum">${st.summary}</summary>
     <div class="bal-list">
-      ${st.rows.map(r => r.auto
-        ? `<div class="bal-row auto">
-            <span>${esc(r.name)}<small>automatisch: muss ${st.mv.before ? 'zum Start' : `Anfang ${mon(P)}`} drauf sein</small></span>
-            <b id="bal-rot-need">${eur.format(r.v)}</b>
-          </div>
-          <label class="bal-row sub">
-            <span>Stand vor der Überweisung<small>nur nötig, wenn er vom Soll abweicht</small></span>
-            <input class="bal-in" data-id="${ROT}" type="text" inputmode="decimal" placeholder="${st.mv.before ? '0' : num(st.mv.start.toFixed(2))}"${rotBefore !== null ? ` value="${num(rotBefore)}"` : ''}>
-          </label>`
-        : `<label class="bal-row">
-            <span>${esc(r.name)}${r.id === SPAR ? `<small id="bal-spar-end">${st.spar.end !== null ? `voraussichtlich Ende ${mon(P)}: ${eur.format(st.spar.end)}` : ''}</small>` : ''}</span>
-            <input class="bal-in" data-id="${esc(r.id)}" type="text" inputmode="decimal" placeholder="–"${r.v !== null ? ` value="${num(r.v)}"` : ''}>
-          </label>`).join('')}
-      <div class="bal-row total"><span>Zusammen</span><b id="bal-total">${st.totalText}</b></div>
+      <div class="bal-row head"><span></span><em>am ${first1(P)}</em><em>Ende ${mon3}</em></div>
+      ${st.rows.map(r => `<label class="bal-row">
+          <span>${esc(r.name)}${r.hint !== null ? '<small>leer = Soll-Stand</small>' : ''}</span>
+          <input class="bal-in" data-id="${esc(r.id)}" type="text" inputmode="decimal" placeholder="${r.hint !== null ? r.hint.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '–'}"${r.typed ? ` value="${num(r.start)}"` : ''}>
+          <b class="bal-end" data-end="${esc(r.id)}">${r.end !== null ? eur.format(r.end) : '–'}</b>
+        </label>`).join('')}
+      <div class="bal-row total"><span>Zusammen</span><b id="bal-total">${st.totalText}</b><b id="bal-total-end">${st.totalEndText}</b></div>
     </div>
     <div class="bal-tools">
       <button type="button" class="bal-edit" onclick="openDepots()">Konten bearbeiten</button>
@@ -4923,15 +4976,15 @@ function planRefresh() {
   const plan = rotPlan();
   const card = document.querySelector('.plan .plan-card');
   if (card && plan.hasIrr) card.outerHTML = planCardHtml(plan);
-  const P  = planMk();
-  const st = balState(P);
+  const st = balState(planMk());
   const put = (id, text) => { const el = $(id); if (el) el.textContent = text; };
   put("bal-sum", st.summary);
   put("bal-total", st.totalText);
-  const auto = st.rows.find(r => r.auto);
-  if (auto) put("bal-rot-need", eur.format(auto.v));
-  put("bal-spar-end", st.spar.end !== null
-    ? `voraussichtlich Ende ${new Date(Math.floor(P / 12), P % 12, 1).toLocaleDateString('de-DE', { month: 'long' })}: ${eur.format(st.spar.end)}` : '');
+  put("bal-total-end", st.totalEndText);
+  document.querySelectorAll('.bal-end').forEach(el => {
+    const r = st.rows.find(x => x.id === el.dataset.end);
+    el.textContent = r && r.end !== null ? eur.format(r.end) : '–';
+  });
 }
 
 // ── Monatsblatt ────────────────────────────────────────────────────────────
@@ -4953,11 +5006,14 @@ function monthSheetHtml(P) {
 
   // Jedes Konto hat seine Farbe, überall auf dem Blatt dieselbe
   const PERSON = ['cyan', 'pink', 'amber', 'teal'];
+  const DEPOT  = ['teal', 'amber', 'purple', 'blue', 'pink', 'cyan'];
   const acct = id => {
     if (id === JOINT) return { name: joint, tone: 'blue' };
     if (id === ROT)   return { name: 'Rotierkonto', tone: 'orange' };
     if (id === SPAR)  return { name: hhHasSpar() ? hhSparName() : 'Bleibt gemeinsam', tone: 'lime' };
     if (id === HH)    return { name: hhHhName(), tone: 'purple' };
+    const d = (household.depots || []).findIndex(x => x.id === id);
+    if (d > -1) return { name: household.depots[d].name, tone: DEPOT[d % DEPOT.length] };
     const i = M.findIndex(m => m.id === id);
     return { name: i < 0 ? 'Offen' : M[i].name, tone: i < 0 ? 'gray' : PERSON[i % PERSON.length] };
   };
@@ -4965,7 +5021,7 @@ function monthSheetHtml(P) {
 
   const mv       = smoothOn() && plan.hasIrr ? rotMove(plan, P) : null;
   const inRhythm = !!mv && !mv.before;
-  const costs    = costsInMonth(P);
+  const costs    = houseCosts(P);
   // Im Rhythmus zählt statt der unregelmäßigen Rechnungen die Monatsrate
   const running  = costs.filter(c => !(inRhythm && c.irr)).sort((a, b) => b.amount - a.amount);
   const runSum   = running.reduce((a, c) => a + c.amount, 0);
@@ -5114,29 +5170,27 @@ function monthSheetHtml(P) {
         <div class="ps-legend one cats">${cats.map(c => `<div>${dot(c.tone)}<span>${esc(c.name)}</span><b>${money(c.v)}</b></div>`).join('')}</div>
         <div class="ps-list">${spent.map(c => `<div>${dot(toneOfCat(catOf(c)))}<span>${esc(c.name)}${c.payer && c.payer !== JOINT ? `<span class="ps-tag t-${acct(c.payer).tone}">${esc(acct(c.payer).name)}</span>` : ''}</span><b>${money(c.amount)}</b></div>`).join('')}</div>
       </div>` : '<p class="ps-note">Keine Ausgaben in diesem Monat.</p>'}
-      ${saved.length ? `<div class="ps-saved"><span>${dot('teal')}Sparbeträge, keine Ausgabe</span>${saved.map(c => `<span class="ps-tag t-teal">${esc(c.name)} ${money(c.amount)}</span>`).join('')}<b>${money(savedSum)}</b></div>` : ''}
+      ${saved.length ? `<div class="ps-saved"><span>${dot('teal')}Sparbeträge, keine Ausgabe</span>${saved.map(c => `<span class="ps-tag t-teal">${esc(c.name)} ${money(c.amount)}${c.to && isAsset(c.to) ? ' → ' + esc(acct(c.to).name) : ''}</span>`).join('')}<b>${money(savedSum)}</b></div>` : ''}
     </section>`;
 
-  // ── Kontostände zu Monatsbeginn, mit der Veränderung zum Vormonat. Beim
-  // Sparkonto dazu, was am Monatsende voraussichtlich drauf liegt.
+  // ── Kontostände: am 1. und voraussichtlich am Monatsende, darunter klein,
+  // was sich dazwischen bewegt
   const bal = balState(P);
   let cardBal = '';
-  if (bal.typed.length) {
-    const OWN  = ['cyan', 'pink', 'purple', 'blue', 'amber', 'teal'];
-    const prev = balState(P - 1);
-    const was  = id => { const r = prev.typed.length || id === ROT ? prev.rows.find(x => x.id === id) : null; return r ? r.v : null; };
-    let n = 0;
+  if (bal.typedN) {
+    const flowText = r => r.flows.length
+      ? r.flows.map(([v, l]) => `${v < 0 ? '−' : '+'}${money(Math.abs(v))} ${l}`).join(', ')
+      : 'keine Bewegung geplant';
     cardBal = `<section class="ps-card">
-        <header><h2>Kontostände am ${first(P)}</h2><b>${money(bal.total)}</b></header>
-        <div class="ps-legend one bal">${bal.rows.map(r => {
-          const tone = r.id === ROT ? 'orange' : r.id === SPAR ? 'lime' : OWN[n++ % OWN.length];
-          const before = r.auto && !prev.mv ? null : was(r.id);
-          const d = r.v !== null && before !== null && !(r.auto && prev.mv && prev.mv.before !== bal.mv.before) ? r.v - before : null;
-          return `<div>${dot(tone)}<span>${esc(r.name)}${r.auto ? '<span class="ps-tag t-orange">Soll</span>' : ''}</span>${d !== null && !zero(d)
-            ? `<em class="t-${d > 0 ? 'lime' : 'coral'}">${d > 0 ? '+' : '−'}${money(Math.abs(d))}</em>` : ''}<b>${r.v !== null ? money(r.v) : '–'}</b></div>`
-            + (r.id === SPAR && bal.spar.end !== null
-              ? `<div class="proj"><i class="ps-dot"></i><span>voraussichtlich Ende ${mon(P)}</span><em class="t-lime">+${money(bal.spar.rest)}</em><b>${money(bal.spar.end)}</b></div>` : '');
-        }).join('')}</div>
+        <header><h2>Kontostände</h2></header>
+        <div class="ps-bal">
+          <div class="head"><span></span><em>am ${first(P).slice(0, 6)}</em><em>Ende ${short(P)}</em></div>
+          ${bal.rows.map(r => `<div>
+              ${dot(acct(r.id).tone)}<span>${esc(r.name)}<small>${esc(flowText(r))}</small></span>
+              <b>${r.start !== null ? money(r.start) : '–'}</b><b>${r.end !== null ? money(r.end) : '–'}</b>
+            </div>`).join('')}
+          <div class="sum"><span>Zusammen</span><b>${money(bal.total)}</b><b>${money(bal.totalEnd)}</b></div>
+        </div>
       </section>`;
   }
 
@@ -5394,7 +5448,7 @@ function renderForecast() {
     for (let k = 0; k < N; k++) {
       const i = startIdx + k;
       const phase = (((i - bi) % step) + step) % step === 0;
-      if (phase && (bi <= curMk || i >= bi) && i < deactMk) irrTotals[k] += s.amount;
+      if (phase && (bi <= curMk || i >= bi) && i < deactMk && !isAsset(s.payer)) irrTotals[k] += s.amount;
     }
   });
 
@@ -6850,6 +6904,7 @@ function openSheet(id) {
   $("f-cycle").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.c === draft.cycle));
   draft.payer = s ? (s.payer || "") : "";
   draft.save  = !!(s && s.save);
+  draft.to    = s && s.save ? (s.to || '') : '';
   paintKind('f', draft.save);
   splitDraft.f = s && s.split ? { ...s.split } : null;
   addingCat = false;
@@ -6959,6 +7014,7 @@ async function save() {
     payer:  draft.payer || null,
     split:  splitValue('f'),
     save:   draft.save ? true : null,
+    to:     draft.save && draft.to ? draft.to : null,
     // Only an existing cost can carry a deactivation date — the field is hidden for new ones.
     deactivatedFrom: (editing && deactEl && deactEl.value) ? deactEl.value : null,
   };
