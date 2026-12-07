@@ -989,6 +989,11 @@
       font-size: 12.5px; color: var(--muted);
     }
     .plan-foot b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+    .plan-foot { font-size: 13.5px; color: var(--ink); font-weight: 500; }
+    .plan-fix {
+      display: block; margin: 4px 0 6px 10px; padding: 0; border: none; background: none; cursor: pointer;
+      font: inherit; font-size: 12.5px; font-weight: 500; color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+    }
 
     .plan-more summary {
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
@@ -1015,6 +1020,10 @@
       padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
     }
     .bal-row input:focus { outline: none; border-color: var(--accent); }
+    .bal-row.auto b { font-weight: 500; font-variant-numeric: tabular-nums; padding-right: 11px; white-space: nowrap; }
+    .bal-row.sub { padding: 5px 0 9px 12px; font-size: 12.5px; color: var(--muted); }
+    .bal-row.sub input { width: 116px; font-size: 12.5px; padding: 6px 10px; }
+    .bal-row.auto { border-bottom: none; padding-bottom: 3px; }
     .bal-row.total { border-bottom: none; padding: 10px 0; font-weight: 500; }
     .bal-row.total b { font-weight: 500; font-variant-numeric: tabular-nums; padding-right: 11px; }
     .bal-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
@@ -1269,6 +1278,13 @@
     .ps-grid.bottom .ps-rot { grid-template-columns: 1fr; row-gap: calc(2.2 * var(--mm)); }
     .ps-legend.bal > div { padding: calc(1.05 * var(--mm)) 0; border-bottom: calc(.25 * var(--mm)) solid var(--p-line); }
     .ps-legend.bal > div:last-child { border-bottom: none; }
+    .ps-legend.bal > div.proj { padding-top: 0; margin-top: calc(-.5 * var(--mm)); font-size: calc(7.6 * var(--pt)); color: var(--p-mut); }
+    .ps-legend.bal > div.proj .ps-dot { visibility: hidden; }
+    .ps-legend.bal > div.proj b { color: var(--p-ink); }
+    .ps-legend.bal .ps-tag { font-size: calc(6.6 * var(--pt)); }
+    .ps-facts > div.key { font-weight: 600; }
+    .ps-facts > div.key > span { color: var(--p-ink); }
+    .ps-facts > div.key b { font-weight: 600; }
     .ps-legend.bal em { color: var(--t); font-size: calc(7.4 * var(--pt)); white-space: nowrap; }
     .ps-why > div.txt span { white-space: normal; overflow: visible; line-height: 1.35; }
 
@@ -4418,7 +4434,9 @@ function render() {
   const hasData = subs.length > 0;
   $("summary").style.display = "";
   $("toolbar").style.display = hasData ? "flex" : "none";
-  $("fab").style.display = "flex";
+  // Der Knopf zum Hinzufügen gehört zum Kosten-Tab, auch wenn von woanders neu gezeichnet wird
+  const onTab = document.querySelector(".tab-btn.active");
+  $("fab").style.display = !onTab || onTab.dataset.tab === "turnus" ? "flex" : "none";
 
   const totalMonthly = subs.reduce((a, s) => a + monthlyOf(s), 0);
   const totalYearly  = totalMonthly * 12;
@@ -4651,16 +4669,29 @@ async function setBal(mk, id, v) {
     await persistRotCfg();
   }
 }
-// Was eingetragen ist, zusammengezählt, und der Satz dazu
+// Die Stände eines Monats. Das Rotierkonto muss niemand eintragen: was am
+// Monatsanfang drauf sein muss, ergibt sich aus dem Plan. Beim Sparkonto steht
+// der Stand vom 1., dazu der Ausblick aufs Monatsende — falls der Monat so
+// aufgeht wie geplant und der Überschuss dorthin geht.
 function balState(mk) {
-  const rows  = balAccounts().map(a => ({ ...a, v: balAt(mk, a.id) }));
+  const plan = rotPlan();
+  const auto = smoothOn() && plan.hasIrr;
+  const mv   = auto ? rotMove(plan, mk) : null;
+  const rows = balAccounts().map(a => a.id === ROT && auto
+    ? { ...a, v: mv.need, auto: true }
+    : { ...a, v: balAt(mk, a.id) });
+  const typed = rows.filter(r => !r.auto && r.v !== null);
   const known = rows.filter(r => r.v !== null);
   const total = known.reduce((a, r) => a + r.v, 0);
   const day1  = `01.${String(mk % 12 + 1).padStart(2, '0')}.`;
-  return { rows, known, total,
-    summary: !known.length ? `Kontostände am ${day1} eintragen`
+  const st    = hhIncome() === 'shared' && hhHasSpar() ? sharedSettle(mk, baseAt(mk)) : null;
+  const sparV = balAt(mk, SPAR);
+  const rest  = st && st.has && st.rest > 0.005 ? st.rest : null;
+  return { rows, typed, known, total, mv,
+    spar: { v: sparV, rest, end: sparV !== null && rest !== null ? sparV + rest : null },
+    summary: !typed.length ? `Kontostände am ${day1} eintragen`
       : `Kontostände am ${day1}: ${eur.format(total)}${known.length < rows.length ? ` (${known.length} von ${rows.length})` : ''}`,
-    totalText: known.length ? eur.format(total) : '–' };
+    totalText: typed.length ? eur.format(total) : '–' };
 }
 
 // Eigene Konten für die Kontostände anlegen, umbenennen, entfernen
@@ -4720,22 +4751,45 @@ function depotRemove(i) {
 // Die eine Überweisung zwischen Gehalts- und Rotierkonto und woraus sie sich
 // ergibt. Monatsplan und Monatsblatt lesen beide von hier, damit auf dem
 // Papier dieselbe Zahl steht wie in der App.
+// Gedacht ist es so: am Monatsanfang wird aufs Rotierkonto geschoben (oder
+// etwas heruntergenommen), bis draufliegt, was der Monat braucht (need). Im
+// Lauf des Monats werden die unregelmäßigen Rechnungen dann von dort abgebucht.
 function rotMove(plan, P) {
   const { S, rate, cushion, soll } = plan;
   const balFor = balAt(P, ROT);
   // Vor dem Start: das Polster aufbauen
-  if (P < S) return { before: true, balFor, action: cushion - (balFor ?? 0), items: [], viaPay: [], viaRot: [] };
+  if (P < S) return { before: true, balFor, need: cushion, action: cushion - (balFor ?? 0), items: [], viaPay: [], viaRot: [] };
   const items  = irrItemsAt(P);
-  // Was direkt vom Rotierkonto abgebucht wird, muss nicht erst aufs
-  // Gehaltskonto geholt werden; der Rest schon.
-  const viaRot = items.filter(c => c.payer === ROT);
-  const viaPay = items.filter(c => c.payer !== ROT);
+  // Ohne Angabe gehen unregelmäßige Rechnungen vom Rotierkonto ab — dafür ist
+  // es da. Nur was ausdrücklich einem anderen Konto zugeordnet ist, wird dort
+  // bezahlt; das Geld dafür muss dann gar nicht erst aufs Rotierkonto.
+  const viaRot = items.filter(c => !c.payer || c.payer === ROT);
+  const viaPay = items.filter(c => c.payer && c.payer !== ROT);
   const duePay = viaPay.reduce((a, c) => a + c.amount, 0);
+  const dueRot = viaRot.reduce((a, c) => a + c.amount, 0);
   const start  = soll(P - 1), end = soll(P);
-  // Mit eingetragenem Kontostand gleicht dieselbe Überweisung aus, was aus
-  // den Vormonaten zu viel oder zu wenig drauf liegt.
+  // Was nach der Überweisung am Monatsanfang drauf sein muss
+  const need = start + rate - duePay;
+  // Liegt vor der Überweisung etwas anderes drauf als geplant, gleicht
+  // dieselbe Überweisung das mit aus.
   const corr = balFor !== null ? start - balFor : 0;
-  return { before: false, balFor, items, viaPay, viaRot, start, end, corr, action: rate - duePay + corr };
+  return { before: false, balFor, items, viaPay, viaRot, dueRot, start, end, need, corr, action: rate - duePay + corr };
+}
+
+// Unregelmäßige Rechnungen, die noch dem Gehaltskonto zugeordnet sind, aufs
+// Rotierkonto umstellen — auf Wunsch, in einem Zug, im Protokoll vermerkt
+async function rotTakeAll() {
+  const list = subs.filter(x => x.cycle !== 'monthly' && x.payer === JOINT && !subIsInactive(x));
+  if (!list.length) return;
+  if (!confirm(`${list.length === 1 ? 'Diese Rechnung ist' : `Diese ${list.length} Rechnungen sind`} dem ${hhJointName()} zugeordnet: ${list.map(x => x.name).join(', ')}.\n\nKünftig vom Rotierkonto abbuchen?`)) return;
+  const at = nowIso();
+  list.forEach(x => {
+    x.log = [...(x.log || []), { at, field: 'payer', from: x.payer, to: ROT }];
+    x.payer = ROT;
+    x.updatedAt = at;
+  });
+  await persist();
+  render();
 }
 
 // Die Karte des Monatsplans: ein Betrag, eine Richtung, darunter die Gründe.
@@ -4754,26 +4808,33 @@ function planCardHtml(plan) {
 
   const mv = rotMove(plan, P);
   const { balFor, action } = mv;
-  let rows, foot, when = '';
+  let rows, foot, after, when = '';
   if (mv.before) {
     when = `bis ${first(S)}`;
     rows = (cushion > 0.005
         ? why('Startpolster', signed(cushion), '', `deckt jede Rechnung der nächsten ${ROT_H} Monate`)
         : why('Kein Startpolster nötig', '', 'quiet', 'die Monatsrate reicht für jede Rechnung'))
       + (balFor !== null && !zero(balFor) ? why('Liegt schon auf dem Rotierkonto', signed(-balFor)) : '');
-    foot = `<span>Ab ${long(S)} jeden Monat</span><b>${eur.format(rate)}</b>`;
+    foot  = `<span>Muss am ${first(S)} drauf sein</span><b>${eur.format(cushion)}</b>`;
+    after = why(`Ab ${long(S)} kommt jeden Monat dazu`, eur.format(rate), 'quiet');
   } else {
-    rows = why('Monatsrate', signed(rate), '', 'Rücklage für teurere Monate, keine Ausgabe')
-      + (mv.items.length
-          ? why(`Fällig im ${mon(P)}`, '', 'cap')
-            + mv.viaPay.map(c => why(esc(c.name), signed(-c.amount), 'item')).join('')
-            + mv.viaRot.map(c => why(esc(c.name), eur.format(c.amount), 'item aside', 'geht direkt vom Rotierkonto ab')).join('')
-          : why(`Im ${mon(P)} wird nichts fällig`, '', 'quiet'))
+    when = `Anfang ${mon(P)}`;
+    rows = why('Rücklage', signed(rate), '', 'für teurere Monate, keine Ausgabe')
+      + (mv.viaPay.length
+          ? why('Fällig, aber woanders abgebucht', '', 'cap')
+            + mv.viaPay.map(c => why(esc(c.name), signed(-c.amount), 'item', esc(accLabel(c.payer)))).join('')
+            + (mv.viaPay.some(c => c.payer === JOINT)
+                ? `<button type="button" class="plan-fix" onclick="rotTakeAll()">Künftig vom Rotierkonto abbuchen</button>` : '')
+          : '')
       + (balFor === null ? ''
-          : zero(mv.corr) ? why(`Kontostand am ${first(P)} passt zum Soll`, '', 'quiet')
+          : zero(mv.corr) ? why('Stand vor der Überweisung passt zum Soll', '', 'quiet')
           : why('Ausgleich zum Soll-Stand', signed(mv.corr), '',
               `Soll am ${first(P)} ${eur.format(mv.start)}, auf dem Konto ${eur.format(balFor)}`));
-    foot = `<span>Rotierkonto Ende ${mon(P)}</span><b>${eur.format(zero(mv.end) ? 0 : mv.end)}</b>`;
+    foot  = `<span>Muss Anfang ${mon(P)} drauf sein</span><b>${eur.format(zero(mv.need) ? 0 : mv.need)}</b>`;
+    after = mv.viaRot.length
+      ? why(`Wird im ${mon(P)} davon abgebucht`, '', 'cap')
+        + mv.viaRot.map(c => why(esc(c.name), eur.format(c.amount), 'item')).join('')
+      : why(`Im ${mon(P)} wird nichts davon abgebucht`, '', 'quiet');
   }
 
   const back = action < -0.005;
@@ -4792,6 +4853,7 @@ function planCardHtml(plan) {
       ${move}
       <div class="plan-whys">${rows}</div>
       <div class="plan-foot">${foot}</div>
+      <div class="plan-whys after">${after}</div>
     </div>`;
 }
 
@@ -4805,7 +4867,7 @@ function renderPlanPanel(plan) {
   const P    = planMk();
   const cur  = nowMk();
   const long = mk => new Date(Math.floor(mk / 12), mk % 12, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
-  const day1 = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.`;
+  const mon  = mk => long(mk).split(' ')[0];
 
   const picker = `<div class="plan-month">
       <button class="plan-step" onclick="planShift(-1)" ${P <= cur ? 'disabled' : ''} aria-label="Monat zurück">‹</button>
@@ -4817,16 +4879,28 @@ function renderPlanPanel(plan) {
   const print = `<button class="plan-print" onclick="openMonthSheet()" aria-label="Monatsblatt für ${long(P)} als A4 ansehen und drucken">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>A4-Blatt</button>`;
 
-  // Kontostände zu Monatsbeginn; der des Rotierkontos fließt in die Überweisung ein
+  // Kontostände zu Monatsbeginn. Das Rotierkonto steht von selbst da; wer
+  // will, trägt ein, was vor der Überweisung wirklich drauf liegt.
   const st = balState(P);
-  const open = balOpen === null ? !st.known.length : balOpen;
+  const open = balOpen === null ? !st.typed.length : balOpen;
+  const num = v => String(v).replace('.', ',');
+  const rotBefore = balAt(P, ROT);
   const more = `<details class="plan-more" id="plan-bal"${open ? ' open' : ''}>
     <summary id="bal-sum">${st.summary}</summary>
     <div class="bal-list">
-      ${st.rows.map(r => `<label class="bal-row">
-          <span>${esc(r.name)}${r.id === ROT && hasIrr ? '<small>fließt in die Überweisung ein</small>' : ''}</span>
-          <input class="bal-in" data-id="${esc(r.id)}" type="text" inputmode="decimal" placeholder="–"${r.v !== null ? ` value="${String(r.v).replace('.', ',')}"` : ''}>
-        </label>`).join('')}
+      ${st.rows.map(r => r.auto
+        ? `<div class="bal-row auto">
+            <span>${esc(r.name)}<small>automatisch: muss ${st.mv.before ? 'zum Start' : `Anfang ${mon(P)}`} drauf sein</small></span>
+            <b id="bal-rot-need">${eur.format(r.v)}</b>
+          </div>
+          <label class="bal-row sub">
+            <span>Stand vor der Überweisung<small>nur nötig, wenn er vom Soll abweicht</small></span>
+            <input class="bal-in" data-id="${ROT}" type="text" inputmode="decimal" placeholder="${st.mv.before ? '0' : num(st.mv.start.toFixed(2))}"${rotBefore !== null ? ` value="${num(rotBefore)}"` : ''}>
+          </label>`
+        : `<label class="bal-row">
+            <span>${esc(r.name)}${r.id === SPAR ? `<small id="bal-spar-end">${st.spar.end !== null ? `voraussichtlich Ende ${mon(P)}: ${eur.format(st.spar.end)}` : ''}</small>` : ''}</span>
+            <input class="bal-in" data-id="${esc(r.id)}" type="text" inputmode="decimal" placeholder="–"${r.v !== null ? ` value="${num(r.v)}"` : ''}>
+          </label>`).join('')}
       <div class="bal-row total"><span>Zusammen</span><b id="bal-total">${st.totalText}</b></div>
     </div>
     <div class="bal-tools">
@@ -4849,10 +4923,15 @@ function planRefresh() {
   const plan = rotPlan();
   const card = document.querySelector('.plan .plan-card');
   if (card && plan.hasIrr) card.outerHTML = planCardHtml(plan);
-  const st = balState(planMk());
-  const sum = $("bal-sum"), tot = $("bal-total");
-  if (sum) sum.textContent = st.summary;
-  if (tot) tot.textContent = st.totalText;
+  const P  = planMk();
+  const st = balState(P);
+  const put = (id, text) => { const el = $(id); if (el) el.textContent = text; };
+  put("bal-sum", st.summary);
+  put("bal-total", st.totalText);
+  const auto = st.rows.find(r => r.auto);
+  if (auto) put("bal-rot-need", eur.format(auto.v));
+  put("bal-spar-end", st.spar.end !== null
+    ? `voraussichtlich Ende ${new Date(Math.floor(P / 12), P % 12, 1).toLocaleDateString('de-DE', { month: 'long' })}: ${eur.format(st.spar.end)}` : '');
 }
 
 // ── Monatsblatt ────────────────────────────────────────────────────────────
@@ -5038,20 +5117,25 @@ function monthSheetHtml(P) {
       ${saved.length ? `<div class="ps-saved"><span>${dot('teal')}Sparbeträge, keine Ausgabe</span>${saved.map(c => `<span class="ps-tag t-teal">${esc(c.name)} ${money(c.amount)}</span>`).join('')}<b>${money(savedSum)}</b></div>` : ''}
     </section>`;
 
-  // ── Kontostände zu Monatsbeginn, mit der Veränderung zum Vormonat
+  // ── Kontostände zu Monatsbeginn, mit der Veränderung zum Vormonat. Beim
+  // Sparkonto dazu, was am Monatsende voraussichtlich drauf liegt.
   const bal = balState(P);
   let cardBal = '';
-  if (bal.known.length) {
-    const OWN = ['cyan', 'pink', 'purple', 'blue', 'amber', 'teal'];
+  if (bal.typed.length) {
+    const OWN  = ['cyan', 'pink', 'purple', 'blue', 'amber', 'teal'];
+    const prev = balState(P - 1);
+    const was  = id => { const r = prev.typed.length || id === ROT ? prev.rows.find(x => x.id === id) : null; return r ? r.v : null; };
     let n = 0;
     cardBal = `<section class="ps-card">
         <header><h2>Kontostände am ${first(P)}</h2><b>${money(bal.total)}</b></header>
         <div class="ps-legend one bal">${bal.rows.map(r => {
           const tone = r.id === ROT ? 'orange' : r.id === SPAR ? 'lime' : OWN[n++ % OWN.length];
-          const before = balAt(P - 1, r.id);
-          const d = r.v !== null && before !== null ? r.v - before : null;
-          return `<div>${dot(tone)}<span>${esc(r.name)}</span>${d !== null && !zero(d)
-            ? `<em class="t-${d > 0 ? 'lime' : 'coral'}">${d > 0 ? '+' : '−'}${money(Math.abs(d))}</em>` : ''}<b>${r.v !== null ? money(r.v) : '–'}</b></div>`;
+          const before = r.auto && !prev.mv ? null : was(r.id);
+          const d = r.v !== null && before !== null && !(r.auto && prev.mv && prev.mv.before !== bal.mv.before) ? r.v - before : null;
+          return `<div>${dot(tone)}<span>${esc(r.name)}${r.auto ? '<span class="ps-tag t-orange">Soll</span>' : ''}</span>${d !== null && !zero(d)
+            ? `<em class="t-${d > 0 ? 'lime' : 'coral'}">${d > 0 ? '+' : '−'}${money(Math.abs(d))}</em>` : ''}<b>${r.v !== null ? money(r.v) : '–'}</b></div>`
+            + (r.id === SPAR && bal.spar.end !== null
+              ? `<div class="proj"><i class="ps-dot"></i><span>voraussichtlich Ende ${mon(P)}</span><em class="t-lime">+${money(bal.spar.rest)}</em><b>${money(bal.spar.end)}</b></div>` : '');
         }).join('')}</div>
       </section>`;
   }
@@ -5070,9 +5154,9 @@ function monthSheetHtml(P) {
     const facts = mv.before
       ? `<div><span>Startpolster bis ${first(plan.S)}</span><b>${money(plan.cushion)}</b></div>
          <div><span>Danach jeden Monat</span><b>${money(plan.rate)}</b></div>`
-      : `<div><span>Soll-Stand am ${first(P)}</span><b>${money(mv.start)}</b></div>
-         <div><span>Fällig im ${mon(P)}</span><b>${money(mv.items.reduce((a, c) => a + c.amount, 0))}</b></div>
-         <div><span>Soll-Stand Ende ${mon(P)}</span><b>${money(mv.end)}</b></div>`;
+      : `<div class="key"><span>Muss Anfang ${mon(P)} drauf sein</span><b>${money(mv.need)}</b></div>
+         <div><span>Wird im ${mon(P)} davon abgebucht</span><b>${money(mv.dueRot)}</b></div>
+         <div><span>Bleibt Ende ${mon(P)}</span><b>${money(mv.end)}</b></div>`;
     cardRot = `<section class="ps-card">
         <header><h2>Rotierkonto</h2><span class="ps-tag t-orange">Rücklage ${money(plan.rate)} im Monat</span></header>
         <p class="ps-hint">Die Rücklage ist keine Ausgabe. Sie wird beiseitegelegt, damit Monate mit hohen Rechnungen nicht teurer werden als andere.</p>
@@ -5080,7 +5164,7 @@ function monthSheetHtml(P) {
           <div class="ps-bars"><u style="bottom:calc(${(4.4 + plan.rate / top * 12.2).toFixed(2)} * var(--mm))"></u>${bars}</div>
           <div class="ps-facts">
             ${facts}
-            ${!mv.before && mv.items.length ? `<p>${mv.items.map(c => `<span class="ps-tag t-orange">${esc(c.name)} ${money(c.amount)}</span>`).join('')}</p>` : ''}
+            ${!mv.before && mv.items.length ? `<p>${mv.viaRot.map(c => `<span class="ps-tag t-orange">${esc(c.name)} ${money(c.amount)}</span>`).join('')}${mv.viaPay.map(c => `<span class="ps-tag t-gray">${esc(c.name)} ${money(c.amount)} · ${esc(acct(c.payer).name)}</span>`).join('')}</p>` : ''}
           </div>
         </div>
       </section>`;
