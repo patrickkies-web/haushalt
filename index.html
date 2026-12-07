@@ -1038,24 +1038,29 @@
     .pv-close { width: 38px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
     .pv-print { padding: 0 16px; border: none; background: var(--accent); color: var(--on-accent); }
     .pv-close:focus-visible, .pv-print:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .pv-stage { padding: 14px 12px calc(40px + env(safe-area-inset-bottom)); }
-    .pv-fit { margin: 0 auto; overflow: hidden; box-shadow: 0 8px 40px rgba(0, 0, 0, .35); }
+    .pv-stage { padding: 0 0 calc(28px + env(safe-area-inset-bottom)); }
+    .pv-fit { margin: 0 auto; overflow: hidden; }
     .pv-page {
-      box-sizing: border-box; width: 210mm; min-height: 297mm; padding: 6mm;
+      box-sizing: border-box; width: 210mm; min-height: 297mm;
       background: #fff; transform-origin: 0 0;
     }
-    @page { size: A4 portrait; margin: 6mm; }
+    .pv-page.dark { background: #0d0d0f; }
+    /* Kein Seitenrand: das Blatt bringt seinen eigenen mit, die Fläche geht bis an die Kante */
+    @page { size: A4 portrait; margin: 0; }
     @media print {
       html.sheet-open, html.sheet-open body {
         overflow: visible !important; height: auto !important; min-height: 0 !important;
         padding: 0 !important; background: #fff !important; color-scheme: light;
       }
+      html.sheet-open.sheet-dark, html.sheet-open.sheet-dark body {
+        background: #0d0d0f !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
       html.sheet-open body > *:not(#print-sheet) { display: none !important; }
       html.sheet-open #print-sheet { position: static; overflow: visible; background: none; }
       .pv-bar { display: none; }
       .pv-stage { padding: 0; }
-      .pv-fit { width: auto !important; height: auto !important; overflow: visible; box-shadow: none; }
-      .pv-page { transform: none !important; width: auto; min-height: 0; padding: 0; background: none; }
+      .pv-fit { width: auto !important; height: auto !important; overflow: visible; }
+      .pv-page { transform: none !important; width: auto; min-height: 0; background: none !important; }
     }
 
     /* Das Blatt selbst: dunkle Fläche mit Karten, oder hell zum Tinte sparen */
@@ -1064,14 +1069,12 @@
       --mm: calc(1mm * var(--fit, 1)); --pt: calc(1pt * var(--fit, 1));
       --p-bg: #0d0d0f; --p-card: #17171a; --p-well: #232327; --p-line: #2b2b30;
       --p-ink: #f5f5f6; --p-mut: #a1a1aa; --p-dim: #6f6f78; --p-bar: #a3e635;
-      background: var(--p-bg); color: var(--p-ink); border-radius: calc(5 * var(--mm)); padding: calc(5.5 * var(--mm));
+      background: var(--p-bg); color: var(--p-ink); padding: calc(9 * var(--mm)) calc(9 * var(--mm)) calc(8 * var(--mm));
       font-size: calc(8.3 * var(--pt)); line-height: 1.3; font-variant-numeric: tabular-nums lining-nums;
-      -webkit-box-decoration-break: clone; box-decoration-break: clone;
     }
     .ps.light {
       --p-bg: #fff; --p-card: #fff; --p-well: #eeeeea; --p-line: #d6d6d0;
       --p-ink: #111113; --p-mut: #55555e; --p-dim: #85858e; --p-bar: #65a30d;
-      padding: 0; border-radius: 0;
     }
     .ps, .ps * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .ps p, .ps h1, .ps h2 { margin: 0; }
@@ -1092,11 +1095,6 @@
     .ps-head h1 { font-size: calc(25 * var(--pt)); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; margin-top: calc(.5 * var(--mm)); }
 
     .ps-dot { flex: none; width: calc(2.1 * var(--mm)); height: calc(2.1 * var(--mm)); border-radius: 50%; background: var(--t); }
-    .ps-pill {
-      display: inline-flex; align-items: center; gap: calc(1.7 * var(--mm)); padding: calc(.85 * var(--mm)) calc(2.6 * var(--mm)) calc(.85 * var(--mm)) calc(2.1 * var(--mm));
-      border-radius: calc(10 * var(--mm)); background: var(--p-well); font-size: calc(9 * var(--pt)); font-weight: 500; white-space: nowrap;
-    }
-    .ps-pill i { width: calc(2.1 * var(--mm)); height: calc(2.1 * var(--mm)); border-radius: 50%; background: var(--t); }
     .ps-tag {
       display: inline-block; margin-left: calc(1.8 * var(--mm)); padding: calc(.35 * var(--mm)) calc(1.7 * var(--mm)); border-radius: calc(1.2 * var(--mm));
       font-size: calc(7 * var(--pt)); font-weight: 500; white-space: nowrap; vertical-align: calc(.1 * var(--mm));
@@ -1130,28 +1128,60 @@
     .ps-card h2 { font-size: calc(10 * var(--pt)); font-weight: 600; letter-spacing: -.01em; }
     .ps-card > header > b { font-size: calc(10.5 * var(--pt)); letter-spacing: -.015em; }
     .ps-card > header .ps-tag { margin-left: 0; font-size: calc(7.5 * var(--pt)); padding: calc(.5 * var(--mm)) calc(1.9 * var(--mm)); }
-    .ps-grid.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: calc(2.6 * var(--mm)); }
     .ps-grid .ps-card { min-width: 0; }
 
-    /* Überweisungen: Kästchen zum Abhaken, von wo nach wo, Betrag */
-    .ps-move {
-      display: grid; grid-template-columns: calc(4.4 * var(--mm)) 1fr auto; align-items: center; column-gap: calc(3 * var(--mm));
-      padding: calc(1.65 * var(--mm)) 0; border-top: calc(.25 * var(--mm)) solid var(--p-line); break-inside: avoid;
+    /* Oben: der Sparbetrag als große Karte, daneben die Verteilung */
+    .ps-grid.top { display: grid; grid-template-columns: 1fr 1.2fr; gap: calc(3 * var(--mm)); margin-top: calc(5 * var(--mm)); }
+    .ps-grid.top .ps-card { margin-top: 0; }
+    .ps-hero {
+      display: flex; flex-direction: column; min-width: 0; padding: calc(4.2 * var(--mm)) calc(4.8 * var(--mm)) calc(4 * var(--mm));
+      border-radius: calc(4 * var(--mm)); color: #0c1404;
+      background: linear-gradient(140deg, #dcfb86 0%, #a3e635 46%, #3ddc8b 100%);
     }
-    .ps-move:last-of-type { padding-bottom: calc(.3 * var(--mm)); }
-    .ps-box { width: calc(4.2 * var(--mm)); height: calc(4.2 * var(--mm)); border: calc(.4 * var(--mm)) solid var(--p-dim); border-radius: calc(1.2 * var(--mm)); }
-    .ps-route { display: flex; align-items: center; gap: calc(2.2 * var(--mm)); min-width: 0; }
-    .ps-arrow { position: relative; flex: none; width: calc(12 * var(--mm)); height: calc(3 * var(--mm)); color: var(--p-mut); }
-    .ps-arrow::before {
-      content: ""; position: absolute; left: 0; right: calc(.4 * var(--mm)); top: 50%;
-      border-top: calc(.35 * var(--mm)) solid currentColor; margin-top: calc(-.175 * var(--mm));
+    .ps-hero.short { background: linear-gradient(140deg, #ffc2b5 0%, #ff6b6b 52%, #f4579e 100%); color: #1c0606; }
+    .ps-hero header { display: flex; align-items: center; justify-content: space-between; gap: calc(3 * var(--mm)); font-size: calc(9.5 * var(--pt)); font-weight: 600; }
+    .ps-hero .ps-box { border-color: currentColor; }
+    .ps-hero > b { margin-top: auto; padding-top: calc(6 * var(--mm)); font-size: calc(31 * var(--pt)); font-weight: 700; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+    .ps-meter { height: calc(1.7 * var(--mm)); margin-top: calc(3.2 * var(--mm)); overflow: hidden; border-radius: calc(1 * var(--mm)); background: rgba(12, 20, 4, .17); }
+    .ps-meter i { display: block; height: 100%; border-radius: calc(1 * var(--mm)); background: currentColor; }
+    .ps-hero p { margin-top: calc(2.2 * var(--mm)); font-size: calc(8 * var(--pt)); line-height: 1.35; opacity: .8; }
+    .ps-legend.from {
+      margin-top: calc(1.7 * var(--mm)); padding-top: calc(1.3 * var(--mm)); border-top: calc(.25 * var(--mm)) solid var(--p-line);
+      font-size: calc(7.8 * var(--pt)); color: var(--p-mut);
     }
-    .ps-arrow::after {
-      content: ""; position: absolute; right: 0; top: 50%; width: calc(1.9 * var(--mm)); height: calc(1.9 * var(--mm)); margin-top: calc(-.95 * var(--mm));
-      border-top: calc(.35 * var(--mm)) solid currentColor; border-right: calc(.35 * var(--mm)) solid currentColor; transform: rotate(45deg);
+    .ps-legend.from > div { padding: calc(.5 * var(--mm)) 0; }
+    .ps-legend.from b { color: var(--p-ink); }
+
+    /* Überweisungen: eine Kachel je Überweisung, Kästchen zum Abhaken */
+    .ps-sec { margin-top: calc(4.4 * var(--mm)); break-inside: avoid; }
+    .ps-sec > header { display: flex; align-items: center; gap: calc(2.4 * var(--mm)); margin: 0 calc(1 * var(--mm)) calc(2 * var(--mm)); }
+    .ps-sec h2 { font-size: calc(10 * var(--pt)); font-weight: 600; letter-spacing: -.01em; }
+    .ps-tiles { display: grid; gap: calc(2.6 * var(--mm)); }
+    .ps-tile {
+      display: flex; flex-direction: column; min-width: 0; padding: calc(3 * var(--mm)) calc(3.3 * var(--mm)) calc(2.6 * var(--mm));
+      background: var(--p-card); border: calc(.3 * var(--mm)) solid var(--p-line); border-radius: calc(3.5 * var(--mm));
     }
-    .ps-move > b { font-size: calc(11.5 * var(--pt)); letter-spacing: -.02em; white-space: nowrap; }
-    .ps-move small { grid-column: 2 / -1; margin-top: calc(.55 * var(--mm)); font-size: calc(7.4 * var(--pt)); color: var(--p-mut); }
+    .ps-box { flex: none; width: calc(4.2 * var(--mm)); height: calc(4.2 * var(--mm)); border: calc(.4 * var(--mm)) solid var(--p-dim); border-radius: calc(1.2 * var(--mm)); }
+    .ps-tile-top { display: flex; align-items: center; justify-content: space-between; gap: calc(2 * var(--mm)); }
+    .ps-tile-top b { font-size: calc(13 * var(--pt)); letter-spacing: -.025em; white-space: nowrap; }
+    .ps-way {
+      display: grid; grid-template-columns: calc(2.1 * var(--mm)) 1fr; column-gap: calc(2 * var(--mm)); align-items: center;
+      margin-top: calc(2.6 * var(--mm)); font-size: calc(9 * var(--pt)); font-weight: 500;
+    }
+    .ps-way span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ps-down { position: relative; justify-self: center; width: calc(.35 * var(--mm)); height: calc(3.6 * var(--mm)); background: var(--p-dim); }
+    .ps-down::after {
+      content: ""; position: absolute; left: 50%; bottom: calc(.1 * var(--mm)); width: calc(1.5 * var(--mm)); height: calc(1.5 * var(--mm)); margin-left: calc(-.75 * var(--mm));
+      border-right: calc(.35 * var(--mm)) solid var(--p-dim); border-bottom: calc(.35 * var(--mm)) solid var(--p-dim); transform: rotate(45deg);
+    }
+    .ps-why { margin-top: auto; padding-top: calc(2.4 * var(--mm)); }
+    .ps-why > div {
+      display: flex; justify-content: space-between; gap: calc(2 * var(--mm)); padding: calc(.45 * var(--mm)) 0;
+      font-size: calc(7.3 * var(--pt)); color: var(--p-mut);
+    }
+    .ps-why > div:first-child { padding-top: calc(1.7 * var(--mm)); border-top: calc(.25 * var(--mm)) solid var(--p-line); }
+    .ps-why span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ps-why em { white-space: nowrap; }
 
     /* Gestapelter Balken mit Legende */
     .ps-stack { display: flex; gap: calc(.7 * var(--mm)); height: calc(5.4 * var(--mm)); }
@@ -1185,9 +1215,9 @@
     }
     .ps-ring b { font-size: calc(12 * var(--pt)); letter-spacing: -.02em; }
     .ps-ring small { font-size: calc(6.6 * var(--pt)); color: var(--p-mut); }
-    .ps-legend.cats { grid-area: cats; margin-top: calc(1.6 * var(--mm)); font-size: calc(7.6 * var(--pt)); }
+    .ps-legend.cats { grid-area: cats; min-width: 0; margin-top: calc(1.6 * var(--mm)); font-size: calc(7.6 * var(--pt)); }
     .ps-legend.cats > div { padding: calc(.55 * var(--mm)) 0; }
-    .ps-list { grid-area: list; columns: 2; column-gap: calc(6 * var(--mm)); font-size: calc(8.1 * var(--pt)); }
+    .ps-list { grid-area: list; min-width: 0; columns: 2; column-gap: calc(6 * var(--mm)); font-size: calc(8.1 * var(--pt)); }
     .ps-list > div {
       display: flex; align-items: center; gap: calc(1.8 * var(--mm)); padding: calc(.68 * var(--mm)) 0;
       border-bottom: calc(.25 * var(--mm)) solid var(--p-line); break-inside: avoid;
@@ -4684,7 +4714,6 @@ function monthSheetHtml(P) {
   const first = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.${Math.floor(mk / 12)}`;
   const zero  = v => Math.abs(v) < 0.005;
   const money = v => eur.format(zero(v) ? 0 : v);
-  const cap   = t => t.charAt(0).toUpperCase() + t.slice(1);
   const share = (v, of) => of > 0 ? `${Math.round(v / of * 100)} %` : '';
   const joint = hhJointName();
 
@@ -4698,7 +4727,6 @@ function monthSheetHtml(P) {
     const i = M.findIndex(m => m.id === id);
     return { name: i < 0 ? 'Offen' : M[i].name, tone: i < 0 ? 'gray' : PERSON[i % PERSON.length] };
   };
-  const pill = (id, label) => { const a = acct(id); return `<span class="ps-pill t-${a.tone}"><i></i>${esc(label || a.name)}</span>`; };
   const dot  = tone => `<i class="ps-dot t-${tone}"></i>`;
 
   const mv       = smoothOn() && plan.hasIrr ? rotMove(plan, P) : null;
@@ -4712,102 +4740,99 @@ function monthSheetHtml(P) {
   const paid     = paidByAccount(P);
   const expAll   = s ? s.C : runSum + (inRhythm ? plan.rate : 0);
 
-  // ── Überweisungen
+  // ── Überweisungen: jede mit den Posten, aus denen sich ihr Betrag ergibt
   const moves = [];
   if (has) {
     M.forEach((m, i) => {
       const d = s.balance[i];
       if (zero(d)) return;
-      // Die Begründung als Rechnung, so herum, dass der Betrag herauskommt
       const wageOwn = payTo(m) === m.id ? getInc(P, m.id) : 0;
-      const owedT = `steht zu ${money(s.owed[i])}`;
-      const wageT = wageOwn ? `Lohn aufs eigene Konto ${money(wageOwn)}` : '';
-      const paidT = paid[m.id] ? `selbst gezahlt ${money(paid[m.id])}` : '';
-      moves.push(d > 0
-        ? { from: JOINT, to: m.id, amount: d,
-            why: cap(owedT + (paidT ? ` + ${paidT}` : '') + (wageT ? ` − ${wageT}` : '')) }
-        : { from: m.id, to: JOINT, amount: -d,
-            why: cap([wageT, paidT, owedT].filter(Boolean).join(' − ')) });
+      const sign = d > 0 ? 1 : -1;
+      moves.push({ from: d > 0 ? JOINT : m.id, to: d > 0 ? m.id : JOINT, amount: Math.abs(d),
+        why: [['steht zu', s.owed[i] * sign],
+              ...(paid[m.id] ? [['selbst gezahlt', paid[m.id] * sign]] : []),
+              ...(wageOwn ? [['eigener Lohn', -wageOwn * sign]] : [])]
+          .sort((a, b) => b[1] - a[1]) });
     });
     if (s.toHh > 0.005)
-      moves.push({ from: JOINT, to: HH, amount: s.toHh, why: 'Fester Betrag für den Haushalt' });
+      moves.push({ from: JOINT, to: HH, amount: s.toHh, why: [['fester Betrag', s.toHh]] });
   }
   const notes = [];
   if (mv) {
+    const sign = mv.action < 0 ? -1 : 1;
     const why = mv.before
-      ? [`Startpolster ${money(plan.cushion)}`,
-         mv.balFor ? `liegt schon drauf ${money(mv.balFor)}` : '',
-         `bis ${first(plan.S)}`].filter(Boolean).join(', ')
-      : `Monatsrate ${money(plan.rate)}`
-        + mv.viaPay.map(c => ` − ${c.name} ${money(c.amount)}`).join('')
-        + (mv.balFor !== null && !zero(mv.corr)
-            ? ` ${mv.corr < 0 ? '−' : '+'} Ausgleich zum Soll-Stand ${money(Math.abs(mv.corr))}` : '');
-    if (zero(mv.action)) notes.push(`Rotierkonto: nichts zu überweisen. ${why}.`);
-    else moves.push(mv.action > 0
-      ? { from: JOINT, to: ROT, amount: mv.action, why }
-      : { from: ROT, to: JOINT, amount: -mv.action, why });
+      ? [['Startpolster', plan.cushion * sign], ...(mv.balFor ? [['liegt schon drauf', -mv.balFor * sign]] : [])]
+      : [['Monatsrate', plan.rate * sign],
+         ...mv.viaPay.map(c => [c.name, -c.amount * sign]),
+         ...(mv.balFor !== null && !zero(mv.corr) ? [['Ausgleich Soll-Stand', mv.corr * sign]] : [])];
+    if (zero(mv.action)) notes.push('Rotierkonto: in diesem Monat ist nichts zu überweisen.');
+    else moves.push({ from: mv.action > 0 ? JOINT : ROT, to: mv.action > 0 ? ROT : JOINT, amount: Math.abs(mv.action),
+      why: why.sort((a, b) => b[1] - a[1]), tag: mv.before ? `bis ${first(plan.S)}` : '' });
   }
-  if (has && s.rest > 0.005)
-    moves.push({ from: JOINT, to: SPAR, amount: s.rest, late: true,
-      why: 'Was nach Kosten und Auszahlungen übrig ist' });
-  else if (has && s.rest < -0.005)
+  if (has && s.rest < -0.005)
     notes.push(`Der Monat geht nicht auf: es fehlen ${money(-s.rest)}.`);
   if (!has && s)
     notes.push(`Für ${mon(P)} ist noch kein Einkommen eingetragen. Auszahlungen und Sparbetrag fehlen deshalb auf diesem Blatt.`);
-  // Erst was aufs Gehaltskonto kommt, dann was davon abgeht, zuletzt der Rest
-  const rank = v => v.late ? 2 : v.to === JOINT ? 0 : 1;
-  moves.sort((a, b) => rank(a) - rank(b));
+  // Erst was aufs Gehaltskonto kommt, dann was davon abgeht
+  moves.sort((a, b) => (a.to === JOINT ? 0 : 1) - (b.to === JOINT ? 0 : 1));
 
-  const cardMoves = `<section class="ps-card">
-      <header><h2>Überweisungen</h2>${moves.length ? `<em class="ps-count">${moves.length}</em>` : ''}</header>
-      ${moves.map(v => `<div class="ps-move">
-          <i class="ps-box"></i>
-          <div class="ps-route">${pill(v.from)}<i class="ps-arrow"></i>${pill(v.to)}${v.late ? '<span class="ps-tag t-amber">am Monatsende</span>' : ''}</div>
-          <b>${money(v.amount)}</b>
-          <small>${esc(v.why)}</small>
-        </div>`).join('') || '<p class="ps-note">In diesem Monat ist nichts zu überweisen.</p>'}
+  // Eine Kachel je Überweisung, bis zu vier nebeneinander
+  const tile = v => { const f = acct(v.from), t = acct(v.to); return `<div class="ps-tile">
+      <div class="ps-tile-top"><i class="ps-box"></i><b>${money(v.amount)}</b></div>
+      <div class="ps-way">
+        <i class="ps-dot t-${f.tone}"></i><span>${esc(f.name)}</span>
+        <i class="ps-down"></i><span></span>
+        <i class="ps-dot t-${t.tone}"></i><span>${esc(t.name)}</span>
+      </div>
+      <div class="ps-why">${v.why.map(([l, x], i) => `<div><span>${esc(l)}</span><em>${x < 0 ? '−' : i ? '+' : ''}${money(Math.abs(x))}</em></div>`).join('')}${v.tag ? `<div><span>${esc(v.tag)}</span></div>` : ''}</div>
+    </div>`; };
+  const secMoves = `<section class="ps-sec">
+      <header><h2>Überweisungen am Monatsanfang</h2>${moves.length ? `<em class="ps-count">${moves.length}</em>` : ''}</header>
+      ${moves.length ? `<div class="ps-tiles" style="grid-template-columns:repeat(${Math.min(Math.max(moves.length, 2), 4)},1fr)">${moves.map(tile).join('')}</div>` : ''}
       ${notes.map(n => `<p class="ps-note">${esc(n)}</p>`).join('')}
     </section>`;
 
-  // ── Kennzahlen
-  const kpi = (tone, label, val, sub) => `<div class="ps-kpi">
-      <span>${dot(tone)}${label}</span><b>${val}</b><small>${sub}</small></div>`;
-  const kpis = has
-    ? kpi('blue', 'Einkommen', money(s.T), 'alles zusammen')
-      + kpi('coral', 'Ausgaben', money(s.C), `${share(s.C, s.T)} vom Einkommen`)
-      + kpi('cyan', 'Überschuss', money(s.S), `${share(s.S, s.T)} vom Einkommen`)
-      + (s.rest >= 0
-          ? kpi('lime', hhHasSpar() ? `Aufs ${esc(hhSparName())}` : 'Bleibt gemeinsam', money(s.rest), `${share(s.rest, s.T)} vom Einkommen`)
-          : kpi('coral', 'Es fehlen', money(-s.rest), 'der Monat geht nicht auf'))
-    : kpi('coral', 'Ausgaben', money(expAll), `im ${mon(P)}`)
-      + kpi('gray', 'Laufende Kosten', money(runSum), `${running.length} Posten`)
-      + (inRhythm ? kpi('orange', 'Rate Rotierkonto', money(plan.rate), 'jeden Monat') : '');
-
-  // ── Verteilung und Einkommen
-  let rowMoney = '';
+  // ── Oben: was aufs Sparkonto geht, daneben wohin das Einkommen fließt
+  let rowTop;
   if (has) {
+    const spar  = acct(SPAR).name;
     const parts = [{ tone: 'coral', label: 'Ausgaben', v: s.C },
       ...M.map((m, i) => ({ tone: acct(m.id).tone, label: m.name, v: s.owed[i] - s.prevs[i] })),
       ...(s.toHh > 0.005 ? [{ tone: 'purple', label: hhHhName(), v: s.toHh }] : []),
-      ...(s.rest > 0.005 ? [{ tone: 'lime', label: hhHasSpar() ? hhSparName() : 'Bleibt gemeinsam', v: s.rest }] : [])]
+      ...(s.rest > 0.005 ? [{ tone: 'lime', label: spar, v: s.rest }] : [])]
       .filter(p => p.v > 0.005);
     const other = getInc(P, 'other');
     // Die Farbe sagt, wo es landet; ausgeschrieben nur, was nicht aufs Gehaltskonto geht
     const incs = [...M.map(m => ({ label: `Lohn ${m.name}`, v: getInc(P, m.id), to: payTo(m) === m.id ? m.id : JOINT,
         tag: payTo(m) === m.id ? 'eigenes Konto' : '' })),
       ...(other ? [{ label: 'Sonstige Einnahmen', v: other, to: JOINT, tag: '' }] : [])].filter(x => x.v);
-    rowMoney = `<div class="ps-grid two">
+    const hero = s.rest >= -0.005
+      ? `<section class="ps-hero">
+          <header><span>${hhHasSpar() ? `Aufs ${esc(spar)}` : esc(spar)}</span><i class="ps-box"></i></header>
+          <b>${money(s.rest)}</b>
+          <div class="ps-meter"><i style="width:${Math.min(100, Math.max(2, s.rest / s.T * 100)).toFixed(1)}%"></i></div>
+          <p>${share(s.rest, s.T)} vom Einkommen bleiben übrig.${hhHasSpar() ? ` Am Monatsende vom ${esc(joint)} aufs ${esc(spar)}.` : ''}</p>
+        </section>`
+      : `<section class="ps-hero short">
+          <header><span>Es fehlen</span></header>
+          <b>${money(-s.rest)}</b>
+          <p>Kosten und Auszahlungen sind höher als das Einkommen. Der Monat geht so nicht auf.</p>
+        </section>`;
+    rowTop = `<div class="ps-grid top">
+        ${hero}
         <section class="ps-card">
-          <header><h2>Wohin das Einkommen geht</h2></header>
-          <div class="ps-stack">${parts.map(p => `<i class="t-${p.tone}" style="flex:${Math.max(p.v, s.T * 0.012).toFixed(2)}">${p.v / s.T >= 0.06 ? share(p.v, s.T) : ''}</i>`).join('')}</div>
+          <header><h2>Wohin das Einkommen geht</h2><b>${money(s.T)}</b></header>
+          <div class="ps-stack">${parts.map(p => `<i class="t-${p.tone}" style="flex:${Math.max(p.v, s.T * 0.012).toFixed(2)}">${p.v / s.T >= 0.07 ? share(p.v, s.T) : ''}</i>`).join('')}</div>
           <div class="ps-legend">${parts.map(p => `<div>${dot(p.tone)}<span>${esc(p.label)}</span><b>${money(p.v)}</b></div>`).join('')}</div>
-        </section>
-        <section class="ps-card">
-          <header><h2>Einkommen</h2><b>${money(s.T)}</b></header>
-          <div class="ps-stack thin">${incs.map(x => `<i class="t-${acct(x.to).tone}" style="flex:${x.v}"></i>`).join('')}</div>
-          <div class="ps-legend one">${incs.map(x => `<div>${dot(acct(x.to).tone)}<span>${esc(x.label)}${x.tag ? `<span class="ps-tag t-${acct(x.to).tone}">${esc(x.tag)}</span>` : ''}</span><b>${money(x.v)}</b></div>`).join('')}</div>
+          <div class="ps-legend one from">${incs.map(x => `<div>${dot(acct(x.to).tone)}<span>${esc(x.label)}${x.tag ? `<span class="ps-tag t-${acct(x.to).tone}">${esc(x.tag)}</span>` : ''}</span><b>${money(x.v)}</b></div>`).join('')}</div>
         </section>
       </div>`;
+  } else {
+    const kpi = (tone, label, val, sub) => `<div class="ps-kpi">
+        <span>${dot(tone)}${label}</span><b>${val}</b><small>${sub}</small></div>`;
+    rowTop = `<div class="ps-kpis">${kpi('coral', 'Ausgaben', money(expAll), `im ${mon(P)}`)
+      + kpi('gray', 'Laufende Kosten', money(runSum), `${running.length} Posten`)
+      + (inRhythm ? kpi('orange', 'Rate Rotierkonto', money(plan.rate), 'jeden Monat') : '')}</div>`;
   }
 
   // ── Kosten: Ring nach Kategorie, daneben jeder Posten
@@ -4880,9 +4905,8 @@ function monthSheetHtml(P) {
       <div><p>Monatsplan</p><h1>${long(P)}</h1></div>
       <p>${household.name ? `<span class="ps-tag t-gray">${esc(household.name)}</span>` : ''}Stand ${today}</p>
     </header>
-    <div class="ps-kpis">${kpis}</div>
-    ${cardMoves}
-    ${rowMoney}
+    ${rowTop}
+    ${secMoves}
     ${cardCosts}
     ${cardRot}
   </div>`;
@@ -4896,22 +4920,23 @@ try { if (localStorage.getItem('turnus:sheet-theme') === 'light') sheetTheme = '
 // Bildschirmbreite verkleinert (transform, kein CSS-zoom: darunter klemmt
 // Safari kleine Schrift auf 9px fest). Ist das Blatt etwas zu lang für eine
 // Seite, werden alle seine Maße über --fit kleiner gesetzt — bis 80 %,
-// darunter läuft es lieber auf eine zweite Seite.
+// darunter läuft es lieber auf eine zweite Seite. Ist Platz übrig, wächst es
+// um bis zu 12 %, damit die Seite gefüllt ist.
 function fitMonthSheet() {
   const page = document.querySelector('#print-sheet .pv-page');
   const ps   = page && page.querySelector('.ps');
   if (!ps) return;
-  const MM = 96 / 25.4, ROOM = 268;
+  const MM = 96 / 25.4, ROOM = 276;
   ps.style.setProperty('--fit', 1);
   const h = ps.offsetHeight / MM;
-  if (h > ROOM && h <= ROOM / 0.8) {
-    const fit = ROOM / h;
+  if (h <= ROOM / 0.8) {
+    const fit = Math.min(1.12, ROOM / h);
     ps.style.setProperty('--fit', fit.toFixed(4));
-    // Mit kleinerer Schrift bricht manches anders um — einmal nachmessen
+    // Mit anderer Schriftgröße bricht manches anders um — einmal nachmessen
     const h2 = ps.offsetHeight / MM;
     if (h2 > ROOM) ps.style.setProperty('--fit', (fit * ROOM / h2).toFixed(4));
   }
-  const k = Math.min(1, (window.innerWidth - 24) / page.offsetWidth);
+  const k = Math.min(1, window.innerWidth / page.offsetWidth);
   page.style.transform = k < 1 ? `scale(${k.toFixed(4)})` : 'none';
   page.parentNode.style.width  = `${(page.offsetWidth * k).toFixed(1)}px`;
   page.parentNode.style.height = `${(page.offsetHeight * k).toFixed(1)}px`;
@@ -4932,8 +4957,9 @@ function openMonthSheet() {
       </div>
       <button class="pv-print" onclick="printMonthSheet()">Drucken</button>
     </div>
-    <div class="pv-stage"><div class="pv-fit"><div class="pv-page">${monthSheetHtml(planMk())}</div></div></div>`;
+    <div class="pv-stage"><div class="pv-fit"><div class="pv-page ${sheetTheme}">${monthSheetHtml(planMk())}</div></div></div>`;
   document.documentElement.classList.add('sheet-open');
+  document.documentElement.classList.toggle('sheet-dark', sheetTheme === 'dark');
   fitMonthSheet();
   el.scrollTop = 0;
   window.addEventListener('resize', fitMonthSheet);
@@ -4943,7 +4969,7 @@ const sheetKey = e => { if (e.key === 'Escape') closeMonthSheet(); };
 
 function closeMonthSheet() {
   sheetTitleBack();
-  document.documentElement.classList.remove('sheet-open');
+  document.documentElement.classList.remove('sheet-open', 'sheet-dark');
   window.removeEventListener('resize', fitMonthSheet);
   document.removeEventListener('keydown', sheetKey);
   const el = $("print-sheet");
