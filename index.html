@@ -1097,6 +1097,8 @@
       border-radius: 9px; padding: 10px 12px;
     }
     .hh-row input:focus { outline: none; border-color: var(--accent); }
+    .hh-person { display: flex; flex-direction: column; gap: 6px; }
+    .hh-pay button { font-size: 12.5px; padding: 8px 4px; }
     .hh-add { width: 100%; padding: 10px; border: 1px dashed var(--line); border-radius: 9px; }
 
     .rot-cfg {
@@ -2608,8 +2610,9 @@ const hhSurplus = () => household.surplus || 'budget';
 const hhFree    = () => typeof household.free === 'number' && household.free >= 0 ? household.free : 0;
 
 // ── Kies-Modus ────────────────────────────────────────────────────────────
-// Das eine Modell, nach dem hier gerechnet wird: ein Einkommen aus allem, beide
-// Gehälter gehen aufs Gehaltskonto, davon gehen alle Kosten ab. Vom Überschuss
+// Das eine Modell, nach dem hier gerechnet wird: ein Einkommen aus allem, die
+// Gehälter gehen aufs Gehaltskonto (oder, je Person einstellbar, aufs eigene
+// Konto und von dort anteilig weiter), davon gehen alle Kosten ab. Vom Überschuss
 // bekommt jeder einen festen Betrag aufs eigene Konto, ein fester Betrag geht
 // aufs Haushaltskonto, unregelmäßige Rechnungen liegen auf dem Rotierkonto,
 // und was dann noch steht, geht zum Monatsende aufs Sparkonto.
@@ -2630,7 +2633,11 @@ function hhMigrate() {
   household.hhName    = household.hhName || 'Haushaltskonto';
   household.spar      = true;
   household.sparName  = household.sparName || 'Sparkonto';
-  M.forEach(m => { m.payTo = JOINT; });
+  // Wohin ein Lohn geht, bleibt je Person wählbar: aufs Gehaltskonto oder aufs
+  // eigene Konto. Wer sein Gehalt selbst bekommt, hat davon mehr als ihm
+  // zusteht und zahlt die Differenz aufs Gehaltskonto ein. Ohne Angabe gilt
+  // das Gehaltskonto.
+  M.forEach(m => { if (m.payTo !== m.id) m.payTo = JOINT; });
 }
 
 const $ = id => document.getElementById(id);
@@ -3025,11 +3032,20 @@ function openHousehold() {
   scrim.className = "scrim on"; scrim.setAttribute("data-scrim", "1");
   const box = document.createElement("div");
   box.className = "sheet on gh-popup";
+  // Unter jedem Namen: wohin der Lohn dieser Person geht
   const rows = household.members.map((m, i) => `
-    <div class="hh-row">
-      <input type="text" value="${esc(m.name)}" data-i="${i}" placeholder="Name">
-      ${household.members.length > 1
-        ? `<button class="row-x" onclick="hhRemove(${i})" title="Entfernen">✕</button>` : ''}
+    <div class="hh-person">
+      <div class="hh-row">
+        <input type="text" value="${esc(m.name)}" data-i="${i}" placeholder="Name">
+        ${household.members.length > 1
+          ? `<button class="row-x" onclick="hhRemove(${i})" title="Entfernen">✕</button>` : ''}
+      </div>
+      ${hhHasJoint() ? `<div class="seg hh-pay">
+        <button type="button" class="${payTo(m) === JOINT ? 'active' : ''}"
+          onclick="hhPayTo(${i},0)">Lohn → ${esc(hhJointName())}</button>
+        <button type="button" class="${payTo(m) === m.id ? 'active' : ''}"
+          onclick="hhPayTo(${i},1)">Lohn → eigenes Konto</button>
+      </div>` : ''}
     </div>`).join('');
   box.innerHTML = `
     <div class="grab"></div>
@@ -3074,6 +3090,15 @@ async function hhApply() {
   render();
   renderForecast();
   openHousehold();
+}
+
+// Wohin der Lohn einer Person geht: aufs Gehaltskonto oder aufs eigene Konto
+async function hhPayTo(i, own) {
+  const m = household.members[i];
+  if (!m) return;
+  hhKeepTyped();
+  m.payTo = own ? m.id : JOINT;
+  await hhApply();
 }
 
 async function hhAdd() {
@@ -4614,9 +4639,12 @@ function renderForecast() {
     : (() => {
       const budget = hhSurplus() === 'budget' && hhHasJoint();
       const acc    = hhHasJoint();
+      // Geht ein Lohn aufs eigene Konto, kann unten ein Minus stehen: dann
+      // zahlt die Person aufs Gehaltskonto ein, statt etwas zu bekommen.
+      const ownPay = acc && M.some(m => payTo(m) === m.id);
       return sepRow('Gemeinsames Einkommen')
       + M.map(m => iRow('inc-input',
-          `${esc(m.name)} Lohn${acc ? ' → ' + esc(accShort(payTo(m))) : ''}`,
+          `${esc(m.name)} Lohn${acc ? ' → ' + (payTo(m) === m.id ? 'eigenes' : esc(accShort(payTo(m)))) : ''}`,
           inputCells(m.id))).join('')
       + iRow('inc-input', 'Sonstige Einnahmen', inputCells('other'))
       + iRow('inc-calc', 'Gesamteinkommen', calcCells('inctot'))
@@ -4631,7 +4659,7 @@ function renderForecast() {
           `${esc(m.name)} steht zu${budget ? '' : keyPct(i)}`, calcCells('owed_' + m.id))).join('')
       + M.map(m => iRow('inc-calc muted', `${esc(m.name)} hat selbst`, calcCells('own_' + m.id))).join('')
       + M.map(m => iRow('inc-calc muted', `${esc(m.name)} gezahlt`, calcCells('paid_' + m.id))).join('')
-      + sepRow(acc ? 'Auszahlung · + bekommt' : 'Ausgleich · + bekommt')
+      + sepRow(ownPay ? '+ bekommt · − zahlt ein' : acc ? 'Auszahlung · + bekommt' : 'Ausgleich · + bekommt')
       + M.map(m => iRow('rot-net', esc(m.name), calcCells('bal_' + m.id))).join('')
       + (acc
           ? iRow('inc-calc muted', 'Eingang gemeinsam', calcCells('jointin'))
