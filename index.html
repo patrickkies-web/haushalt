@@ -339,6 +339,7 @@
     }
 
     .row-sub { font-size: 12.5px; color: var(--faint); margin-top: 2px; }
+    .save-tag { color: var(--accent); font-weight: 500; }
 
     .row-amt .v {
       font-family: inherit;
@@ -1001,7 +1002,31 @@
     }
     .plan-more[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
     .plan-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-    .plan-more .rot-cfg { margin-top: 8px; }
+    .bal-list { margin: 6px 0 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 2px 14px; }
+    .bal-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 7px 0; font-size: 13.5px; border-bottom: 1px solid var(--line-soft);
+    }
+    .bal-row > span { min-width: 0; }
+    .bal-row small { display: block; margin-top: 1px; font-size: 11.5px; color: var(--faint); }
+    .bal-row input {
+      width: 128px; flex: none; text-align: right; font: inherit; font-size: 13.5px; font-weight: 500;
+      font-variant-numeric: tabular-nums; color: var(--ink);
+      padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+    }
+    .bal-row input:focus { outline: none; border-color: var(--accent); }
+    .bal-row.total { border-bottom: none; padding: 10px 0; font-weight: 500; }
+    .bal-row.total b { font-weight: 500; font-variant-numeric: tabular-nums; padding-right: 11px; }
+    .bal-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+    .bal-edit {
+      font: inherit; font-size: 12.5px; font-weight: 500; color: var(--ink); cursor: pointer;
+      height: 34px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface);
+    }
+    .bal-tools label { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+    .bal-tools label input {
+      font: inherit; font-size: 12.5px; color: var(--ink); padding: 6px 8px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+    }
     .plan-tools { position: relative; min-height: 34px; }
     .plan-print {
       position: absolute; top: 0; right: 0;
@@ -1231,6 +1256,22 @@
     .ps-costs.wide .ps-legend.cats { grid-template-columns: 1fr 1fr 1fr; column-gap: calc(6 * var(--mm)); margin-top: 0; }
     .ps-costs.wide .ps-list { columns: 3; column-gap: calc(5 * var(--mm)); margin-top: calc(2.2 * var(--mm)); font-size: calc(7.9 * var(--pt)); }
 
+    .ps-saved {
+      display: flex; flex-wrap: wrap; align-items: center; gap: calc(1.4 * var(--mm)) calc(1.6 * var(--mm));
+      margin-top: calc(2.6 * var(--mm)); padding-top: calc(2.2 * var(--mm)); border-top: calc(.25 * var(--mm)) solid var(--p-line); font-size: calc(8 * var(--pt));
+    }
+    .ps-saved > span:first-child { display: flex; align-items: center; gap: calc(1.8 * var(--mm)); margin-right: calc(1 * var(--mm)); font-weight: 500; }
+    .ps-saved .ps-tag { margin-left: 0; font-size: calc(7.2 * var(--pt)); padding: calc(.5 * var(--mm)) calc(1.8 * var(--mm)); }
+    .ps-saved > b { margin-left: auto; }
+    .ps-hint { margin: calc(-.6 * var(--mm)) 0 calc(3.4 * var(--mm)); font-size: calc(7.6 * var(--pt)); line-height: 1.35; color: var(--p-mut); }
+    .ps-grid.bottom { display: grid; grid-template-columns: 1.3fr 1fr; gap: calc(2.6 * var(--mm)); margin-top: calc(2.6 * var(--mm)); }
+    .ps-grid.bottom .ps-card { margin-top: 0; min-width: 0; }
+    .ps-grid.bottom .ps-rot { grid-template-columns: 1fr; row-gap: calc(2.2 * var(--mm)); }
+    .ps-legend.bal > div { padding: calc(1.05 * var(--mm)) 0; border-bottom: calc(.25 * var(--mm)) solid var(--p-line); }
+    .ps-legend.bal > div:last-child { border-bottom: none; }
+    .ps-legend.bal em { color: var(--t); font-size: calc(7.4 * var(--pt)); white-space: nowrap; }
+    .ps-why > div.txt span { white-space: normal; overflow: visible; line-height: 1.35; }
+
     /* Rotierkonto: zwölf Monate als Balken, gestrichelt die Rate */
     .ps-rot { display: grid; grid-template-columns: 1.35fr 1fr; column-gap: calc(7 * var(--mm)); align-items: end; }
     .ps-bars { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: calc(1.6 * var(--mm)); height: calc(20 * var(--mm)); }
@@ -1360,43 +1401,6 @@
     .hh-person { display: flex; flex-direction: column; gap: 6px; }
     .hh-pay button { font-size: 12.5px; padding: 8px 4px; }
     .hh-add { width: 100%; padding: 10px; border: 1px dashed var(--line); border-radius: 9px; }
-
-    .rot-cfg {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin: 0 0 12px;
-    }
-    .rot-cfg label {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--text-2);
-    }
-    .rot-cfg input {
-      font: inherit;
-      font-family: inherit;
-      font-variant-numeric: tabular-nums;
-      font-size: 13px;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      text-transform: none;
-      letter-spacing: 0;
-      color: var(--text);
-      padding: 7px 10px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--bg);
-      min-width: 140px;
-    }
-    .rot-cfg input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
 
     table.fc tr.rot-net td {
       font-family: inherit;
@@ -2579,6 +2583,13 @@
       <div class="chips" id="o-payer"></div>
     </div>
     <div class="field">
+      <label>Art <span style="font-weight:400;color:var(--muted)">— Ausgabe, oder wird das Geld gespart?</span></label>
+      <div class="seg" id="o-kind">
+        <button type="button" data-k="cost" onclick="pickKind('o','cost')">Ausgabe</button>
+        <button type="button" data-k="save" onclick="pickKind('o','save')">Sparbetrag</button>
+      </div>
+    </div>
+    <div class="field">
       <label>Aufteilung</label>
       <div id="o-split"></div>
     </div>
@@ -2628,6 +2639,13 @@
       <div class="fstep-q">Welche Kategorie?</div>
       <div class="field">
         <div class="chips" id="f-cat"></div>
+      </div>
+      <div class="field" style="margin-top:18px">
+        <label>Art <span style="font-weight:400;color:var(--muted)">— Ausgabe, oder wird das Geld gespart?</span></label>
+        <div class="seg" id="f-kind">
+          <button type="button" data-k="cost" onclick="pickKind('f','cost')">Ausgabe</button>
+          <button type="button" data-k="save" onclick="pickKind('f','save')">Sparbetrag</button>
+        </div>
       </div>
     </div>
     <div class="fstep" data-s="5">
@@ -3778,10 +3796,10 @@ function costsInMonth(mk) {
     const bi = d.getFullYear() * 12 + d.getMonth();
     const phase = (((mk - bi) % step) + step) % step === 0;
     if (phase && (bi <= curMk || mk >= bi) && mk < subDeactMk(s))
-      out.push({ id: s.id, name: s.name, amount: s.amount, payer: s.payer, split: s.split, irr: step > 1 });
+      out.push({ id: s.id, name: s.name, amount: s.amount, payer: s.payer, split: s.split, irr: step > 1, save: !!s.save });
   });
   oneoffs.forEach(o => {
-    if (oneMk(o) === mk) out.push({ id: o.id, name: o.name, amount: o.amount, payer: o.payer, split: o.split, irr: false });
+    if (oneMk(o) === mk) out.push({ id: o.id, name: o.name, amount: o.amount, payer: o.payer, split: o.split, irr: false, save: !!o.save });
   });
   return out;
 }
@@ -4161,7 +4179,7 @@ function pickPayer(id) { draft.payer = id; buildPayers(); }
 // die fehlenden Stempel beim Laden nachgetragen.
 const SUB_FIELDS = {
   name: 'Name', amount: 'Betrag', cycle: 'Rhythmus', cat: 'Kategorie', payer: 'Konto',
-  date: 'Fälligkeit', since: 'Aktiv seit', deactivatedFrom: 'Deaktiviert ab', split: 'Aufteilung'
+  date: 'Fälligkeit', since: 'Aktiv seit', deactivatedFrom: 'Deaktiviert ab', split: 'Aufteilung', save: 'Art'
 };
 const sameVal = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 function subChanges(old, neu) {
@@ -4216,6 +4234,7 @@ function fmtStamp(iso) {
   return isNaN(d) ? '' : d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 function subValLabel(field, v) {
+  if (field === 'save') return v ? 'Sparbetrag' : 'Ausgabe';
   if (v === null || v === undefined || v === '') return '–';
   if (field === 'amount') return eur.format(v);
   if (field === 'cycle') return (CYCLES[v] || {}).label || String(v);
@@ -4240,6 +4259,21 @@ const oneMk = o => {
   return m ? (+m[1]) * 12 + (+m[2]) - 1 : null;
 };
 
+// Ein Posten ist entweder eine Ausgabe oder ein Sparbetrag: Geld, das vom
+// Konto abgeht, aber nicht weg ist (Sparplan, Depot, Rücklage fürs Kind).
+// Gerechnet wird er wie jede Zahlung, nur anders benannt und ausgewiesen.
+let oneSave = false;
+function paintKind(pfx, on) {
+  const host = $(pfx + '-kind');
+  if (host) host.querySelectorAll('button').forEach(b => b.classList.toggle('active', (b.dataset.k === 'save') === !!on));
+}
+function pickKind(pfx, k) {
+  const on = k === 'save';
+  if (pfx === 'f') draft.save = on; else oneSave = on;
+  paintKind(pfx, on);
+}
+const saveTag = item => item && item.save ? ' · <span class="save-tag">Sparbetrag</span>' : '';
+
 let onePayer = '';
 function buildOnePayers() {
   const host = $("o-payer");
@@ -4262,6 +4296,8 @@ function openOneSheet(id) {
   $("o-month").value  = o ? oneMonth(o) : thisMonth;
   $("o-note").value   = o ? (o.note || "") : "";
   onePayer = o ? (o.payer || "") : "";
+  oneSave  = !!(o && o.save);
+  paintKind('o', oneSave);
   splitDraft.o = o && o.split ? { ...o.split } : null;
   buildOnePayers();
   buildSplit('o');
@@ -4292,6 +4328,7 @@ async function saveOne() {
     month: $("o-month").value || null,
     payer: onePayer || null,
     split: splitValue('o'),
+    save: oneSave ? true : null,
     note: $("o-note").value.trim()
   };
   if (editingOne) {
@@ -4385,6 +4422,7 @@ function render() {
 
   const totalMonthly = subs.reduce((a, s) => a + monthlyOf(s), 0);
   const totalYearly  = totalMonthly * 12;
+  const savedMonthly = subs.filter(s => s.save && !subIsInactive(s)).reduce((a, s) => a + monthlyOf(s), 0);
 
   let html = "";
   html += `<div class="sum-label">Summe pro Monat</div>`;
@@ -4392,6 +4430,7 @@ function render() {
   html += `<div class="sum-meta">
     <span>≈ <b class="num">${eur0.format(totalYearly)}</b> im Jahr</span>
     <span><b class="num">${subs.length}</b> ${subs.length === 1 ? "Abo" : "Abos"}</span>
+    ${savedMonthly > 0.005 ? `<span>davon <b class="num">${eur0.format(savedMonthly)}</b> Sparbeträge</span>` : ''}
   </div>`;
 
   if (hasData) {
@@ -4481,7 +4520,7 @@ function render() {
       <div class="swatch" style="background:${catColor(s.cat)}">${esc(initials(s.name))}</div>
       <div class="row-main">
         <div class="row-name">${esc(s.name)}</div>
-        <div class="row-sub">${esc(s.cat)}${norm}${splitTag(s)}</div>
+        <div class="row-sub">${esc(s.cat)}${norm}${splitTag(s)}${saveTag(s)}</div>
         ${deactTag}
       </div>
       <div class="row-amt">
@@ -4528,7 +4567,7 @@ function render() {
       const who = o.payer && hhAccounts().find(a => a.id === o.payer);
       return `<button class="one-item" onclick="openOneSheet('${o.id}')">
         <span class="one-l">${esc(o.name)}
-          <span class="one-sub">${esc(when)}${who ? ` · ${esc(who.name)}` : ' · Konto offen'}${splitTag(o)}</span></span>
+          <span class="one-sub">${esc(when)}${who ? ` · ${esc(who.name)}` : ' · Konto offen'}${splitTag(o)}${saveTag(o)}</span></span>
         <span class="one-amt">${eur.format(o.amount)}</span>
       </button>`;
     }).join('');
@@ -4582,12 +4621,108 @@ function rotPlan() {
   return { S, rate, cushion, soll, hasIrr: rate > 0.005 };
 }
 
+// ── Kontostände ────────────────────────────────────────────────────────────
+// Zu Monatsbeginn trägt man ein, was auf den Konten liegt. Rotier- und
+// Sparkonto gibt es ohnehin; weitere (das Sparkonto eines Kindes, ein Depot)
+// legt jeder Haushalt selbst an — sie stehen im Haushalt, nicht im Code. Die
+// Stände liegen beim Monat, neben den Löhnen, und gehen so mit in Sync und
+// Export.
+const balAccounts = () => [
+  ...(smoothOn() ? [{ id: ROT, name: 'Rotierkonto' }] : []),
+  ...(hhHasSpar() ? [{ id: SPAR, name: hhSparName() }] : []),
+  ...(Array.isArray(household.depots) ? household.depots : []).map(d => ({ id: d.id, name: d.name || 'Konto', own: true }))
+];
+function balAt(mk, id) {
+  const m = income[String(mk)];
+  const v = m ? m['bal_' + id] : undefined;
+  if (typeof v === 'number') return v;
+  // Der Stand des Rotierkontos lag früher an anderer Stelle
+  if (id === ROT && rotCfg.balanceMonth === ymOf(mk) && typeof rotCfg.balance === 'number') return rotCfg.balance;
+  return null;
+}
+async function setBal(mk, id, v) {
+  const k = String(mk);
+  if (v === null) {
+    if (income[k]) { delete income[k]['bal_' + id]; income[k]._at = nowIso(); }
+  } else setInc(mk, 'bal_' + id, v);
+  await persistIncome();
+  if (id === ROT && rotCfg.balanceMonth === ymOf(mk)) {
+    rotCfg.balance = null; rotCfg.balanceMonth = ""; rotCfg.balanceAt = "";
+    await persistRotCfg();
+  }
+}
+// Was eingetragen ist, zusammengezählt, und der Satz dazu
+function balState(mk) {
+  const rows  = balAccounts().map(a => ({ ...a, v: balAt(mk, a.id) }));
+  const known = rows.filter(r => r.v !== null);
+  const total = known.reduce((a, r) => a + r.v, 0);
+  const day1  = `01.${String(mk % 12 + 1).padStart(2, '0')}.`;
+  return { rows, known, total,
+    summary: !known.length ? `Kontostände am ${day1} eintragen`
+      : `Kontostände am ${day1}: ${eur.format(total)}${known.length < rows.length ? ` (${known.length} von ${rows.length})` : ''}`,
+    totalText: known.length ? eur.format(total) : '–' };
+}
+
+// Eigene Konten für die Kontostände anlegen, umbenennen, entfernen
+function openDepots() {
+  document.querySelectorAll(".gh-popup,[data-scrim]").forEach(p => p.remove());
+  const scrim = document.createElement("div");
+  scrim.className = "scrim on"; scrim.setAttribute("data-scrim", "1");
+  const box = document.createElement("div");
+  box.className = "sheet on gh-popup";
+  const fixed = balAccounts().filter(a => !a.own).map(a => esc(a.name)).join(' und ');
+  const rows = (household.depots || []).map((d, i) => `
+    <div class="hh-row">
+      <input type="text" value="${esc(d.name)}" data-i="${i}" placeholder="z. B. Sparkonto Kind, Depot">
+      <button class="row-x" onclick="depotRemove(${i})" title="Entfernen">✕</button>
+    </div>`).join('');
+  box.innerHTML = `
+    <div class="grab"></div>
+    <h2>Konten für die Kontostände</h2>
+    <p class="gh-note">${fixed ? `${fixed} ${balAccounts().filter(a => !a.own).length > 1 ? 'sind' : 'ist'} immer dabei. ` : ''}Hier legst du weitere an, etwa das Sparkonto eines Kindes oder ein Depot.</p>
+    <div class="hh-list" id="depot-list">${rows}</div>
+    <button class="btn-ghost hh-add" onclick="depotAdd()">+ Konto hinzufügen</button>
+    <div class="gh-actions"><button class="btn-primary" id="depot-save">Fertig</button></div>`;
+  document.body.append(scrim, box);
+  const close = async () => {
+    depotKeepTyped();
+    household.depots = (household.depots || []).filter(d => d.name.trim());
+    await persistHousehold();
+    document.querySelectorAll(".gh-popup,[data-scrim]").forEach(p => p.remove());
+    balOpen = true;
+    renderForecast();
+  };
+  scrim.onclick = close;
+  box.querySelector("#depot-save").onclick = close;
+  const last = box.querySelector("#depot-list .hh-row:last-child input");
+  if (last && !last.value) last.focus();
+}
+function depotKeepTyped() {
+  document.querySelectorAll("#depot-list input").forEach(inp => {
+    const d = (household.depots || [])[+inp.dataset.i];
+    if (d) d.name = inp.value.trim();
+  });
+}
+function depotAdd() {
+  depotKeepTyped();
+  household.depots = [...(household.depots || []), { id: 'd' + Date.now().toString(36), name: '', addedAt: nowIso() }];
+  openDepots();
+}
+function depotRemove(i) {
+  depotKeepTyped();
+  const d = (household.depots || [])[i];
+  if (!d) return;
+  if (d.name && !confirm(`„${d.name}" entfernen? Die eingetragenen Stände bleiben gespeichert, werden aber nicht mehr angezeigt.`)) return;
+  household.depots.splice(i, 1);
+  openDepots();
+}
+
 // Die eine Überweisung zwischen Gehalts- und Rotierkonto und woraus sie sich
 // ergibt. Monatsplan und Monatsblatt lesen beide von hier, damit auf dem
 // Papier dieselbe Zahl steht wie in der App.
 function rotMove(plan, P) {
   const { S, rate, cushion, soll } = plan;
-  const balFor = rotCfg.balanceMonth === ymOf(P) && typeof rotCfg.balance === 'number' ? rotCfg.balance : null;
+  const balFor = balAt(P, ROT);
   // Vor dem Start: das Polster aufbauen
   if (P < S) return { before: true, balFor, action: cushion - (balFor ?? 0), items: [], viaPay: [], viaRot: [] };
   const items  = irrItemsAt(P);
@@ -4603,35 +4738,16 @@ function rotMove(plan, P) {
   return { before: false, balFor, items, viaPay, viaRot, start, end, corr, action: rate - duePay + corr };
 }
 
-// Die Anweisung für den Planungsmonat: ein Betrag, eine Richtung, darunter
-// die Gründe. Plus heißt aufs Rotierkonto, Minus kommt von dort zurück.
-function renderPlanPanel(plan) {
-  const { S, rate, cushion, hasIrr } = plan;
+// Die Karte des Monatsplans: ein Betrag, eine Richtung, darunter die Gründe.
+// Plus heißt aufs Rotierkonto, Minus kommt von dort zurück.
+function planCardHtml(plan) {
+  const { S, rate, cushion } = plan;
   const P    = planMk();
-  const cur  = nowMk();
   const long = mk => new Date(Math.floor(mk / 12), mk % 12, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
   const mon  = mk => long(mk).split(' ')[0];
   const first = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.${Math.floor(mk / 12)}`;
-  const day1  = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.`;
   const zero = v => Math.abs(v) < 0.005;
   const signed = v => zero(v) ? eur.format(0) : `${v < 0 ? '−' : '+'}${eur.format(Math.abs(v))}`;
-
-  const picker = `<div class="plan-month">
-      <button class="plan-step" onclick="planShift(-1)" ${P <= cur ? 'disabled' : ''} aria-label="Monat zurück">‹</button>
-      <b>${long(P)}</b>
-      <button class="plan-step" onclick="planShift(1)" aria-label="Monat vor">›</button>
-    </div>`;
-  const head = `<div class="plan-head"><h2>Monatsplan</h2>${picker}</div>`;
-  // Das Monatsblatt: alles zu diesem Monat auf einer A4-Seite
-  const print = `<button class="plan-print" onclick="openMonthSheet()" aria-label="Monatsblatt für ${long(P)} als A4 ansehen und drucken">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>A4-Blatt</button>`;
-
-  if (!hasIrr) return `<div class="plan">
-    ${head}
-    <p class="reserve-note">Keine quartalsweisen, halbjährlichen oder jährlichen Kosten — ohne die braucht es kein Rotierkonto.</p>
-    <div class="plan-tools">${print}</div>
-  </div>`;
-
   // Eine Zeile der Begründung
   const why = (label, val, cls, sub) => `<div class="plan-why${cls ? ' ' + cls : ''}">
       <span>${label}${sub ? `<small>${sub}</small>` : ''}</span>${val ? `<b>${val}</b>` : ''}</div>`;
@@ -4647,7 +4763,7 @@ function renderPlanPanel(plan) {
       + (balFor !== null && !zero(balFor) ? why('Liegt schon auf dem Rotierkonto', signed(-balFor)) : '');
     foot = `<span>Ab ${long(S)} jeden Monat</span><b>${eur.format(rate)}</b>`;
   } else {
-    rows = why('Monatsrate', signed(rate))
+    rows = why('Monatsrate', signed(rate), '', 'Rücklage für teurere Monate, keine Ausgabe')
       + (mv.items.length
           ? why(`Fällig im ${mon(P)}`, '', 'cap')
             + mv.viaPay.map(c => why(esc(c.name), signed(-c.amount), 'item')).join('')
@@ -4672,32 +4788,71 @@ function renderPlanPanel(plan) {
         </div>
         ${when ? `<div class="plan-when">${when}</div>` : ''}
       </div>`;
+  return `<div class="plan-card">
+      ${move}
+      <div class="plan-whys">${rows}</div>
+      <div class="plan-foot">${foot}</div>
+    </div>`;
+}
 
-  // Selten gebraucht, deshalb eingeklappt: der echte Kontostand und der Start
-  const more = `<details class="plan-more">
-    <summary>${balFor !== null
-      ? `Kontostand ${day1(P)}: ${eur.format(balFor)}`
-      : `Kontostand ${day1(P)} eintragen`}</summary>
-    <div class="rot-cfg">
-      <label>Kontostand am ${first(P)}
-        <input type="text" id="rot-bal" inputmode="decimal" placeholder="unbekannt"${balFor !== null ? ` value="${String(balFor).replace('.', ',')}"` : ''}>
-      </label>
-      <label>Rhythmus ab
-        <input type="month" id="rot-start" value="${ymOf(S)}">
-      </label>
+// Aufgeklappt, solange für den Monat noch nichts eingetragen ist; wer selbst
+// auf- oder zuklappt, behält das für die Sitzung.
+let balOpen = null;
+
+// Der Monatsplan: Kopf mit Monatswahl, die Karte, darunter die Kontostände
+function renderPlanPanel(plan) {
+  const { S, hasIrr } = plan;
+  const P    = planMk();
+  const cur  = nowMk();
+  const long = mk => new Date(Math.floor(mk / 12), mk % 12, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+  const day1 = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.`;
+
+  const picker = `<div class="plan-month">
+      <button class="plan-step" onclick="planShift(-1)" ${P <= cur ? 'disabled' : ''} aria-label="Monat zurück">‹</button>
+      <b>${long(P)}</b>
+      <button class="plan-step" onclick="planShift(1)" aria-label="Monat vor">›</button>
+    </div>`;
+  const head = `<div class="plan-head"><h2>Monatsplan</h2>${picker}</div>`;
+  // Das Monatsblatt: alles zu diesem Monat auf einer A4-Seite
+  const print = `<button class="plan-print" onclick="openMonthSheet()" aria-label="Monatsblatt für ${long(P)} als A4 ansehen und drucken">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>A4-Blatt</button>`;
+
+  // Kontostände zu Monatsbeginn; der des Rotierkontos fließt in die Überweisung ein
+  const st = balState(P);
+  const open = balOpen === null ? !st.known.length : balOpen;
+  const more = `<details class="plan-more" id="plan-bal"${open ? ' open' : ''}>
+    <summary id="bal-sum">${st.summary}</summary>
+    <div class="bal-list">
+      ${st.rows.map(r => `<label class="bal-row">
+          <span>${esc(r.name)}${r.id === ROT && hasIrr ? '<small>fließt in die Überweisung ein</small>' : ''}</span>
+          <input class="bal-in" data-id="${esc(r.id)}" type="text" inputmode="decimal" placeholder="–"${r.v !== null ? ` value="${String(r.v).replace('.', ',')}"` : ''}>
+        </label>`).join('')}
+      <div class="bal-row total"><span>Zusammen</span><b id="bal-total">${st.totalText}</b></div>
     </div>
-    <p class="reserve-note">Mit dem Kontostand rechnet die App ein, was aus den Vormonaten zu viel oder zu wenig auf dem Rotierkonto liegt.</p>
+    <div class="bal-tools">
+      <button type="button" class="bal-edit" onclick="openDepots()">Konten bearbeiten</button>
+      ${hasIrr ? `<label>Rhythmus ab <input type="month" id="rot-start" value="${ymOf(S)}"></label>` : ''}
+    </div>
   </details>`;
 
   return `<div class="plan">
     ${head}
-    <div class="plan-card">
-      ${move}
-      <div class="plan-whys">${rows}</div>
-      <div class="plan-foot">${foot}</div>
-    </div>
+    ${hasIrr ? planCardHtml(plan)
+      : '<p class="reserve-note">Keine quartalsweisen, halbjährlichen oder jährlichen Kosten — ohne die braucht es kein Rotierkonto.</p>'}
     <div class="plan-tools">${more}${print}</div>
   </div>`;
+}
+
+// Nach einem neuen Kontostand: nur die Karte und die Summen neu, die
+// Eingabefelder bleiben stehen (sonst geht beim Weitertippen der Fokus verloren)
+function planRefresh() {
+  const plan = rotPlan();
+  const card = document.querySelector('.plan .plan-card');
+  if (card && plan.hasIrr) card.outerHTML = planCardHtml(plan);
+  const st = balState(planMk());
+  const sum = $("bal-sum"), tot = $("bal-total");
+  if (sum) sum.textContent = st.summary;
+  if (tot) tot.textContent = st.totalText;
 }
 
 // ── Monatsblatt ────────────────────────────────────────────────────────────
@@ -4735,10 +4890,17 @@ function monthSheetHtml(P) {
   // Im Rhythmus zählt statt der unregelmäßigen Rechnungen die Monatsrate
   const running  = costs.filter(c => !(inRhythm && c.irr)).sort((a, b) => b.amount - a.amount);
   const runSum   = running.reduce((a, c) => a + c.amount, 0);
+  // Sparbeträge gehen wie Ausgaben vom Konto ab, sind aber nicht weg. Dasselbe
+  // gilt für die Rücklage aufs Rotierkonto: beides wird getrennt ausgewiesen.
+  const spent    = running.filter(c => !c.save);
+  const saved    = running.filter(c => c.save);
+  const savedSum = saved.reduce((a, c) => a + c.amount, 0);
+  const rateNow  = inRhythm ? plan.rate : 0;
   const s        = hhIncome() === 'shared' ? sharedSettle(P, baseAt(P)) : null;
   const has      = !!s && s.has;
   const paid     = paidByAccount(P);
-  const expAll   = s ? s.C : runSum + (inRhythm ? plan.rate : 0);
+  const expAll   = s ? s.C : runSum + rateNow;
+  const spentSum = expAll - savedSum - rateNow;
 
   // ── Überweisungen: jede mit den Posten, aus denen sich ihr Betrag ergibt
   const moves = [];
@@ -4749,20 +4911,21 @@ function monthSheetHtml(P) {
       const wageOwn = payTo(m) === m.id ? getInc(P, m.id) : 0;
       const sign = d > 0 ? 1 : -1;
       moves.push({ from: d > 0 ? JOINT : m.id, to: d > 0 ? m.id : JOINT, amount: Math.abs(d),
-        why: [['steht zu', s.owed[i] * sign],
+        // Wer einzahlt, behält seinen Anteil vom eigenen Lohn — das ist kein Minus für ihn
+        why: [[d > 0 ? 'steht zu' : `behält ${m.name}`, s.owed[i] * sign],
               ...(paid[m.id] ? [['selbst gezahlt', paid[m.id] * sign]] : []),
               ...(wageOwn ? [['eigener Lohn', -wageOwn * sign]] : [])]
           .sort((a, b) => b[1] - a[1]) });
     });
     if (s.toHh > 0.005)
-      moves.push({ from: JOINT, to: HH, amount: s.toHh, why: [['fester Betrag', s.toHh]] });
+      moves.push({ from: JOINT, to: HH, amount: s.toHh, why: [['Keine Ausgabe: steht dem Haushalt frei zur Verfügung', null]] });
   }
   const notes = [];
   if (mv) {
     const sign = mv.action < 0 ? -1 : 1;
     const why = mv.before
       ? [['Startpolster', plan.cushion * sign], ...(mv.balFor ? [['liegt schon drauf', -mv.balFor * sign]] : [])]
-      : [['Monatsrate', plan.rate * sign],
+      : [['Rücklage', plan.rate * sign],
          ...mv.viaPay.map(c => [c.name, -c.amount * sign]),
          ...(mv.balFor !== null && !zero(mv.corr) ? [['Ausgleich Soll-Stand', mv.corr * sign]] : [])];
     if (zero(mv.action)) notes.push('Rotierkonto: in diesem Monat ist nichts zu überweisen.');
@@ -4784,7 +4947,9 @@ function monthSheetHtml(P) {
         <i class="ps-down"></i><span></span>
         <i class="ps-dot t-${t.tone}"></i><span>${esc(t.name)}</span>
       </div>
-      <div class="ps-why">${v.why.map(([l, x], i) => `<div><span>${esc(l)}</span><em>${x < 0 ? '−' : i ? '+' : ''}${money(Math.abs(x))}</em></div>`).join('')}${v.tag ? `<div><span>${esc(v.tag)}</span></div>` : ''}</div>
+      <div class="ps-why">${v.why.map(([l, x], i) => x === null
+        ? `<div class="txt"><span>${esc(l)}</span></div>`
+        : `<div><span>${esc(l)}</span><em>${x < 0 ? '−' : i ? '+' : ''}${money(Math.abs(x))}</em></div>`).join('')}${v.tag ? `<div><span>${esc(v.tag)}</span></div>` : ''}</div>
     </div>`; };
   const secMoves = `<section class="ps-sec">
       <header><h2>Überweisungen am Monatsanfang</h2>${moves.length ? `<em class="ps-count">${moves.length}</em>` : ''}</header>
@@ -4796,10 +4961,12 @@ function monthSheetHtml(P) {
   let rowTop;
   if (has) {
     const spar  = acct(SPAR).name;
-    const parts = [{ tone: 'coral', label: 'Ausgaben', v: s.C },
+    const parts = [{ tone: 'coral', label: 'Ausgaben', v: spentSum },
+      ...(savedSum > 0.005 ? [{ tone: 'teal', label: 'Sparbeträge', v: savedSum }] : []),
+      ...(rateNow > 0.005 ? [{ tone: 'orange', label: 'Rücklage Rotierkonto', v: rateNow }] : []),
       ...M.map((m, i) => ({ tone: acct(m.id).tone, label: m.name, v: s.owed[i] - s.prevs[i] })),
-      ...(s.toHh > 0.005 ? [{ tone: 'purple', label: hhHhName(), v: s.toHh }] : []),
-      ...(s.rest > 0.005 ? [{ tone: 'lime', label: spar, v: s.rest }] : [])]
+      ...(s.toHh > 0.005 ? [{ tone: 'purple', label: 'Haushalt verfügbar', v: s.toHh }] : []),
+      ...(s.rest > 0.005 ? [{ tone: 'lime', label: 'Überschuss', v: s.rest }] : [])]
       .filter(p => p.v > 0.005);
     const other = getInc(P, 'other');
     // Die Farbe sagt, wo es landet; ausgeschrieben nur, was nicht aufs Gehaltskonto geht
@@ -4808,10 +4975,10 @@ function monthSheetHtml(P) {
       ...(other ? [{ label: 'Sonstige Einnahmen', v: other, to: JOINT, tag: '' }] : [])].filter(x => x.v);
     const hero = s.rest >= -0.005
       ? `<section class="ps-hero">
-          <header><span>${hhHasSpar() ? `Aufs ${esc(spar)}` : esc(spar)}</span><i class="ps-box"></i></header>
+          <header><span>Aktueller Überschuss nach allen Ausgaben</span><i class="ps-box"></i></header>
           <b>${money(s.rest)}</b>
           <div class="ps-meter"><i style="width:${Math.min(100, Math.max(2, s.rest / s.T * 100)).toFixed(1)}%"></i></div>
-          <p>${share(s.rest, s.T)} vom Einkommen bleiben übrig.${hhHasSpar() ? ` Am Monatsende vom ${esc(joint)} aufs ${esc(spar)}.` : ''}</p>
+          <p>${share(s.rest, s.T)} vom Einkommen.${hhHasSpar() ? ` Geht am Monatsende vom ${esc(joint)} aufs ${esc(spar)}.` : ''}${savedSum > 0.005 ? ` Dazu kommen ${money(savedSum)} Sparbeträge.` : ''}</p>
         </section>`
       : `<section class="ps-hero short">
           <header><span>Es fehlen</span></header>
@@ -4839,7 +5006,7 @@ function monthSheetHtml(P) {
   const CATTONE = ['lime', 'blue', 'purple', 'orange', 'pink', 'cyan'];
   const catOf = c => { const sub = subs.find(x => x.id === c.id); return sub ? (sub.cat || 'Sonstiges') : 'Einmalig'; };
   const byCat = {};
-  running.forEach(c => { const k = catOf(c); byCat[k] = (byCat[k] || 0) + c.amount; });
+  spent.forEach(c => { const k = catOf(c); byCat[k] = (byCat[k] || 0) + c.amount; });
   let cats = Object.entries(byCat).map(([name, v]) => ({ name, v })).sort((a, b) => b.v - a.v);
   if (cats.length > CATTONE.length) {
     const rest = cats.slice(CATTONE.length - 1);
@@ -4849,26 +5016,45 @@ function monthSheetHtml(P) {
   const toneOfCat = name => (cats.find(c => c.name === name) || cats.find(c => c.rest && c.rest.includes(name)) || { tone: 'gray' }).tone;
   // Ring: Umfang 100, jedes Stück ein Bogen mit kleiner Lücke
   let at = 0;
-  const arcs = runSum > 0 ? cats.map(c => {
-    const len = c.v / runSum * 100, gap = cats.length > 1 ? 1.2 : 0;
+  const ringSum = spent.reduce((a, c) => a + c.amount, 0);
+  const arcs = ringSum > 0 ? cats.map(c => {
+    const len = c.v / ringSum * 100, gap = cats.length > 1 ? 1.2 : 0;
     const arc = `<circle class="t-${c.tone}" cx="21" cy="21" r="15.915" stroke-dasharray="${Math.max(len - gap, .4).toFixed(2)} ${(100 - Math.max(len - gap, .4)).toFixed(2)}" stroke-dashoffset="${(25 - at).toFixed(2)}"/>`;
     at += len;
     return arc;
   }).join('') : '';
   // Ab 21 Posten läuft die Liste dreispaltig über die ganze Breite
-  const wide = running.length > 20;
+  const wide = spent.length > 20;
   const cardCosts = `<section class="ps-card ps-flow">
-      <header><h2>Kosten im ${mon(P)}</h2>${inRhythm
-        ? `<span class="ps-eq">Laufende Kosten <b>${money(runSum)}</b> + Monatsrate Rotierkonto <b>${money(plan.rate)}</b> =</span>` : ''}<b>${money(expAll)}</b></header>
-      ${running.length ? `<div class="ps-costs${wide ? ' wide' : ''}">
+      <header><h2>Ausgaben im ${mon(P)}</h2><b>${money(spentSum)}</b></header>
+      ${spent.length ? `<div class="ps-costs${wide ? ' wide' : ''}">
         <div class="ps-ring">
           <svg viewBox="0 0 42 42" aria-hidden="true"><circle class="track" cx="21" cy="21" r="15.915"/>${arcs}</svg>
-          <div><b>${running.length}</b><small>Posten</small></div>
+          <div><b>${spent.length}</b><small>Posten</small></div>
         </div>
         <div class="ps-legend one cats">${cats.map(c => `<div>${dot(c.tone)}<span>${esc(c.name)}</span><b>${money(c.v)}</b></div>`).join('')}</div>
-        <div class="ps-list">${running.map(c => `<div>${dot(toneOfCat(catOf(c)))}<span>${esc(c.name)}${c.payer && c.payer !== JOINT ? `<span class="ps-tag t-${acct(c.payer).tone}">${esc(acct(c.payer).name)}</span>` : ''}</span><b>${money(c.amount)}</b></div>`).join('')}</div>
-      </div>` : '<p class="ps-note">Keine laufenden Kosten in diesem Monat.</p>'}
+        <div class="ps-list">${spent.map(c => `<div>${dot(toneOfCat(catOf(c)))}<span>${esc(c.name)}${c.payer && c.payer !== JOINT ? `<span class="ps-tag t-${acct(c.payer).tone}">${esc(acct(c.payer).name)}</span>` : ''}</span><b>${money(c.amount)}</b></div>`).join('')}</div>
+      </div>` : '<p class="ps-note">Keine Ausgaben in diesem Monat.</p>'}
+      ${saved.length ? `<div class="ps-saved"><span>${dot('teal')}Sparbeträge, keine Ausgabe</span>${saved.map(c => `<span class="ps-tag t-teal">${esc(c.name)} ${money(c.amount)}</span>`).join('')}<b>${money(savedSum)}</b></div>` : ''}
     </section>`;
+
+  // ── Kontostände zu Monatsbeginn, mit der Veränderung zum Vormonat
+  const bal = balState(P);
+  let cardBal = '';
+  if (bal.known.length) {
+    const OWN = ['cyan', 'pink', 'purple', 'blue', 'amber', 'teal'];
+    let n = 0;
+    cardBal = `<section class="ps-card">
+        <header><h2>Kontostände am ${first(P)}</h2><b>${money(bal.total)}</b></header>
+        <div class="ps-legend one bal">${bal.rows.map(r => {
+          const tone = r.id === ROT ? 'orange' : r.id === SPAR ? 'lime' : OWN[n++ % OWN.length];
+          const before = balAt(P - 1, r.id);
+          const d = r.v !== null && before !== null ? r.v - before : null;
+          return `<div>${dot(tone)}<span>${esc(r.name)}</span>${d !== null && !zero(d)
+            ? `<em class="t-${d > 0 ? 'lime' : 'coral'}">${d > 0 ? '+' : '−'}${money(Math.abs(d))}</em>` : ''}<b>${r.v !== null ? money(r.v) : '–'}</b></div>`;
+        }).join('')}</div>
+      </section>`;
+  }
 
   // ── Rotierkonto: was die nächsten zwölf Monate fällig wird
   let cardRot = '';
@@ -4888,7 +5074,8 @@ function monthSheetHtml(P) {
          <div><span>Fällig im ${mon(P)}</span><b>${money(mv.items.reduce((a, c) => a + c.amount, 0))}</b></div>
          <div><span>Soll-Stand Ende ${mon(P)}</span><b>${money(mv.end)}</b></div>`;
     cardRot = `<section class="ps-card">
-        <header><h2>Rotierkonto</h2><span class="ps-tag t-orange">Rate ${money(plan.rate)} im Monat</span></header>
+        <header><h2>Rotierkonto</h2><span class="ps-tag t-orange">Rücklage ${money(plan.rate)} im Monat</span></header>
+        <p class="ps-hint">Die Rücklage ist keine Ausgabe. Sie wird beiseitegelegt, damit Monate mit hohen Rechnungen nicht teurer werden als andere.</p>
         <div class="ps-rot">
           <div class="ps-bars"><u style="bottom:calc(${(4.4 + plan.rate / top * 12.2).toFixed(2)} * var(--mm))"></u>${bars}</div>
           <div class="ps-facts">
@@ -4908,7 +5095,7 @@ function monthSheetHtml(P) {
     ${rowTop}
     ${secMoves}
     ${cardCosts}
-    ${cardRot}
+    ${cardRot && cardBal ? `<div class="ps-grid bottom">${cardRot}${cardBal}</div>` : cardRot + cardBal}
   </div>`;
 }
 
@@ -5001,6 +5188,7 @@ function printMonthSheet() {
 }
 
 async function planShift(n) {
+  balOpen = null;
   rotCfg.plan = ymOf(Math.max(nowMk(), planMk() + n));
   rotCfg.planSetAt = nowIso();
   await persistRotCfg();
@@ -5332,20 +5520,18 @@ function renderForecast() {
     renderForecast();
   });
 
-  // Der Kontostand gilt für den Planungsmonat, für den er eingetragen wurde
-  const rb = $("rot-bal");
-  if (rb) {
-    const commit = async () => {
-      const raw = rb.value.trim();
-      rotCfg.balance = raw === "" ? null : (parseFloat(raw.replace(/\./g, '').replace(',', '.')) || 0);
-      rotCfg.balanceMonth = raw === "" ? "" : ymOf(planMk());
-      rotCfg.balanceAt    = raw === "" ? "" : nowIso();
-      await persistRotCfg();
-      renderForecast();
-    };
-    rb.addEventListener('change', commit);
-    rb.addEventListener('keydown', e => { if (e.key === 'Enter') rb.blur(); });
-  }
+  // Kontostände gelten für den Planungsmonat, für den sie eingetragen werden
+  host.querySelectorAll('.bal-in').forEach(inp => {
+    inp.addEventListener('change', async () => {
+      const raw = inp.value.trim();
+      const v = raw === "" ? null : parseAmount(raw);
+      await setBal(planMk(), inp.dataset.id, v === null || isNaN(v) ? null : v);
+      planRefresh();
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
+  });
+  const det = $("plan-bal");
+  if (det) det.addEventListener('toggle', () => { balOpen = det.open; });
 }
 
 // A planned cell in the forecast opens the transaction it is paid with, or
@@ -6579,6 +6765,8 @@ function openSheet(id) {
   draft.cat   = s ? s.cat   : "Sonstiges";
   $("f-cycle").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.c === draft.cycle));
   draft.payer = s ? (s.payer || "") : "";
+  draft.save  = !!(s && s.save);
+  paintKind('f', draft.save);
   splitDraft.f = s && s.split ? { ...s.split } : null;
   addingCat = false;
   buildCats();
@@ -6686,6 +6874,7 @@ async function save() {
     note:   $("f-note").value.trim(),
     payer:  draft.payer || null,
     split:  splitValue('f'),
+    save:   draft.save ? true : null,
     // Only an existing cost can carry a deactivation date — the field is hidden for new ones.
     deactivatedFrom: (editing && deactEl && deactEl.value) ? deactEl.value : null,
   };
