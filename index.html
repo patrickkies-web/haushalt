@@ -927,69 +927,82 @@
 
     .plan { margin-bottom: 30px; }
     .plan-head {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 14px; flex-wrap: wrap; margin: 0 2px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin: 0 2px 12px;
     }
     .plan-head h2 { font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
-    .plan-head .hint { display: block; margin-top: 3px; font-size: 11.5px; color: var(--faint); }
     .plan-month { display: flex; align-items: center; gap: 4px; }
-    .plan-month > span { display: flex; flex-direction: column; align-items: center; min-width: 128px; line-height: 1.15; }
-    .plan-month-l { font-size: 9.5px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
-    .plan-month b { font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .plan-month b { font-size: 14px; font-weight: 500; white-space: nowrap; min-width: 122px; text-align: center; }
     .plan-step {
       width: 32px; height: 32px; border-radius: 9px; cursor: pointer;
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
       font-family: inherit; font-size: 18px; line-height: 1; display: grid; place-items: center;
     }
     .plan-step:disabled { opacity: .3; cursor: default; }
-    .plan-rows {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-      padding: 4px 14px; margin-bottom: 10px;
-    }
-    .plan-row {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-      padding: 9px 0; font-size: 13.5px; border-bottom: 1px solid var(--line-soft);
-    }
-    .plan-row:last-child { border-bottom: none; }
-    .plan-row b { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .plan-row.total { font-weight: 500; }
-    .plan-row.total b { color: var(--accent); }
-    .plan-items { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 0 10px; margin-top: -3px; }
-    .plan-items span {
-      font-size: 11px; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 3px 7px;
-      font-variant-numeric: tabular-nums;
-    }
-    .plan-items span b { font-weight: 500; color: var(--ink); }
-    table.fc thead th.plan-col { color: var(--accent); box-shadow: inset 0 2px 0 var(--accent); }
 
-    .rot-action {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 0 0 10px;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--surface);
+    /* Die eine Überweisung des Monats: Betrag, darunter von wo nach wo */
+    .plan-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); margin-bottom: 8px;
     }
-    .rot-action-lbl {
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--text-2);
+    .plan-move { padding: 20px 16px 18px; }
+    .plan-amt {
+      font-size: 38px; font-weight: 500; letter-spacing: -.03em; line-height: 1;
+      font-variant-numeric: tabular-nums; color: var(--ink);
     }
-    .rot-action-val {
-      font-family: inherit;
-      font-variant-numeric: tabular-nums;
-      font-size: 22px;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
+    .plan-move.none .plan-amt { font-size: 20px; letter-spacing: -.015em; line-height: 1.2; }
+    .plan-route {
+      display: flex; align-items: center; gap: 12px; margin-top: 16px;
+      font-size: 15px; color: var(--accent);
     }
-    .rot-action-val.pos { color: var(--accent); }
-    .rot-action-val.neg { color: var(--danger); }
-    .rot-action-hint { font-size: 12px; color: var(--text-2); }
+    .plan-move.back .plan-route { color: var(--danger); }
+    .plan-from { color: var(--muted); }
+    .plan-to   { color: var(--ink); font-weight: 500; }
+    .plan-arrow { flex: 1; min-width: 32px; height: 12px; position: relative; }
+    .plan-arrow::before {
+      content: ""; position: absolute; left: 0; right: 1px; top: 50%;
+      height: 2px; margin-top: -1px; background: currentColor; border-radius: 1px;
+    }
+    .plan-arrow::after {
+      content: ""; position: absolute; right: 0; top: 50%;
+      width: 9px; height: 9px; margin-top: -5.5px;
+      border-top: 2px solid currentColor; border-right: 2px solid currentColor;
+      transform: rotate(45deg); border-radius: 1px;
+    }
+    .plan-when { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+
+    .plan-whys { border-top: 1px solid var(--line-soft); padding: 8px 16px; }
+    .plan-why {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 6px 0; font-size: 13.5px;
+    }
+    .plan-why b { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .plan-why small { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: var(--faint); }
+    .plan-why.cap   { padding: 8px 0 1px; font-size: 12px; color: var(--muted); }
+    .plan-why.quiet { color: var(--muted); }
+    .plan-why.item  { padding-left: 10px; }
+    .plan-why.aside b { font-weight: 400; color: var(--muted); }
+    .plan-foot {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      border-top: 1px solid var(--line-soft); padding: 11px 16px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .plan-foot b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+
+    .plan-more summary {
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      padding: 8px 2px; font-size: 12.5px; color: var(--muted); list-style: none;
+    }
+    .plan-more summary::-webkit-details-marker { display: none; }
+    .plan-more summary::after {
+      content: ""; width: 6px; height: 6px; margin-top: -3px;
+      border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg); transition: transform .15s ease;
+    }
+    .plan-more[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+    .plan-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .plan-more .rot-cfg { margin-top: 8px; }
+    table.fc thead th.plan-col { color: var(--accent); box-shadow: inset 0 2px 0 var(--accent); }
 
     #sync-btn.sync-ok  { color: var(--accent); border-color: var(--accent); }
     #sync-btn.sync-err { color: var(--danger); border-color: var(--danger); }
@@ -4322,85 +4335,107 @@ function rotPlan() {
   return { S, rate, cushion, soll, hasIrr: rate > 0.005 };
 }
 
-// Die Anweisung für den Planungsmonat, in Worten und einer Zahl
+// Die Anweisung für den Planungsmonat: ein Betrag, eine Richtung, darunter
+// die Gründe. Plus heißt aufs Rotierkonto, Minus kommt von dort zurück.
 function renderPlanPanel(plan) {
   const { S, rate, cushion, soll, hasIrr } = plan;
   const P    = planMk();
   const cur  = nowMk();
   const long = mk => new Date(Math.floor(mk / 12), mk % 12, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+  const mon  = mk => long(mk).split(' ')[0];
   const first = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.${Math.floor(mk / 12)}`;
-  const signed = v => `${v < -0.005 ? '−' : '+'}${eur.format(Math.abs(v) < 0.005 ? 0 : Math.abs(v))}`;
+  const zero = v => Math.abs(v) < 0.005;
+  const signed = v => zero(v) ? eur.format(0) : `${v < 0 ? '−' : '+'}${eur.format(Math.abs(v))}`;
   const balFor = rotCfg.balanceMonth === ymOf(P) && typeof rotCfg.balance === 'number' ? rotCfg.balance : null;
 
   const picker = `<div class="plan-month">
       <button class="plan-step" onclick="planShift(-1)" ${P <= cur ? 'disabled' : ''} aria-label="Monat zurück">‹</button>
-      <span><span class="plan-month-l">Planung für</span><b>${long(P)}</b></span>
+      <b>${long(P)}</b>
       <button class="plan-step" onclick="planShift(1)" aria-label="Monat vor">›</button>
     </div>`;
+  const head = `<div class="plan-head"><h2>Monatsplan</h2>${picker}</div>`;
 
   if (!hasIrr) return `<div class="plan">
-    <div class="plan-head"><div><h2>Monatsplan</h2></div>${picker}</div>
+    ${head}
     <p class="reserve-note">Keine quartalsweisen, halbjährlichen oder jährlichen Kosten — ohne die braucht es kein Rotierkonto.</p>
   </div>`;
 
-  const cfg = `<div class="rot-cfg">
-    <label>Rhythmus ab
-      <input type="month" id="rot-start" value="${ymOf(S)}">
-    </label>
-    <label>Kontostand am ${first(P)}
-      <input type="text" id="rot-bal" inputmode="decimal" placeholder="unbekannt"${balFor !== null ? ` value="${String(balFor).replace('.', ',')}"` : ''}>
-    </label>
-  </div>`;
+  // Eine Zeile der Begründung
+  const why = (label, val, cls, sub) => `<div class="plan-why${cls ? ' ' + cls : ''}">
+      <span>${label}${sub ? `<small>${sub}</small>` : ''}</span>${val ? `<b>${val}</b>` : ''}</div>`;
 
-  let rows, action, actLbl, actHint, note;
+  let action, rows, foot, when = '';
   if (P < S) {
     // Vor dem Start: das Polster aufbauen
-    rows = `<div class="plan-row total"><span>Soll am ${first(S)} · Startpolster</span><b>${eur.format(cushion)}</b></div>
-      <div class="plan-row"><span>Rate ab ${long(S)}</span><b>${eur.format(rate)} / Monat</b></div>`;
-    action  = cushion - (balFor ?? 0);
-    actLbl  = `Bis ${first(S)}`;
-    actHint = action < -0.005 ? 'vom Rotierkonto aufs Gehaltskonto' : 'aufs Rotierkonto';
-    note = cushion > 0.005
-      ? `Der Rhythmus beginnt im <b>${long(S)}</b>. Bis dahin müssen <b>${eur.format(cushion)}</b> auf dem Rotierkonto liegen: damit ist jede Rechnung der nächsten ${ROT_H} Monate gedeckt, ohne dass das Konto ins Minus rutscht. Ab ${long(S)} geht jeden Monat die Rate drauf, fällige Rechnungen gehen davon ab.`
-      : `Der Rhythmus beginnt im <b>${long(S)}</b>. Ein Startpolster brauchst du nicht — die Rate reicht, um jede Rechnung zu decken.`;
+    action = cushion - (balFor ?? 0);
+    when = `bis ${first(S)}`;
+    rows = (cushion > 0.005
+        ? why('Startpolster', signed(cushion), '', `deckt jede Rechnung der nächsten ${ROT_H} Monate`)
+        : why('Kein Startpolster nötig', '', 'quiet', 'die Monatsrate reicht für jede Rechnung'))
+      + (balFor !== null && !zero(balFor) ? why('Liegt schon auf dem Rotierkonto', signed(-balFor)) : '');
+    foot = `<span>Ab ${long(S)} jeden Monat</span><b>${eur.format(rate)}</b>`;
   } else {
     const items = irrItemsAt(P);
-    const due   = items.reduce((a, c) => a + c.amount, 0);
-    const start = soll(P - 1), end = soll(P);
-    const list  = items.length
-      ? `<div class="plan-items">${items.map(c => `<span>${esc(c.name)} <b>${eur.format(c.amount)}</b></span>`).join('')}</div>` : '';
-    rows = `<div class="plan-row"><span>Soll am ${first(P)}</span><b>${eur.format(start)}</b></div>
-      <div class="plan-row"><span>↑ Rate</span><b>+${eur.format(rate)}</b></div>
-      <div class="plan-row"><span>↓ Fällig im ${long(P).split(' ')[0]}</span><b>${due > 0.005 ? '−' + eur.format(due) : '–'}</b></div>${list}
-      <div class="plan-row total"><span>Soll am Ende ${long(P).split(' ')[0]}</span><b>${eur.format(Math.abs(end) < 0.005 ? 0 : end)}</b></div>`;
-    actLbl = `Überweisung im ${long(P).split(' ')[0]}`;
     // Was direkt vom Rotierkonto abgebucht wird, muss nicht erst aufs
     // Gehaltskonto geholt werden; der Rest schon.
-    const fromRot = items.filter(c => c.payer === ROT).reduce((a, c) => a + c.amount, 0);
-    const direct  = fromRot > 0.005 ? ` Davon gehen <b>${eur.format(fromRot)}</b> direkt vom Rotierkonto ab.` : '';
-    if (balFor !== null) {
-      action = end - balFor;
-      note = `Auf dem Rotierkonto liegen <b>${eur.format(balFor)}</b>. Damit es Ende ${long(P).split(' ')[0]} bei <b>${eur.format(end)}</b> steht, ist das die eine Überweisung — Abweichungen aus den Vormonaten sind darin schon ausgeglichen.${direct}`;
-    } else {
-      action = rate - (due - fromRot);
-      note = `Rate minus das, was im ${long(P).split(' ')[0]} vom Gehaltskonto fällig ist.${direct} Trag den Kontostand am ${first(P)} ein, dann rechnet die App mit ein, was aus den Vormonaten zu viel oder zu wenig drauf liegt.`;
-    }
-    actHint = action < -0.005 ? 'vom Rotierkonto aufs Gehaltskonto' : 'aufs Rotierkonto';
+    const viaRot = items.filter(c => c.payer === ROT);
+    const viaPay = items.filter(c => c.payer !== ROT);
+    const duePay = viaPay.reduce((a, c) => a + c.amount, 0);
+    const start  = soll(P - 1), end = soll(P);
+    // Mit eingetragenem Kontostand gleicht dieselbe Überweisung aus, was aus
+    // den Vormonaten zu viel oder zu wenig drauf liegt.
+    const corr = balFor !== null ? start - balFor : 0;
+    action = rate - duePay + corr;
+    rows = why('Monatsrate', signed(rate))
+      + (items.length
+          ? why(`Fällig im ${mon(P)}`, '', 'cap')
+            + viaPay.map(c => why(esc(c.name), signed(-c.amount), 'item')).join('')
+            + viaRot.map(c => why(esc(c.name), eur.format(c.amount), 'item aside', 'geht direkt vom Rotierkonto ab')).join('')
+          : why(`Im ${mon(P)} wird nichts fällig`, '', 'quiet'))
+      + (balFor === null ? ''
+          : zero(corr) ? why(`Kontostand am ${first(P)} passt zum Soll`, '', 'quiet')
+          : why('Ausgleich zum Soll-Stand', signed(corr), '',
+              `Soll am ${first(P)} ${eur.format(start)}, auf dem Konto ${eur.format(balFor)}`));
+    foot = `<span>Rotierkonto Ende ${mon(P)}</span><b>${eur.format(zero(end) ? 0 : end)}</b>`;
   }
 
+  const back = action < -0.005;
+  const from = back ? 'Rotierkonto' : esc(hhJointName());
+  const to   = back ? esc(hhJointName()) : 'Rotierkonto';
+  const move = zero(action)
+    ? `<div class="plan-move none"><div class="plan-amt">Nichts zu überweisen</div></div>`
+    : `<div class="plan-move${back ? ' back' : ''}">
+        <div class="plan-amt">${eur.format(Math.abs(action))}</div>
+        <div class="plan-route" role="img" aria-label="Vom ${from} aufs ${to}">
+          <span class="plan-from">${from}</span><i class="plan-arrow"></i><span class="plan-to">${to}</span>
+        </div>
+        ${when ? `<div class="plan-when">${when}</div>` : ''}
+      </div>`;
+
+  // Selten gebraucht, deshalb eingeklappt: der echte Kontostand und der Start
+  const more = `<details class="plan-more">
+    <summary>${balFor !== null
+      ? `Kontostand am ${first(P)}: ${eur.format(balFor)}`
+      : `Kontostand am ${first(P)} eintragen`}</summary>
+    <div class="rot-cfg">
+      <label>Kontostand am ${first(P)}
+        <input type="text" id="rot-bal" inputmode="decimal" placeholder="unbekannt"${balFor !== null ? ` value="${String(balFor).replace('.', ',')}"` : ''}>
+      </label>
+      <label>Rhythmus ab
+        <input type="month" id="rot-start" value="${ymOf(S)}">
+      </label>
+    </div>
+    <p class="reserve-note">Mit dem Kontostand rechnet die App ein, was aus den Vormonaten zu viel oder zu wenig auf dem Rotierkonto liegt.</p>
+  </details>`;
+
   return `<div class="plan">
-    <div class="plan-head">
-      <div><h2>Monatsplan</h2><span class="hint">Rhythmus ab ${long(S)} · Rate ${eur.format(rate)} / Monat</span></div>
-      ${picker}
+    ${head}
+    <div class="plan-card">
+      ${move}
+      <div class="plan-whys">${rows}</div>
+      <div class="plan-foot">${foot}</div>
     </div>
-    <div class="plan-rows">${rows}</div>
-    <div class="rot-action">
-      <span class="rot-action-lbl">${actLbl}</span>
-      <span class="rot-action-val ${action < -0.005 ? 'neg' : 'pos'}">${signed(action)}</span>
-      <span class="rot-action-hint">${actHint}</span>
-    </div>
-    <p class="reserve-note">${note}</p>
-    ${cfg}
+    ${more}
   </div>`;
 }
 
