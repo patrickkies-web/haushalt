@@ -976,6 +976,8 @@
       transform: rotate(45deg); border-radius: 1px;
     }
     .plan-when { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    .plan-do   { margin-bottom: 10px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .plan-why.left { margin-top: 4px; padding-top: 9px; border-top: 1px solid var(--line-soft); }
 
     .plan-whys { border-top: 1px solid var(--line-soft); padding: 8px 16px; }
     .plan-why {
@@ -5255,6 +5257,9 @@ function planCardHtml(plan) {
   const long = mk => new Date(Math.floor(mk / 12), mk % 12, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
   const mon  = mk => long(mk).split(' ')[0];
   const first = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.${Math.floor(mk / 12)}`;
+  // Der Ablauf, von dem die Karte ausgeht: Am 1. kommt das Gehalt und wird
+  // verteilt, ab dem 2. gehen die Abbuchungen des Monats ab.
+  const day  = (d, mk) => `${d}.${String(mk % 12 + 1).padStart(2, '0')}.`;
   const zero = v => Math.abs(v) < 0.005;
   const signed = v => zero(v) ? eur.format(0) : `${v < 0 ? '−' : '+'}${eur.format(Math.abs(v))}`;
   // Eine Zeile der Begründung
@@ -5263,7 +5268,7 @@ function planCardHtml(plan) {
 
   const mv = rotMove(plan, P);
   const { balFor, action } = mv;
-  let rows, foot, after, when = '';
+  let rows, foot, after, when = '', todo = '';
   if (mv.before) {
     when = `bis ${first(S)}`;
     rows = (cushion > 0.005
@@ -5273,7 +5278,9 @@ function planCardHtml(plan) {
     foot  = `<span>Muss am ${first(S)} drauf sein</span><b>${eur.format(cushion)}</b>`;
     after = why(`Ab ${long(S)} kommt jeden Monat dazu`, eur.format(rate), 'quiet');
   } else {
-    when = `Anfang ${mon(P)}`;
+    todo = zero(action) ? `Am ${day('01', P)} nach dem Gehalt`
+      : action < 0 ? `Am ${day('01', P)} vom Rotierkonto runterziehen`
+      : `Am ${day('01', P)} aufs Rotierkonto laden`;
     rows = why('Rücklage', signed(rate), '', 'für teurere Monate, keine Ausgabe')
       + (mv.viaPay.length
           ? why('Fällig, aber woanders abgebucht', '', 'cap')
@@ -5285,10 +5292,11 @@ function planCardHtml(plan) {
           : zero(mv.corr) ? why('Stand vor der Überweisung passt zum Soll', '', 'quiet')
           : why('Ausgleich zum Soll-Stand', signed(mv.corr), '',
               `Soll am ${first(P)} ${eur.format(mv.start)}, auf dem Konto ${eur.format(balFor)}`));
-    foot  = `<span>Muss Anfang ${mon(P)} drauf sein</span><b>${eur.format(zero(mv.need) ? 0 : mv.need)}</b>`;
+    foot  = `<span>Muss am ${day('02', P)} drauf sein</span><b>${eur.format(zero(mv.need) ? 0 : mv.need)}</b>`;
     after = mv.viaRot.length
-      ? why(`Wird im ${mon(P)} davon abgebucht`, '', 'cap')
+      ? why(`Wird ab dem ${day('02', P)} davon abgebucht`, '', 'cap')
         + mv.viaRot.map(c => why(esc(c.name), eur.format(c.amount), 'item')).join('')
+        + why('Bleibt danach als Rücklage drauf', eur.format(zero(mv.end) ? 0 : mv.end), 'left')
       : why(`Im ${mon(P)} wird nichts davon abgebucht`, '', 'quiet');
   }
 
@@ -5296,8 +5304,9 @@ function planCardHtml(plan) {
   const from = back ? 'Rotierkonto' : esc(hhJointName());
   const to   = back ? esc(hhJointName()) : 'Rotierkonto';
   const move = zero(action)
-    ? `<div class="plan-move none"><div class="plan-amt">Nichts zu überweisen</div></div>`
+    ? `<div class="plan-move none">${todo ? `<div class="plan-do">${todo}</div>` : ''}<div class="plan-amt">Nichts zu überweisen</div></div>`
     : `<div class="plan-move${back ? ' back' : ''}">
+        ${todo ? `<div class="plan-do">${todo}</div>` : ''}
         <div class="plan-amt">${eur.format(Math.abs(action))}</div>
         <div class="plan-route" role="img" aria-label="Vom ${from} aufs ${to}">
           <span class="plan-from">${from}</span><i class="plan-arrow"></i><span class="plan-to">${to}</span>
@@ -5611,9 +5620,9 @@ function monthSheetHtml(P) {
     const facts = mv.before
       ? `<div><span>Startpolster bis ${first(plan.S)}</span><b>${money(plan.cushion)}</b></div>
          <div><span>Danach jeden Monat</span><b>${money(plan.rate)}</b></div>`
-      : `<div class="key"><span>Muss Anfang ${mon(P)} drauf sein</span><b>${money(mv.need)}</b></div>
-         <div><span>Wird im ${mon(P)} davon abgebucht</span><b>${money(mv.dueRot)}</b></div>
-         <div><span>Bleibt Ende ${mon(P)}</span><b>${money(mv.end)}</b></div>`;
+      : `<div class="key"><span>Muss am 02.${first(P).slice(3, 6)} drauf sein</span><b>${money(mv.need)}</b></div>
+         <div><span>Wird ab dem 02.${first(P).slice(3, 6)} abgebucht</span><b>${money(mv.dueRot)}</b></div>
+         <div><span>Bleibt danach drauf</span><b>${money(mv.end)}</b></div>`;
     cardRot = `<section class="ps-card">
         <header><h2>Rotierkonto</h2><span class="ps-tag t-orange">Rücklage ${money(plan.rate)} im Monat</span></header>
         <p class="ps-hint">Die Rücklage ist keine Ausgabe. Sie wird beiseitegelegt, damit Monate mit hohen Rechnungen nicht teurer werden als andere.</p>
@@ -7633,6 +7642,19 @@ function renderHome() {
     ? `<b>${eur0.format(monthly)}</b> im Monat, ${subs.length} ${subs.length === 1 ? 'Abo' : 'Abos'}`
     : 'Abos, Rhythmus, Umsätze und Auswertung';
 
+  // Was am 1. zwischen Gehaltskonto und Rotierkonto zu bewegen ist
+  let rot = '';
+  try {
+    const plan = smoothOn() ? rotPlan() : null;
+    const mv = plan && plan.hasIrr ? rotMove(plan, planMk()) : null;
+    if (mv && !mv.before) {
+      const m = new Date(Math.floor(planMk() / 12), planMk() % 12, 1).toLocaleDateString('de-DE', { month: 'long' });
+      const a = Math.abs(mv.action);
+      rot = `<span class="home-next"><small>${m}:</small> ${a < 0.005 ? 'nichts aufs Rotierkonto zu überweisen'
+        : `${eur.format(a)} ${mv.action < 0 ? 'vom Rotierkonto runterziehen' : 'aufs Rotierkonto laden'}`}</span>`;
+    }
+  } catch (e) {}
+
   const ord  = siteOrder();
   const open = ord.list.filter(s => !s.done);
   const all  = ord.list.length;
@@ -7648,7 +7670,7 @@ function renderHome() {
   $("home-list").innerHTML = `
     <button class="home-item" onclick="areaGo('fin')">
       <span class="home-text"><span class="home-name">Finanzen</span>
-        <span class="home-stat" style="display:block">${fin}</span></span>${go}
+        <span class="home-stat" style="display:block">${fin}${rot}</span></span>${go}
     </button>
     <button class="home-item" onclick="areaGo('site')">
       <span class="home-text"><span class="home-name">Baustelle</span>
