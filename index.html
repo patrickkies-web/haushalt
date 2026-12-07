@@ -932,6 +932,11 @@
       gap: 12px; flex-wrap: wrap; margin: 0 2px 12px;
     }
     .plan-head h2 { font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+    .plan-past { margin: -4px 2px 12px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+    .plan-past button {
+      padding: 0; font-family: inherit; font-size: inherit; color: var(--accent); background: transparent;
+      border: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+    }
     .plan-month { display: flex; align-items: center; gap: 4px; }
     .plan-month b { font-size: 14px; font-weight: 500; white-space: nowrap; min-width: 122px; text-align: center; }
     .plan-step {
@@ -2637,6 +2642,10 @@
     .st-kind.buy  { color: var(--c1); }
     .st-kind.talk { color: var(--c3); }
     .st-kind.wait { color: var(--c2); }
+    /* Eigene Arten bekommen der Reihe nach eine dieser Farben */
+    :root { --k0: #1B747B; --k1: #B4467E; --k2: #66701A; --k3: #5E6B7A; --k4: #B0483A; }
+    :root[data-theme="dark"] { --k0: #4FB0B6; --k1: #DE7FAE; --k2: #A9B44E; --k3: #94A2B3; --k4: #D0705E; }
+    .st-kind.own  { color: var(--kh, var(--muted)); }
     .st-first { color: var(--pick); font-weight: 500; }
     .st-count { flex: none; padding: 0 4px; font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
     .st-plus {
@@ -2671,15 +2680,37 @@
     .st-add-ok svg { width: 15px; height: 15px; }
     .st-add:focus-within .st-add-ok, .st-add.sub .st-add-ok { display: grid; }
     /* Die Arten stehen in einer Zeile und lassen sich bei wenig Platz seitlich schieben */
-    .st-add-more { display: none; padding: 2px 0 6px 55px; }
-    .st-add:focus-within .st-add-more, .st-add.sub .st-add-more { display: block; }
+    .st-add-more { display: none; align-items: center; gap: 6px; padding: 2px 4px 6px 55px; }
+    .st-add:focus-within .st-add-more, .st-add.sub .st-add-more { display: flex; }
+    /* Das Plus für eine neue Art bleibt rechts stehen, auch wenn die Reihe geschoben wird */
+    .st-kind-plus {
+      flex: none; width: 32px; height: 32px; padding: 0; display: grid; place-items: center;
+      color: var(--muted); background: transparent; cursor: pointer;
+      border: 1.5px dashed var(--faint); border-radius: 50%;
+    }
+    .st-kind-plus svg { width: 12px; height: 12px; }
+    .st-kind-plus:active { color: var(--accent); border-color: var(--accent); }
     .st-add-more .chips {
-      flex-wrap: nowrap; gap: 6px; padding-right: 10px; overflow-x: auto;
+      flex: 1; min-width: 0; flex-wrap: nowrap; gap: 6px; padding-right: 6px; overflow-x: auto;
       scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .st-add-more .chips::-webkit-scrollbar { display: none; }
     .st-add-more .chips button { flex: none; font-size: 12.5px; padding: 7px 11px; background: var(--surface); }
     .st-add-more .chips button.active { background: var(--surface); }
+    /* Neue Art benennen: ersetzt kurz die Reihe der Arten */
+    .st-kind-new { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+    .st-kind-new input {
+      flex: 1; min-width: 0; font-family: inherit; font-size: 16px; color: var(--ink);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 6px 13px;
+    }
+    .st-kind-new input:focus { outline: none; border-color: var(--accent); }
+    .st-add-more .chips .st-kind-ok { color: var(--on-accent); background: var(--accent); }
+    .st-add-more .chips .st-kind-no { background: transparent; padding: 7px 9px; }
+    .se-textbtn {
+      display: block; margin-top: 10px; padding: 4px 0; font-family: inherit; font-size: 12.5px;
+      color: var(--muted); background: transparent; border: none; cursor: pointer;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
 
     /* Ziehen */
     .st-row.st-tuck { display: none; }
@@ -2875,8 +2906,9 @@
               <button class="st-add-ok" id="st-add-ok" type="button" aria-label="Hinzufügen"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <button class="st-add-x" id="st-add-x" type="button" aria-label="Eingabe zurück ans Ende der Liste">✕</button>
             </div>
-            <div class="st-add-more">
+            <div class="st-add-more" id="st-add-more">
               <div class="chips" id="st-add-kinds"></div>
+              <button type="button" class="st-kind-plus" id="st-kind-plus" data-newkind="1" aria-label="Neue Art anlegen"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
             </div>
           </div>
         </div>
@@ -3085,6 +3117,7 @@ let siteIdx = null, siteOrd = null;
 let siteTab = 'tree', siteFilter = 'all', siteDoneOpen = false;
 let siteAdd = { parent: null, kind: 'todo', manual: false };
 let siteEditId = null, sitePick = null;
+let siteKindNew = null;      // 'add' oder 'edit': wo gerade eine neue Art benannt wird
 let siteDrag = null, sitePress = null, siteDragEnd = 0;
 const nowIso = () => new Date().toISOString();
 
@@ -5017,8 +5050,15 @@ const ROT_H = 24;
 const ymMk  = ym => { const m = /^(\d{4})-(\d{2})$/.exec(ym || ""); return m ? (+m[1]) * 12 + (+m[2]) - 1 : null; };
 const rotStartMk = () => ymMk(rotCfg.start) ?? nowMk() + 1;
 // Der Planungsmonat: gesetzt am Planungstag, und nie hinter dem Kalender —
-// ist der Monat vorbei, zeigt die App den laufenden.
-const planMk = () => Math.max(nowMk(), ymMk(rotCfg.plan) ?? nowMk());
+// ist der Monat vorbei, zeigt die App den laufenden. Zurückblättern geht
+// trotzdem: Der Blick in einen vergangenen Monat wird nicht gespeichert und
+// gilt nur, solange die App offen ist. So bleibt der Planungsmonat, was er ist.
+let planBack = null;
+const planMk = () => planBack !== null && planBack < nowMk()
+  ? planBack : Math.max(nowMk(), ymMk(rotCfg.plan) ?? nowMk());
+// So weit reicht der Rückblick: ein Jahr, oder bis zum ersten Monat mit Einträgen
+const planFloor = () => Math.min(nowMk() - 12,
+  ...Object.keys(income).map(Number).filter(n => Number.isFinite(n) && n > nowMk() - 120));
 const irrItemsAt = mk => houseCosts(mk).filter(c => c.irr);
 const irrDueAt   = mk => irrItemsAt(mk).reduce((a, c) => a + c.amount, 0);
 
@@ -5285,11 +5325,12 @@ function renderPlanPanel(plan) {
   const first1 = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.`;
 
   const picker = `<div class="plan-month">
-      <button class="plan-step" onclick="planShift(-1)" ${P <= cur ? 'disabled' : ''} aria-label="Monat zurück">‹</button>
+      <button class="plan-step" onclick="planShift(-1)" ${P <= planFloor() ? 'disabled' : ''} aria-label="Monat zurück">‹</button>
       <b>${long(P)}</b>
       <button class="plan-step" onclick="planShift(1)" aria-label="Monat vor">›</button>
     </div>`;
-  const head = `<div class="plan-head"><h2>Monatsplan</h2>${picker}</div>`;
+  const head = `<div class="plan-head"><h2>Monatsplan</h2>${picker}</div>${P < cur
+    ? `<p class="plan-past">Rückblick auf einen vergangenen Monat. <button type="button" onclick="planShift(${cur - P})">Zu ${long(cur)}</button></p>` : ''}`;
   // Das Monatsblatt: alles zu diesem Monat auf einer A4-Seite
   const print = `<button class="plan-print" onclick="openMonthSheet()" aria-label="Monatsblatt für ${long(P)} als A4 ansehen und drucken">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>A4-Blatt</button>`;
@@ -5689,9 +5730,21 @@ function printMonthSheet() {
 
 async function planShift(n) {
   balOpen = null;
-  rotCfg.plan = ymOf(Math.max(nowMk(), planMk() + n));
-  rotCfg.planSetAt = nowIso();
-  await persistRotCfg();
+  const to = Math.max(planFloor(), planMk() + n);
+  if (to < nowMk()) {
+    // Rückblick: nur ansehen, der gespeicherte Planungsmonat bleibt stehen
+    planBack = to;
+    renderForecast();
+    return;
+  }
+  const was = planBack !== null;
+  planBack = null;
+  // Wer aus dem Rückblick zurückkommt, hat nichts umgeplant
+  if (!was || ymOf(to) !== rotCfg.plan) {
+    rotCfg.plan = ymOf(to);
+    rotCfg.planSetAt = nowIso();
+    await persistRotCfg();
+  }
   renderForecast();
 }
 
@@ -7623,7 +7676,47 @@ const SITE_GUESS = [
   ['talk', /(sprechen|absprache|rücksprache|anruf|telefon|fragen|klären|abstimm|gespräch|termin mit)/i],
   ['buy',  /(kauf|bestell|besorg|beschaff|abholen|materialliste)/i]
 ];
-const siteGuessKind = text => (SITE_GUESS.find(g => g[1].test(text)) || [null])[0];
+// Eigene Arten liegen bei den Baustellen-Daten und wandern mit in den Sync.
+// In der Reihenfolge zählen sie wie Einkauf oder Rücksprache: als Vorbereitung.
+const siteOwnKinds = () => site.kinds || [];
+function siteKind(k) {
+  if (SITE_KINDS[k]) return SITE_KINDS[k];
+  const o = siteOwnKinds().find(x => x.id === k);
+  return o ? { label: o.label, ask: `${o.label} …`, sub: o.label, hue: o.hue, own: true } : null;
+}
+const siteKindIds = () => [...Object.keys(SITE_KINDS), ...siteOwnKinds().map(k => k.id)];
+function siteKindTag(k) {
+  const d = siteKind(k);
+  if (!d) return '';
+  return d.own
+    ? `<span class="st-kind own" style="--kh:var(--k${d.hue % 5})">${esc(d.label)}</span>`
+    : `<span class="st-kind ${k}">${d.label}</span>`;
+}
+function siteKindChips(active, withNew) {
+  return siteKindIds().map(k =>
+    `<button type="button" data-k="${k}" class="${k === active ? 'active' : ''}">${esc(siteKind(k).label)}</button>`).join('')
+    + (withNew ? `<button type="button" class="newcat" data-newkind="1">+ Neu</button>` : '');
+}
+// Legt eine Art an oder findet die vorhandene mit demselben Namen
+function siteKindAdd(label) {
+  label = String(label || '').trim().slice(0, 24);
+  if (!label) return null;
+  const same = siteKindIds().find(id => siteKind(id).label.toLowerCase() === label.toLowerCase());
+  if (same) return same;
+  const used = new Set(siteOwnKinds().map(k => k.hue));
+  let hue = [0, 1, 2, 3, 4].find(h => !used.has(h));
+  if (hue === undefined) hue = siteOwnKinds().length % 5;
+  const k = { id: "k" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), label, hue };
+  if (!Array.isArray(site.kinds)) site.kinds = [];
+  site.kinds.push(k);
+  return k.id;
+}
+// Eine eigene Art steckt meist wörtlich im Namen („Küche planen“ → Planen)
+const siteGuessKind = text => {
+  const low = text.toLowerCase();
+  const own = siteOwnKinds().find(k => k.label.length >= 3 && low.includes(k.label.toLowerCase()));
+  return own ? own.id : (SITE_GUESS.find(g => g[1].test(text)) || [null])[0];
+};
 // Ohne erkennbare Art erbt ein Unterpunkt die seines Oberpunkts, sonst ist er eine Aufgabe
 function siteAddBase() {
   const p = siteAdd.parent ? siteGet(siteAdd.parent) : null;
@@ -7643,11 +7736,18 @@ function siteChanged() { siteIdx = null; siteOrd = null; }
 
 function siteMigrate() {
   if (!site || !Array.isArray(site.items)) site = { items: [] };
+  const kindIds = new Set(Object.keys(SITE_KINDS));
+  site.kinds = (Array.isArray(site.kinds) ? site.kinds : []).filter(k =>
+    k && typeof k === 'object' && k.id && String(k.label || '').trim() && !kindIds.has(k.id) && kindIds.add(k.id));
+  site.kinds.forEach((k, n) => {
+    k.label = String(k.label).trim().slice(0, 24);
+    if (typeof k.hue !== 'number') k.hue = n % 5;
+  });
   const ids = new Set();
   site.items = site.items.filter(i => i && typeof i === 'object' && i.id && !ids.has(i.id) && ids.add(i.id));
   site.items.forEach((i, n) => {
     i.title = String(i.title || '').trim() || 'Ohne Namen';
-    if (!SITE_KINDS[i.kind]) i.kind = 'todo';
+    if (!siteKind(i.kind)) i.kind = 'todo';
     if (!ids.has(i.parent)) i.parent = null;
     if (typeof i.pos !== 'number') i.pos = n;
     i.deps = Array.isArray(i.deps) ? i.deps.filter(d => ids.has(d) && d !== i.id) : [];
@@ -7735,7 +7835,7 @@ function siteAddItem(title, parent, kind) {
   const it = {
     id: siteNewId(), title, parent: parent || null,
     pos: sibs.length ? sibs[sibs.length - 1].pos + 1 : 0,
-    kind: SITE_KINDS[kind] ? kind : 'todo', done: false, note: '', deps: [],
+    kind: siteKind(kind) ? kind : 'todo', done: false, note: '', deps: [],
     createdAt: at, updatedAt: at
   };
   site.items.push(it);
@@ -7894,7 +7994,7 @@ function siteRowHtml(r, pick) {
   }
 
   const meta = [];
-  if (it.kind !== 'todo') meta.push(`<span class="st-kind ${it.kind}">${SITE_KINDS[it.kind].label}</span>`);
+  if (it.kind !== 'todo') meta.push(siteKindTag(it.kind));
   const first = (it.deps || []).map(siteGet).filter(d => d && !siteKin(it.id, d.id) && !siteIsDone(d));
   if (first.length) meta.push(`<span class="st-first">erst: ${first.map(d => esc(d.title)).join(', ')}</span>`);
   if (it.note) meta.push(`<span>${esc(it.note.split('\n')[0].slice(0, 70))}</span>`);
@@ -7943,10 +8043,17 @@ function renderSiteTree() {
   const p = siteAdd.parent ? siteGet(siteAdd.parent) : null;
   add.style.setProperty("--ind", siteInd(depth) + "px");
   add.classList.toggle("sub", !!p);
+  if (!siteKind(siteAdd.kind)) { siteAdd.kind = 'todo'; siteAdd.manual = false; }
   $("st-add-in").placeholder = p && siteAdd.kind === 'todo'
-    ? `Unterpunkt von „${p.title}“ …` : SITE_KINDS[siteAdd.kind].ask;
-  $("st-add-kinds").innerHTML = Object.keys(SITE_KINDS).map(k =>
-    `<button type="button" data-k="${k}" class="${k === siteAdd.kind ? 'active' : ''}">${SITE_KINDS[k].label}</button>`).join("");
+    ? `Unterpunkt von „${p.title}“ …` : siteKind(siteAdd.kind).ask;
+  // Solange eine neue Art getippt wird, bleibt ihr Feld stehen
+  $("st-kind-plus").style.display = siteKindNew === 'add' ? "none" : "";
+  if (siteKindNew !== 'add') $("st-add-kinds").innerHTML = siteKindChips(siteAdd.kind, false);
+  else if (!$("sk-in")) $("st-add-kinds").innerHTML = `<div class="st-kind-new">
+      <input id="sk-in" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="Neue Art" aria-label="Name der neuen Art">
+      <button type="button" class="st-kind-ok" data-kindok="1">Anlegen</button>
+      <button type="button" class="st-kind-no" data-kindno="1" aria-label="Abbrechen">✕</button>
+    </div>`;
 
   $("st-intro").style.display = rows.length || pick ? "none" : "";
   $("st-foot").style.display  = rows.length > 1 && !pick ? "" : "none";
@@ -7969,21 +8076,19 @@ function renderSiteOrder() {
     return;
   }
   const rows = open.map((s, i) => ({ s, n: i + 1, held: siteOpenNeeds(ord, s).length > 0, why: siteOpenWhy(ord, s) }));
-  const cnt = {
-    all: rows.length, now: rows.filter(r => !r.held).length,
-    buy: rows.filter(r => r.s.kind === 'buy').length,
-    talk: rows.filter(r => r.s.kind === 'talk').length,
-    wait: rows.filter(r => r.s.kind === 'wait').length
-  };
+  const cnt = { all: rows.length, now: rows.filter(r => !r.held).length };
+  const kinds = siteKindIds().filter(k => k !== 'todo');
+  kinds.forEach(k => { cnt[k] = rows.filter(r => r.s.kind === k).length; });
+  const verb = { buy: 'Einkaufen', talk: 'Absprechen', wait: 'Warten' };
   if (siteFilter !== 'all' && !cnt[siteFilter]) siteFilter = 'all';
   const shown = rows.filter(r => siteFilter === 'all' ? true : siteFilter === 'now' ? !r.held : r.s.kind === siteFilter);
   const chip = (k, label) => k !== 'all' && !cnt[k] ? '' :
-    `<button type="button" data-f="${k}" class="${siteFilter === k ? 'active' : ''}">${label}<span class="n">${cnt[k]}</span></button>`;
+    `<button type="button" data-f="${k}" class="${siteFilter === k ? 'active' : ''}">${esc(label)}<span class="n">${cnt[k]}</span></button>`;
 
   const rowHtml = r => {
     const s = r.s, path = siteUp(s.id).reverse().map(x => x.title).join(' › ');
     const meta = [];
-    if (s.kind !== 'todo') meta.push(`<span class="st-kind ${s.kind}">${SITE_KINDS[s.kind].label}</span>`);
+    if (s.kind !== 'todo') meta.push(siteKindTag(s.kind));
     if (path) meta.push(`<span>${esc(path)}</span>`);
     if (r.why && r.why.length) {
       const names = r.why.slice(0, 2).map(d => esc(d.title)).join(', ');
@@ -8015,7 +8120,7 @@ function renderSiteOrder() {
     </section>
     ${loop}
     ${open.length ? `<div class="chips so-filter" id="so-filter">
-      ${chip('all', 'Alle')}${chip('now', 'Jetzt möglich')}${chip('buy', 'Einkaufen')}${chip('talk', 'Absprechen')}${chip('wait', 'Warten')}
+      ${chip('all', 'Alle')}${chip('now', 'Jetzt möglich')}${kinds.map(k => chip(k, verb[k] || siteKind(k).label)).join('')}
     </div>
     <div class="so-list">${shown.map(rowHtml).join('')}</div>`
     : `<p class="so-none">Alles erledigt. Die Baustelle ist durch.</p>`}
@@ -8101,6 +8206,7 @@ function siteEditKeep() {
 function siteEditClose() {
   const changed = siteEditKeep();
   siteEditId = null;
+  if (siteKindNew === 'edit') siteKindNew = null;
   $("site-scrim").classList.remove("on");
   $("site-sheet").classList.remove("on");
   if (changed) persistSite();
@@ -8117,14 +8223,17 @@ function siteEditRender() {
   const where = x => siteUp(x.id).reverse().map(u => u.title).join(' › ');
   const item = (x, cls, extra = '') => `<div class="se-item ${cls}${siteIsDone(x) ? ' was' : ''}" data-id="${x.id}">
       <span>${esc(x.title)}${where(x) && cls !== 'tap kid' ? `<small>${esc(where(x))}</small>` : ''}${
-        cls === 'tap kid' && x.kind !== 'todo' ? `<small>${SITE_KINDS[x.kind].label}</small>` : ''}</span>${extra}</div>`;
+        cls === 'tap kid' && x.kind !== 'todo' ? `<small>${esc(siteKind(x.kind).label)}</small>` : ''}</span>${extra}</div>`;
 
   $("site-sheet-body").innerHTML = `
     ${path ? `<div class="se-crumb">${esc(path)}</div>` : ''}
     <div class="field se-title"><input id="se-title" type="text" value="${esc(it.title)}" placeholder="Name" autocomplete="off"></div>
     <div class="field"><label>Art</label>
-      <div class="chips" id="se-kind">${Object.keys(SITE_KINDS).map(k =>
-        `<button type="button" data-k="${k}" class="${k === it.kind ? 'active' : ''}">${SITE_KINDS[k].label}</button>`).join('')}</div></div>
+      <div class="chips" id="se-kind">${siteKindChips(it.kind, true)}</div>
+      ${siteKindNew === 'edit' ? `<div class="cat-input-row">
+        <input id="se-kind-in" type="text" maxlength="24" autocomplete="off" placeholder="Neue Art, z. B. Planen" aria-label="Name der neuen Art">
+        <button type="button" class="btn btn-primary" id="se-kind-ok">Anlegen</button></div>` : ''}
+      ${siteOwnKinds().length ? `<button type="button" class="se-textbtn" id="se-kinds-edit">Eigene Arten bearbeiten</button>` : ''}</div>
     ${kids.length ? `<div class="field"><label>Zählt in der Reihenfolge als</label>
       <div class="seg" id="se-own">
         <button type="button" data-own="1" class="${siteOwnStep(it) ? 'active' : ''}">Eigener Schritt</button>
@@ -8144,8 +8253,8 @@ function siteEditRender() {
       <div class="se-list">${after.map(x => item(x, 'tap')).join('')}</div></div>` : ''}
     <div class="field se-kids"><label>Unterpunkte</label>
       ${kids.length ? `<div class="se-list">${kids.map(k => item(k, 'tap kid')).join('')}</div>` : ''}
-      <div class="chips">${Object.keys(SITE_KINDS).map(k =>
-        `<button type="button" class="newcat" data-sub="${k}">+ ${SITE_KINDS[k].sub}</button>`).join('')}</div></div>
+      <div class="chips">${siteKindIds().map(k =>
+        `<button type="button" class="newcat" data-sub="${k}">+ ${esc(siteKind(k).sub)}</button>`).join('')}</div></div>
     <div class="sheet-actions">
       <button class="btn btn-danger" type="button" id="se-del">Löschen</button>
       <button class="btn btn-primary" type="button" id="se-ok">Fertig</button>
@@ -8159,8 +8268,19 @@ async function siteEditClick(e) {
   let b;
   if ((b = hit("#se-kind button"))) {
     siteEditKeep();
+    if (b.dataset.newkind) {
+      siteKindNew = 'edit';
+      siteEditRender();
+      $("se-kind-in").focus();
+      return;
+    }
+    siteKindNew = null;
     it.kind = b.dataset.k; it.updatedAt = nowIso();
     siteChanged(); siteEditRender(); await persistSite();
+  } else if (hit("#se-kind-ok")) {
+    await siteKindCommit();
+  } else if (hit("#se-kinds-edit")) {
+    siteKindsEdit();
   } else if ((b = hit("#se-own button"))) {
     siteEditKeep();
     it.own = b.dataset.own === "1"; it.updatedAt = nowIso();
@@ -8194,6 +8314,75 @@ async function siteEditClick(e) {
   } else if (hit("#se-ok")) {
     siteEditClose();
   }
+}
+
+// ── Baustelle: eigene Arten ────────────────────────────────────────────────
+// Der getippte Name wird zur neuen Art und gleich ausgewählt: in der
+// Eingabezeile für den nächsten Punkt, im Blatt für den offenen Punkt.
+async function siteKindCommit() {
+  const where = siteKindNew;
+  const el = $(where === 'add' ? "sk-in" : "se-kind-in");
+  const id = el ? siteKindAdd(el.value) : null;
+  if (!id) { if (el) el.focus(); return; }
+  siteKindNew = null;
+  if (where === 'add') {
+    siteAdd.kind = id; siteAdd.manual = true;
+    siteRender();
+    $("st-add-in").focus();
+  } else {
+    const it = siteGet(siteEditId);
+    siteEditKeep();
+    if (it) { it.kind = id; it.updatedAt = nowIso(); }
+    siteChanged();
+    siteEditRender();
+  }
+  await persistSite();
+}
+
+// Umbenennen und entfernen. Punkte einer entfernten Art werden zu Aufgaben.
+function siteKindsEdit(back = siteEditId) {
+  if (siteEditId) siteEditClose();
+  document.querySelectorAll(".gh-popup,[data-scrim]").forEach(p => p.remove());
+  const scrim = document.createElement("div");
+  scrim.className = "scrim on"; scrim.setAttribute("data-scrim", "1");
+  const box = document.createElement("div");
+  box.className = "sheet on gh-popup";
+  box.innerHTML = `
+    <div class="grab"></div>
+    <h2>Eigene Arten</h2>
+    <p class="gh-note">Aufgabe, Einkauf, Rücksprache und Warten auf sind immer dabei. Deine eigenen kannst du hier umbenennen oder entfernen.</p>
+    <div class="hh-list" id="sk-list">${siteOwnKinds().map((k, i) => `
+      <div class="hh-row">
+        <input type="text" value="${esc(k.label)}" data-i="${i}" maxlength="24" aria-label="Name der Art">
+        <button class="row-x" type="button" data-i="${i}" title="Entfernen" aria-label="${esc(k.label)} entfernen">✕</button>
+      </div>`).join('') || '<p class="gh-note">Keine eigenen Arten mehr.</p>'}</div>
+    <div class="gh-actions"><button class="btn btn-primary" id="sk-save">Fertig</button></div>`;
+  document.body.append(scrim, box);
+  const keep = () => box.querySelectorAll("#sk-list input").forEach(inp => {
+    const k = site.kinds[+inp.dataset.i], v = inp.value.trim().slice(0, 24);
+    if (k && v) k.label = v;
+  });
+  const close = async () => {
+    keep();
+    document.querySelectorAll(".gh-popup,[data-scrim]").forEach(p => p.remove());
+    siteChanged();
+    siteRender();
+    if (back && siteGet(back)) siteEdit(back);
+    await persistSite();
+  };
+  scrim.onclick = close;
+  box.querySelector("#sk-save").onclick = close;
+  box.querySelectorAll(".row-x").forEach(x => x.onclick = () => {
+    keep();
+    const k = site.kinds[+x.dataset.i];
+    if (!k) return;
+    const n = site.items.filter(i => i.kind === k.id).length;
+    if (n && !confirm(`„${k.label}“ steht bei ${n} ${n === 1 ? 'Punkt' : 'Punkten'}. Entfernen? ${n === 1 ? 'Der Punkt wird' : 'Die Punkte werden'} zur Aufgabe.`)) return;
+    site.items.forEach(i => { if (i.kind === k.id) { i.kind = 'todo'; i.updatedAt = nowIso(); } });
+    site.kinds.splice(+x.dataset.i, 1);
+    siteChanged();
+    siteKindsEdit(back);
+  });
 }
 
 // ── Baustelle: Abhängigkeit auswählen ──────────────────────────────────────
@@ -8484,7 +8673,7 @@ function siteInit() {
 
   // Eingabezeile
   const inp = $("st-add-in");
-  const addReset = () => { siteAdd = { parent: null, kind: 'todo', manual: false }; inp.value = ""; siteRender(); };
+  const addReset = () => { siteAdd = { parent: null, kind: 'todo', manual: false }; siteKindNew = null; inp.value = ""; siteRender(); };
   inp.addEventListener("keydown", e => {
     if (e.key === "Enter") { e.preventDefault(); siteAddCommit(); }
     if (e.key === "Escape") { inp.blur(); addReset(); }
@@ -8500,17 +8689,32 @@ function siteInit() {
   inp.addEventListener("blur",  () => {
     $("site-fab").classList.remove("away");
     // Eine von Hand gewählte Art gilt für die Einträge, die am Stück getippt werden
-    if (!inp.value && !siteAdd.parent && (siteAdd.manual || siteAdd.kind !== 'todo')) addReset();
+    if (!siteKindNew && !inp.value && !siteAdd.parent && (siteAdd.manual || siteAdd.kind !== 'todo')) addReset();
   });
   // Knöpfe der Eingabezeile sollen dem Feld den Cursor nicht wegnehmen
   $("st-add").addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
-  $("st-add-kinds").addEventListener("click", e => {
+  $("st-add-more").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
+    if (b.dataset.newkind) { siteKindNew = 'add'; siteRender(); $("sk-in").focus(); return; }
+    if (b.dataset.kindok)  { siteKindCommit(); return; }
+    if (b.dataset.kindno)  { siteKindNew = null; siteRender(); inp.focus(); return; }
     siteAdd.kind = b.dataset.k;
     siteAdd.manual = true;
     siteRender();
     inp.focus();
+  });
+  // Leer verlassen heißt: doch keine neue Art
+  $("st-add-more").addEventListener("focusout", e => {
+    if (e.target.id !== "sk-in" || e.target.value.trim()) return;
+    setTimeout(() => {
+      if (siteKindNew === 'add' && document.activeElement !== $("sk-in")) { siteKindNew = null; siteRender(); }
+    }, 200);
+  });
+  $("st-add-more").addEventListener("keydown", e => {
+    if (e.target.id !== "sk-in") return;
+    if (e.key === "Enter")  { e.preventDefault(); siteKindCommit(); }
+    if (e.key === "Escape") { siteKindNew = null; siteRender(); inp.focus(); }
   });
   $("st-add-ok").onclick = () => siteAddCommit();
   $("st-add-x").onclick = addReset;
@@ -8541,6 +8745,7 @@ function siteInit() {
   $("site-sheet").addEventListener("click", siteEditClick);
   $("site-sheet").addEventListener("keydown", e => {
     if (e.key === "Enter" && e.target.id === "se-title") { e.preventDefault(); e.target.blur(); }
+    if (e.key === "Enter" && e.target.id === "se-kind-in") { e.preventDefault(); siteKindCommit(); }
   });
   $("home-btn").onclick = areaHome;
   document.querySelector("header .brand").onclick = areaHome;
