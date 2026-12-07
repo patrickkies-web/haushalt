@@ -1002,6 +1002,218 @@
     .plan-more[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
     .plan-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
     .plan-more .rot-cfg { margin-top: 8px; }
+    .plan-tools { position: relative; min-height: 34px; }
+    .plan-print {
+      position: absolute; top: 0; right: 0;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      height: 34px; padding: 0 11px; border-radius: 9px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      font-family: inherit; font-size: 12.5px; font-weight: 500; white-space: nowrap;
+    }
+    .plan-print svg { width: 15px; height: 15px; color: var(--muted); }
+    .plan-print:active { opacity: .6; }
+    .plan-print:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .plan-more summary { max-width: calc(100% - 112px); }
+
+    /* ── Monatsblatt: Vorschau in der App, im Druck allein auf der A4-Seite ── */
+    #print-sheet { display: none; }
+    html.sheet-open, html.sheet-open body { overflow: hidden; }
+    html.sheet-open #print-sheet {
+      display: block; position: fixed; inset: 0; z-index: 3000; overflow: auto;
+      background: var(--bg); -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    }
+    .pv-bar {
+      position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .pv-bar .seg { flex: 1; max-width: 230px; margin: 0 auto; }
+    .pv-bar .seg button { padding: 8px 4px; font-size: 13px; }
+    .pv-close, .pv-print {
+      flex: none; height: 38px; border-radius: 10px; cursor: pointer;
+      font-family: inherit; font-size: 13.5px; font-weight: 500;
+    }
+    .pv-close { width: 38px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+    .pv-print { padding: 0 16px; border: none; background: var(--accent); color: var(--on-accent); }
+    .pv-close:focus-visible, .pv-print:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pv-stage { padding: 14px 12px calc(40px + env(safe-area-inset-bottom)); }
+    .pv-page {
+      box-sizing: border-box; width: 210mm; min-height: 297mm; padding: 6mm; margin: 0 auto;
+      background: #fff; box-shadow: 0 8px 40px rgba(0, 0, 0, .35);
+    }
+    @page { size: A4 portrait; margin: 6mm; }
+    @media print {
+      html.sheet-open, html.sheet-open body {
+        overflow: visible !important; height: auto !important; min-height: 0 !important;
+        padding: 0 !important; background: #fff !important; color-scheme: light;
+      }
+      html.sheet-open body > *:not(#print-sheet) { display: none !important; }
+      html.sheet-open #print-sheet { position: static; overflow: visible; background: none; }
+      .pv-bar { display: none; }
+      .pv-stage { padding: 0; }
+      .pv-page { zoom: 1 !important; width: auto; min-height: 0; padding: 0; background: none; box-shadow: none; }
+    }
+
+    /* Das Blatt selbst: dunkle Fläche mit Karten, oder hell zum Tinte sparen */
+    .ps {
+      --p-bg: #0d0d0f; --p-card: #17171a; --p-well: #232327; --p-line: #2b2b30;
+      --p-ink: #f5f5f6; --p-mut: #a1a1aa; --p-dim: #6f6f78; --p-bar: #a3e635;
+      background: var(--p-bg); color: var(--p-ink); border-radius: 5mm; padding: 5.5mm;
+      font-size: 8.3pt; line-height: 1.3; font-variant-numeric: tabular-nums lining-nums;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+      zoom: var(--fit, 1);
+    }
+    .ps.light {
+      --p-bg: #fff; --p-card: #fff; --p-well: #eeeeea; --p-line: #d6d6d0;
+      --p-ink: #111113; --p-mut: #55555e; --p-dim: #85858e; --p-bar: #65a30d;
+      padding: 0; border-radius: 0;
+    }
+    .ps, .ps * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .ps p, .ps h1, .ps h2 { margin: 0; }
+    .ps b { font-weight: 600; }
+    .ps em, .ps i, .ps u { font-style: normal; text-decoration: none; }
+    .ps .t-blue   { --t: #4f8cff; } .ps .t-orange { --t: #ff9f2e; } .ps .t-lime { --t: #a3e635; }
+    .ps .t-purple { --t: #b469ff; } .ps .t-cyan   { --t: #2dd4e0; } .ps .t-pink { --t: #f4579e; }
+    .ps .t-coral  { --t: #ff6b6b; } .ps .t-amber  { --t: #f5c542; } .ps .t-teal { --t: #2dd4a8; }
+    .ps .t-gray   { --t: #8a8a94; }
+    .ps.light .t-blue   { --t: #2563eb; } .ps.light .t-orange { --t: #d97706; } .ps.light .t-lime { --t: #65a30d; }
+    .ps.light .t-purple { --t: #9333ea; } .ps.light .t-cyan   { --t: #0891b2; } .ps.light .t-pink { --t: #db2777; }
+    .ps.light .t-coral  { --t: #dc2626; } .ps.light .t-amber  { --t: #b45309; } .ps.light .t-teal { --t: #0d9488; }
+    .ps.light .t-gray   { --t: #6b7280; }
+
+    .ps-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; padding: 0 1mm; }
+    .ps-head p { font-size: 8.5pt; color: var(--p-mut); }
+    .ps-head > p { display: flex; align-items: center; gap: 2.4mm; white-space: nowrap; }
+    .ps-head h1 { font-size: 25pt; font-weight: 600; letter-spacing: -.035em; line-height: 1.05; margin-top: .5mm; }
+
+    .ps-dot { flex: none; width: 2.1mm; height: 2.1mm; border-radius: 50%; background: var(--t); }
+    .ps-pill {
+      display: inline-flex; align-items: center; gap: 1.7mm; padding: .85mm 2.6mm .85mm 2.1mm;
+      border-radius: 10mm; background: var(--p-well); font-size: 9pt; font-weight: 500; white-space: nowrap;
+    }
+    .ps-pill i { width: 2.1mm; height: 2.1mm; border-radius: 50%; background: var(--t); }
+    .ps-tag {
+      display: inline-block; margin-left: 1.8mm; padding: .35mm 1.7mm; border-radius: 1.2mm;
+      font-size: 7pt; font-weight: 500; white-space: nowrap; vertical-align: .1mm;
+      color: var(--t); background: var(--p-well);
+      background: color-mix(in srgb, var(--t) 17%, transparent);
+    }
+    .ps-head .ps-tag { margin-left: 0; font-size: 7.5pt; }
+    .ps-count {
+      min-width: 5mm; padding: .3mm 1.6mm; border-radius: 10mm; text-align: center;
+      font-size: 7.5pt; color: var(--p-mut); background: var(--p-well);
+    }
+    .ps-note { font-size: 8.5pt; color: var(--p-mut); padding-top: 1.6mm; }
+
+    .ps-kpis { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2.6mm; margin-top: 4mm; }
+    .ps-kpi {
+      display: flex; flex-direction: column; gap: .8mm; min-width: 0; padding: 2.6mm 3.4mm 2.5mm;
+      background: var(--p-card); border: .3mm solid var(--p-line); border-radius: 3.5mm;
+    }
+    .ps-kpi span { display: flex; align-items: center; gap: 1.7mm; font-size: 8pt; color: var(--p-mut); }
+    .ps-kpi b { font-size: 13.5pt; letter-spacing: -.025em; white-space: nowrap; }
+    .ps-kpi small { font-size: 7.5pt; color: var(--p-dim); }
+
+    .ps-card {
+      margin-top: 2.6mm; padding: 3mm 3.6mm 2.8mm; break-inside: avoid;
+      background: var(--p-card); border: .3mm solid var(--p-line); border-radius: 3.5mm;
+    }
+    .ps-card.ps-flow { break-inside: auto; }
+    .ps-card > header { display: flex; align-items: center; justify-content: space-between; gap: 3mm; margin-bottom: 1.9mm; }
+    .ps-eq { margin-left: auto; font-size: 7.6pt; color: var(--p-mut); white-space: nowrap; }
+    .ps-eq b { color: var(--p-ink); }
+    .ps-card h2 { font-size: 10pt; font-weight: 600; letter-spacing: -.01em; }
+    .ps-card > header > b { font-size: 10.5pt; letter-spacing: -.015em; }
+    .ps-card > header .ps-tag { margin-left: 0; font-size: 7.5pt; padding: .5mm 1.9mm; }
+    .ps-grid.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.6mm; }
+    .ps-grid .ps-card { min-width: 0; }
+
+    /* Überweisungen: Kästchen zum Abhaken, von wo nach wo, Betrag */
+    .ps-move {
+      display: grid; grid-template-columns: 4.4mm 1fr auto; align-items: center; column-gap: 3mm;
+      padding: 1.65mm 0; border-top: .25mm solid var(--p-line); break-inside: avoid;
+    }
+    .ps-move:last-of-type { padding-bottom: .3mm; }
+    .ps-box { width: 4.2mm; height: 4.2mm; border: .4mm solid var(--p-dim); border-radius: 1.2mm; }
+    .ps-route { display: flex; align-items: center; gap: 2.2mm; min-width: 0; }
+    .ps-arrow { position: relative; flex: none; width: 12mm; height: 3mm; color: var(--p-mut); }
+    .ps-arrow::before {
+      content: ""; position: absolute; left: 0; right: .4mm; top: 50%;
+      border-top: .35mm solid currentColor; margin-top: -.175mm;
+    }
+    .ps-arrow::after {
+      content: ""; position: absolute; right: 0; top: 50%; width: 1.9mm; height: 1.9mm; margin-top: -.95mm;
+      border-top: .35mm solid currentColor; border-right: .35mm solid currentColor; transform: rotate(45deg);
+    }
+    .ps-move > b { font-size: 11.5pt; letter-spacing: -.02em; white-space: nowrap; }
+    .ps-move small { grid-column: 2 / -1; margin-top: .55mm; font-size: 7.4pt; color: var(--p-mut); }
+
+    /* Gestapelter Balken mit Legende */
+    .ps-stack { display: flex; gap: .7mm; height: 5.4mm; }
+    .ps-stack i {
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      min-width: 1mm; background: var(--t); border-radius: 1.4mm;
+      font-size: 6.8pt; font-weight: 600; color: #0d0d0f; white-space: nowrap;
+    }
+    .ps.light .ps-stack i { color: #fff; }
+    .ps-stack.thin { height: 3mm; }
+    .ps-stack.thin i { border-radius: 1mm; }
+    .ps-legend { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; margin-top: 1.9mm; }
+    .ps-legend.one { grid-template-columns: 1fr; }
+    .ps-legend > div { display: flex; align-items: center; gap: 1.8mm; min-width: 0; padding: .75mm 0; }
+    .ps-legend > div > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ps-legend em { font-size: 7.5pt; color: var(--p-dim); }
+    .ps-legend b { font-weight: 500; white-space: nowrap; }
+
+    /* Kosten: Ring nach Kategorie, daneben jeder Posten */
+    .ps-costs {
+      display: grid; grid-template-columns: 38mm 1fr; grid-template-areas: "ring list" "cats list";
+      grid-template-rows: auto 1fr; column-gap: 6mm; align-items: start;
+    }
+    .ps-ring { grid-area: ring; position: relative; width: 25mm; height: 25mm; margin: 0 auto; }
+    .ps-ring svg { display: block; width: 100%; height: 100%; }
+    .ps-ring circle { fill: none; stroke: var(--t); stroke-width: 4.4; }
+    .ps-ring circle.track { stroke: var(--p-well); }
+    .ps-ring > div {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; line-height: 1.1;
+    }
+    .ps-ring b { font-size: 12pt; letter-spacing: -.02em; }
+    .ps-ring small { font-size: 6.6pt; color: var(--p-mut); }
+    .ps-legend.cats { grid-area: cats; margin-top: 1.6mm; font-size: 7.6pt; }
+    .ps-legend.cats > div { padding: .55mm 0; }
+    .ps-list { grid-area: list; columns: 2; column-gap: 6mm; font-size: 8.1pt; }
+    .ps-list > div {
+      display: flex; align-items: center; gap: 1.8mm; padding: .68mm 0;
+      border-bottom: .25mm solid var(--p-line); break-inside: avoid;
+    }
+    .ps-list > div > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ps-list b { font-weight: 500; white-space: nowrap; }
+    .ps-costs.wide { grid-template-columns: 19mm 1fr; grid-template-areas: "ring cats" "list list"; align-items: center; }
+    .ps-costs.wide .ps-ring { width: 18mm; height: 18mm; }
+    .ps-costs.wide .ps-ring b { font-size: 9.5pt; }
+    .ps-costs.wide .ps-ring small { font-size: 5.6pt; }
+    .ps-costs.wide .ps-legend.cats { grid-template-columns: 1fr 1fr 1fr; column-gap: 6mm; margin-top: 0; }
+    .ps-costs.wide .ps-list { columns: 3; column-gap: 5mm; margin-top: 2.2mm; font-size: 7.9pt; }
+
+    /* Rotierkonto: zwölf Monate als Balken, gestrichelt die Rate */
+    .ps-rot { display: grid; grid-template-columns: 1.35fr 1fr; column-gap: 7mm; align-items: end; }
+    .ps-bars { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.6mm; height: 20mm; }
+    .ps-bars > div { display: grid; grid-template-rows: 3.4mm 1fr 4.4mm; min-width: 0; }
+    .ps-bars span { font-size: 6.2pt; color: var(--p-mut); text-align: center; white-space: nowrap; }
+    .ps-bars i { position: relative; overflow: hidden; background: var(--p-well); border-radius: 1.3mm; }
+    .ps-bars i b { position: absolute; left: 0; right: 0; bottom: 0; background: var(--p-bar); border-radius: 1.3mm; }
+    .ps-bars em { align-self: end; font-size: 6.8pt; color: var(--p-dim); text-align: center; }
+    .ps-bars .now em { color: var(--p-ink); font-weight: 600; }
+    .ps-bars u { position: absolute; left: 0; right: 0; border-top: .3mm dashed var(--p-mut); opacity: .75; }
+    .ps-facts > div {
+      display: flex; justify-content: space-between; gap: 3mm; padding: 1.1mm 0;
+      border-bottom: .25mm solid var(--p-line);
+    }
+    .ps-facts > div > span { color: var(--p-mut); }
+    .ps-facts b { font-weight: 500; white-space: nowrap; }
+    .ps-facts p { display: flex; flex-wrap: wrap; gap: 1.2mm; margin-top: 1.8mm; }
+    .ps-facts p .ps-tag { margin-left: 0; font-size: 7.2pt; padding: .5mm 1.8mm; }
     table.fc thead th.plan-col { color: var(--accent); box-shadow: inset 0 2px 0 var(--accent); }
 
     #sync-btn.sync-ok  { color: var(--accent); border-color: var(--accent); }
@@ -4335,18 +4547,39 @@ function rotPlan() {
   return { S, rate, cushion, soll, hasIrr: rate > 0.005 };
 }
 
+// Die eine Überweisung zwischen Gehalts- und Rotierkonto und woraus sie sich
+// ergibt. Monatsplan und Monatsblatt lesen beide von hier, damit auf dem
+// Papier dieselbe Zahl steht wie in der App.
+function rotMove(plan, P) {
+  const { S, rate, cushion, soll } = plan;
+  const balFor = rotCfg.balanceMonth === ymOf(P) && typeof rotCfg.balance === 'number' ? rotCfg.balance : null;
+  // Vor dem Start: das Polster aufbauen
+  if (P < S) return { before: true, balFor, action: cushion - (balFor ?? 0), items: [], viaPay: [], viaRot: [] };
+  const items  = irrItemsAt(P);
+  // Was direkt vom Rotierkonto abgebucht wird, muss nicht erst aufs
+  // Gehaltskonto geholt werden; der Rest schon.
+  const viaRot = items.filter(c => c.payer === ROT);
+  const viaPay = items.filter(c => c.payer !== ROT);
+  const duePay = viaPay.reduce((a, c) => a + c.amount, 0);
+  const start  = soll(P - 1), end = soll(P);
+  // Mit eingetragenem Kontostand gleicht dieselbe Überweisung aus, was aus
+  // den Vormonaten zu viel oder zu wenig drauf liegt.
+  const corr = balFor !== null ? start - balFor : 0;
+  return { before: false, balFor, items, viaPay, viaRot, start, end, corr, action: rate - duePay + corr };
+}
+
 // Die Anweisung für den Planungsmonat: ein Betrag, eine Richtung, darunter
 // die Gründe. Plus heißt aufs Rotierkonto, Minus kommt von dort zurück.
 function renderPlanPanel(plan) {
-  const { S, rate, cushion, soll, hasIrr } = plan;
+  const { S, rate, cushion, hasIrr } = plan;
   const P    = planMk();
   const cur  = nowMk();
   const long = mk => new Date(Math.floor(mk / 12), mk % 12, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
   const mon  = mk => long(mk).split(' ')[0];
   const first = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.${Math.floor(mk / 12)}`;
+  const day1  = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.`;
   const zero = v => Math.abs(v) < 0.005;
   const signed = v => zero(v) ? eur.format(0) : `${v < 0 ? '−' : '+'}${eur.format(Math.abs(v))}`;
-  const balFor = rotCfg.balanceMonth === ymOf(P) && typeof rotCfg.balance === 'number' ? rotCfg.balance : null;
 
   const picker = `<div class="plan-month">
       <button class="plan-step" onclick="planShift(-1)" ${P <= cur ? 'disabled' : ''} aria-label="Monat zurück">‹</button>
@@ -4354,20 +4587,24 @@ function renderPlanPanel(plan) {
       <button class="plan-step" onclick="planShift(1)" aria-label="Monat vor">›</button>
     </div>`;
   const head = `<div class="plan-head"><h2>Monatsplan</h2>${picker}</div>`;
+  // Das Monatsblatt: alles zu diesem Monat auf einer A4-Seite
+  const print = `<button class="plan-print" onclick="openMonthSheet()" aria-label="Monatsblatt für ${long(P)} als A4 ansehen und drucken">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>A4-Blatt</button>`;
 
   if (!hasIrr) return `<div class="plan">
     ${head}
     <p class="reserve-note">Keine quartalsweisen, halbjährlichen oder jährlichen Kosten — ohne die braucht es kein Rotierkonto.</p>
+    <div class="plan-tools">${print}</div>
   </div>`;
 
   // Eine Zeile der Begründung
   const why = (label, val, cls, sub) => `<div class="plan-why${cls ? ' ' + cls : ''}">
       <span>${label}${sub ? `<small>${sub}</small>` : ''}</span>${val ? `<b>${val}</b>` : ''}</div>`;
 
-  let action, rows, foot, when = '';
-  if (P < S) {
-    // Vor dem Start: das Polster aufbauen
-    action = cushion - (balFor ?? 0);
+  const mv = rotMove(plan, P);
+  const { balFor, action } = mv;
+  let rows, foot, when = '';
+  if (mv.before) {
     when = `bis ${first(S)}`;
     rows = (cushion > 0.005
         ? why('Startpolster', signed(cushion), '', `deckt jede Rechnung der nächsten ${ROT_H} Monate`)
@@ -4375,28 +4612,17 @@ function renderPlanPanel(plan) {
       + (balFor !== null && !zero(balFor) ? why('Liegt schon auf dem Rotierkonto', signed(-balFor)) : '');
     foot = `<span>Ab ${long(S)} jeden Monat</span><b>${eur.format(rate)}</b>`;
   } else {
-    const items = irrItemsAt(P);
-    // Was direkt vom Rotierkonto abgebucht wird, muss nicht erst aufs
-    // Gehaltskonto geholt werden; der Rest schon.
-    const viaRot = items.filter(c => c.payer === ROT);
-    const viaPay = items.filter(c => c.payer !== ROT);
-    const duePay = viaPay.reduce((a, c) => a + c.amount, 0);
-    const start  = soll(P - 1), end = soll(P);
-    // Mit eingetragenem Kontostand gleicht dieselbe Überweisung aus, was aus
-    // den Vormonaten zu viel oder zu wenig drauf liegt.
-    const corr = balFor !== null ? start - balFor : 0;
-    action = rate - duePay + corr;
     rows = why('Monatsrate', signed(rate))
-      + (items.length
+      + (mv.items.length
           ? why(`Fällig im ${mon(P)}`, '', 'cap')
-            + viaPay.map(c => why(esc(c.name), signed(-c.amount), 'item')).join('')
-            + viaRot.map(c => why(esc(c.name), eur.format(c.amount), 'item aside', 'geht direkt vom Rotierkonto ab')).join('')
+            + mv.viaPay.map(c => why(esc(c.name), signed(-c.amount), 'item')).join('')
+            + mv.viaRot.map(c => why(esc(c.name), eur.format(c.amount), 'item aside', 'geht direkt vom Rotierkonto ab')).join('')
           : why(`Im ${mon(P)} wird nichts fällig`, '', 'quiet'))
       + (balFor === null ? ''
-          : zero(corr) ? why(`Kontostand am ${first(P)} passt zum Soll`, '', 'quiet')
-          : why('Ausgleich zum Soll-Stand', signed(corr), '',
-              `Soll am ${first(P)} ${eur.format(start)}, auf dem Konto ${eur.format(balFor)}`));
-    foot = `<span>Rotierkonto Ende ${mon(P)}</span><b>${eur.format(zero(end) ? 0 : end)}</b>`;
+          : zero(mv.corr) ? why(`Kontostand am ${first(P)} passt zum Soll`, '', 'quiet')
+          : why('Ausgleich zum Soll-Stand', signed(mv.corr), '',
+              `Soll am ${first(P)} ${eur.format(mv.start)}, auf dem Konto ${eur.format(balFor)}`));
+    foot = `<span>Rotierkonto Ende ${mon(P)}</span><b>${eur.format(zero(mv.end) ? 0 : mv.end)}</b>`;
   }
 
   const back = action < -0.005;
@@ -4415,8 +4641,8 @@ function renderPlanPanel(plan) {
   // Selten gebraucht, deshalb eingeklappt: der echte Kontostand und der Start
   const more = `<details class="plan-more">
     <summary>${balFor !== null
-      ? `Kontostand am ${first(P)}: ${eur.format(balFor)}`
-      : `Kontostand am ${first(P)} eintragen`}</summary>
+      ? `Kontostand ${day1(P)}: ${eur.format(balFor)}`
+      : `Kontostand ${day1(P)} eintragen`}</summary>
     <div class="rot-cfg">
       <label>Kontostand am ${first(P)}
         <input type="text" id="rot-bal" inputmode="decimal" placeholder="unbekannt"${balFor !== null ? ` value="${String(balFor).replace('.', ',')}"` : ''}>
@@ -4435,8 +4661,302 @@ function renderPlanPanel(plan) {
       <div class="plan-whys">${rows}</div>
       <div class="plan-foot">${foot}</div>
     </div>
-    ${more}
+    <div class="plan-tools">${more}${print}</div>
   </div>`;
+}
+
+// ── Monatsblatt ────────────────────────────────────────────────────────────
+// Ein Monat auf einer A4-Seite, als Karten wie ein Dashboard: oben die
+// Überweisungen zum Abhaken, darunter woraus sie sich ergeben — Einkommen,
+// Verteilung, Kosten, Rotierkonto. Erst als Vorschau in der App, von dort in
+// den Druckdialog des Browsers (dort lässt es sich auch als PDF sichern).
+function monthSheetHtml(P) {
+  const M     = household.members;
+  const plan  = rotPlan();
+  const long  = mk => new Date(Math.floor(mk / 12), mk % 12, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+  const mon   = mk => long(mk).split(' ')[0];
+  const short = mk => new Date(Math.floor(mk / 12), mk % 12, 1).toLocaleDateString('de-DE', { month: 'short' }).replace('.', '');
+  const first = mk => `01.${String(mk % 12 + 1).padStart(2, '0')}.${Math.floor(mk / 12)}`;
+  const zero  = v => Math.abs(v) < 0.005;
+  const money = v => eur.format(zero(v) ? 0 : v);
+  const cap   = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const share = (v, of) => of > 0 ? `${Math.round(v / of * 100)} %` : '';
+  const joint = hhJointName();
+
+  // Jedes Konto hat seine Farbe, überall auf dem Blatt dieselbe
+  const PERSON = ['cyan', 'pink', 'amber', 'teal'];
+  const acct = id => {
+    if (id === JOINT) return { name: joint, tone: 'blue' };
+    if (id === ROT)   return { name: 'Rotierkonto', tone: 'orange' };
+    if (id === SPAR)  return { name: hhHasSpar() ? hhSparName() : 'Bleibt gemeinsam', tone: 'lime' };
+    if (id === HH)    return { name: hhHhName(), tone: 'purple' };
+    const i = M.findIndex(m => m.id === id);
+    return { name: i < 0 ? 'Offen' : M[i].name, tone: i < 0 ? 'gray' : PERSON[i % PERSON.length] };
+  };
+  const pill = (id, label) => { const a = acct(id); return `<span class="ps-pill t-${a.tone}"><i></i>${esc(label || a.name)}</span>`; };
+  const dot  = tone => `<i class="ps-dot t-${tone}"></i>`;
+
+  const mv       = smoothOn() && plan.hasIrr ? rotMove(plan, P) : null;
+  const inRhythm = !!mv && !mv.before;
+  const costs    = costsInMonth(P);
+  // Im Rhythmus zählt statt der unregelmäßigen Rechnungen die Monatsrate
+  const running  = costs.filter(c => !(inRhythm && c.irr)).sort((a, b) => b.amount - a.amount);
+  const runSum   = running.reduce((a, c) => a + c.amount, 0);
+  const s        = hhIncome() === 'shared' ? sharedSettle(P, baseAt(P)) : null;
+  const has      = !!s && s.has;
+  const paid     = paidByAccount(P);
+  const expAll   = s ? s.C : runSum + (inRhythm ? plan.rate : 0);
+
+  // ── Überweisungen
+  const moves = [];
+  if (has) {
+    M.forEach((m, i) => {
+      const d = s.balance[i];
+      if (zero(d)) return;
+      // Die Begründung als Rechnung, so herum, dass der Betrag herauskommt
+      const wageOwn = payTo(m) === m.id ? getInc(P, m.id) : 0;
+      const owedT = `steht zu ${money(s.owed[i])}`;
+      const wageT = wageOwn ? `Lohn aufs eigene Konto ${money(wageOwn)}` : '';
+      const paidT = paid[m.id] ? `selbst gezahlt ${money(paid[m.id])}` : '';
+      moves.push(d > 0
+        ? { from: JOINT, to: m.id, amount: d,
+            why: cap(owedT + (paidT ? ` + ${paidT}` : '') + (wageT ? ` − ${wageT}` : '')) }
+        : { from: m.id, to: JOINT, amount: -d,
+            why: cap([wageT, paidT, owedT].filter(Boolean).join(' − ')) });
+    });
+    if (s.toHh > 0.005)
+      moves.push({ from: JOINT, to: HH, amount: s.toHh, why: 'Fester Betrag für den Haushalt' });
+  }
+  const notes = [];
+  if (mv) {
+    const why = mv.before
+      ? [`Startpolster ${money(plan.cushion)}`,
+         mv.balFor ? `liegt schon drauf ${money(mv.balFor)}` : '',
+         `bis ${first(plan.S)}`].filter(Boolean).join(', ')
+      : `Monatsrate ${money(plan.rate)}`
+        + mv.viaPay.map(c => ` − ${c.name} ${money(c.amount)}`).join('')
+        + (mv.balFor !== null && !zero(mv.corr)
+            ? ` ${mv.corr < 0 ? '−' : '+'} Ausgleich zum Soll-Stand ${money(Math.abs(mv.corr))}` : '');
+    if (zero(mv.action)) notes.push(`Rotierkonto: nichts zu überweisen. ${why}.`);
+    else moves.push(mv.action > 0
+      ? { from: JOINT, to: ROT, amount: mv.action, why }
+      : { from: ROT, to: JOINT, amount: -mv.action, why });
+  }
+  if (has && s.rest > 0.005)
+    moves.push({ from: JOINT, to: SPAR, amount: s.rest, late: true,
+      why: 'Was nach Kosten und Auszahlungen übrig ist' });
+  else if (has && s.rest < -0.005)
+    notes.push(`Der Monat geht nicht auf: es fehlen ${money(-s.rest)}.`);
+  if (!has && s)
+    notes.push(`Für ${mon(P)} ist noch kein Einkommen eingetragen. Auszahlungen und Sparbetrag fehlen deshalb auf diesem Blatt.`);
+  // Erst was aufs Gehaltskonto kommt, dann was davon abgeht, zuletzt der Rest
+  const rank = v => v.late ? 2 : v.to === JOINT ? 0 : 1;
+  moves.sort((a, b) => rank(a) - rank(b));
+
+  const cardMoves = `<section class="ps-card">
+      <header><h2>Überweisungen</h2>${moves.length ? `<em class="ps-count">${moves.length}</em>` : ''}</header>
+      ${moves.map(v => `<div class="ps-move">
+          <i class="ps-box"></i>
+          <div class="ps-route">${pill(v.from)}<i class="ps-arrow"></i>${pill(v.to)}${v.late ? '<span class="ps-tag t-amber">am Monatsende</span>' : ''}</div>
+          <b>${money(v.amount)}</b>
+          <small>${esc(v.why)}</small>
+        </div>`).join('') || '<p class="ps-note">In diesem Monat ist nichts zu überweisen.</p>'}
+      ${notes.map(n => `<p class="ps-note">${esc(n)}</p>`).join('')}
+    </section>`;
+
+  // ── Kennzahlen
+  const kpi = (tone, label, val, sub) => `<div class="ps-kpi">
+      <span>${dot(tone)}${label}</span><b>${val}</b><small>${sub}</small></div>`;
+  const kpis = has
+    ? kpi('blue', 'Einkommen', money(s.T), 'alles zusammen')
+      + kpi('coral', 'Ausgaben', money(s.C), `${share(s.C, s.T)} vom Einkommen`)
+      + kpi('cyan', 'Überschuss', money(s.S), `${share(s.S, s.T)} vom Einkommen`)
+      + (s.rest >= 0
+          ? kpi('lime', hhHasSpar() ? `Aufs ${esc(hhSparName())}` : 'Bleibt gemeinsam', money(s.rest), `${share(s.rest, s.T)} vom Einkommen`)
+          : kpi('coral', 'Es fehlen', money(-s.rest), 'der Monat geht nicht auf'))
+    : kpi('coral', 'Ausgaben', money(expAll), `im ${mon(P)}`)
+      + kpi('gray', 'Laufende Kosten', money(runSum), `${running.length} Posten`)
+      + (inRhythm ? kpi('orange', 'Rate Rotierkonto', money(plan.rate), 'jeden Monat') : '');
+
+  // ── Verteilung und Einkommen
+  let rowMoney = '';
+  if (has) {
+    const parts = [{ tone: 'coral', label: 'Ausgaben', v: s.C },
+      ...M.map((m, i) => ({ tone: acct(m.id).tone, label: m.name, v: s.owed[i] - s.prevs[i] })),
+      ...(s.toHh > 0.005 ? [{ tone: 'purple', label: hhHhName(), v: s.toHh }] : []),
+      ...(s.rest > 0.005 ? [{ tone: 'lime', label: hhHasSpar() ? hhSparName() : 'Bleibt gemeinsam', v: s.rest }] : [])]
+      .filter(p => p.v > 0.005);
+    const other = getInc(P, 'other');
+    // Die Farbe sagt, wo es landet; ausgeschrieben nur, was nicht aufs Gehaltskonto geht
+    const incs = [...M.map(m => ({ label: `Lohn ${m.name}`, v: getInc(P, m.id), to: payTo(m) === m.id ? m.id : JOINT,
+        tag: payTo(m) === m.id ? 'eigenes Konto' : '' })),
+      ...(other ? [{ label: 'Sonstige Einnahmen', v: other, to: JOINT, tag: '' }] : [])].filter(x => x.v);
+    rowMoney = `<div class="ps-grid two">
+        <section class="ps-card">
+          <header><h2>Wohin das Einkommen geht</h2></header>
+          <div class="ps-stack">${parts.map(p => `<i class="t-${p.tone}" style="flex:${Math.max(p.v, s.T * 0.012).toFixed(2)}">${p.v / s.T >= 0.06 ? share(p.v, s.T) : ''}</i>`).join('')}</div>
+          <div class="ps-legend">${parts.map(p => `<div>${dot(p.tone)}<span>${esc(p.label)}</span><b>${money(p.v)}</b></div>`).join('')}</div>
+        </section>
+        <section class="ps-card">
+          <header><h2>Einkommen</h2><b>${money(s.T)}</b></header>
+          <div class="ps-stack thin">${incs.map(x => `<i class="t-${acct(x.to).tone}" style="flex:${x.v}"></i>`).join('')}</div>
+          <div class="ps-legend one">${incs.map(x => `<div>${dot(acct(x.to).tone)}<span>${esc(x.label)}${x.tag ? `<span class="ps-tag t-${acct(x.to).tone}">${esc(x.tag)}</span>` : ''}</span><b>${money(x.v)}</b></div>`).join('')}</div>
+        </section>
+      </div>`;
+  }
+
+  // ── Kosten: Ring nach Kategorie, daneben jeder Posten
+  const CATTONE = ['lime', 'blue', 'purple', 'orange', 'pink', 'cyan'];
+  const catOf = c => { const sub = subs.find(x => x.id === c.id); return sub ? (sub.cat || 'Sonstiges') : 'Einmalig'; };
+  const byCat = {};
+  running.forEach(c => { const k = catOf(c); byCat[k] = (byCat[k] || 0) + c.amount; });
+  let cats = Object.entries(byCat).map(([name, v]) => ({ name, v })).sort((a, b) => b.v - a.v);
+  if (cats.length > CATTONE.length) {
+    const rest = cats.slice(CATTONE.length - 1);
+    cats = [...cats.slice(0, CATTONE.length - 1), { name: 'Weitere', v: rest.reduce((a, c) => a + c.v, 0), rest: rest.map(c => c.name) }];
+  }
+  cats.forEach((c, i) => { c.tone = c.name === 'Weitere' ? 'gray' : CATTONE[i]; });
+  const toneOfCat = name => (cats.find(c => c.name === name) || cats.find(c => c.rest && c.rest.includes(name)) || { tone: 'gray' }).tone;
+  // Ring: Umfang 100, jedes Stück ein Bogen mit kleiner Lücke
+  let at = 0;
+  const arcs = runSum > 0 ? cats.map(c => {
+    const len = c.v / runSum * 100, gap = cats.length > 1 ? 1.2 : 0;
+    const arc = `<circle class="t-${c.tone}" cx="21" cy="21" r="15.915" stroke-dasharray="${Math.max(len - gap, .4).toFixed(2)} ${(100 - Math.max(len - gap, .4)).toFixed(2)}" stroke-dashoffset="${(25 - at).toFixed(2)}"/>`;
+    at += len;
+    return arc;
+  }).join('') : '';
+  // Ab 21 Posten läuft die Liste dreispaltig über die ganze Breite
+  const wide = running.length > 20;
+  const cardCosts = `<section class="ps-card ps-flow">
+      <header><h2>Kosten im ${mon(P)}</h2>${inRhythm
+        ? `<span class="ps-eq">Laufende Kosten <b>${money(runSum)}</b> + Monatsrate Rotierkonto <b>${money(plan.rate)}</b> =</span>` : ''}<b>${money(expAll)}</b></header>
+      ${running.length ? `<div class="ps-costs${wide ? ' wide' : ''}">
+        <div class="ps-ring">
+          <svg viewBox="0 0 42 42" aria-hidden="true"><circle class="track" cx="21" cy="21" r="15.915"/>${arcs}</svg>
+          <div><b>${running.length}</b><small>Posten</small></div>
+        </div>
+        <div class="ps-legend one cats">${cats.map(c => `<div>${dot(c.tone)}<span>${esc(c.name)}</span><b>${money(c.v)}</b></div>`).join('')}</div>
+        <div class="ps-list">${running.map(c => `<div>${dot(toneOfCat(catOf(c)))}<span>${esc(c.name)}${c.payer && c.payer !== JOINT ? `<span class="ps-tag t-${acct(c.payer).tone}">${esc(acct(c.payer).name)}</span>` : ''}</span><b>${money(c.amount)}</b></div>`).join('')}</div>
+      </div>` : '<p class="ps-note">Keine laufenden Kosten in diesem Monat.</p>'}
+    </section>`;
+
+  // ── Rotierkonto: was die nächsten zwölf Monate fällig wird
+  let cardRot = '';
+  if (mv) {
+    const from = mv.before ? plan.S : P;
+    const due  = Array.from({ length: 12 }, (_, i) => ({ mk: from + i, v: irrDueAt(from + i) }));
+    const top  = Math.max(plan.rate, ...due.map(d => d.v)) || 1;
+    const bars = due.map(d => `<div class="${d.mk === P ? 'now' : ''}">
+        <span>${d.v > 0.005 ? Math.round(d.v).toLocaleString('de-DE') : ''}</span>
+        <i><b style="height:${d.v > 0.005 ? Math.max(d.v / top * 100, 4).toFixed(1) : 0}%"></b></i>
+        <em>${short(d.mk)}</em>
+      </div>`).join('');
+    const facts = mv.before
+      ? `<div><span>Startpolster bis ${first(plan.S)}</span><b>${money(plan.cushion)}</b></div>
+         <div><span>Danach jeden Monat</span><b>${money(plan.rate)}</b></div>`
+      : `<div><span>Soll-Stand am ${first(P)}</span><b>${money(mv.start)}</b></div>
+         <div><span>Fällig im ${mon(P)}</span><b>${money(mv.items.reduce((a, c) => a + c.amount, 0))}</b></div>
+         <div><span>Soll-Stand Ende ${mon(P)}</span><b>${money(mv.end)}</b></div>`;
+    cardRot = `<section class="ps-card">
+        <header><h2>Rotierkonto</h2><span class="ps-tag t-orange">Rate ${money(plan.rate)} im Monat</span></header>
+        <div class="ps-rot">
+          <div class="ps-bars"><u style="bottom:${(4.4 + plan.rate / top * 12.2).toFixed(2)}mm"></u>${bars}</div>
+          <div class="ps-facts">
+            ${facts}
+            ${!mv.before && mv.items.length ? `<p>${mv.items.map(c => `<span class="ps-tag t-orange">${esc(c.name)} ${money(c.amount)}</span>`).join('')}</p>` : ''}
+          </div>
+        </div>
+      </section>`;
+  }
+
+  const today = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  return `<div class="ps ${sheetTheme === 'light' ? 'light' : 'dark'}">
+    <header class="ps-head">
+      <div><p>Monatsplan</p><h1>${long(P)}</h1></div>
+      <p>${household.name ? `<span class="ps-tag t-gray">${esc(household.name)}</span>` : ''}Stand ${today}</p>
+    </header>
+    <div class="ps-kpis">${kpis}</div>
+    ${cardMoves}
+    ${rowMoney}
+    ${cardCosts}
+    ${cardRot}
+  </div>`;
+}
+
+// Dunkel wie die App oder hell, um Tinte zu sparen — die Wahl bleibt gemerkt
+let sheetTheme = 'dark';
+try { if (localStorage.getItem('turnus:sheet-theme') === 'light') sheetTheme = 'light'; } catch (e) {}
+
+// Die Vorschau zeigt die A4-Seite verkleinert auf Bildschirmbreite. Ist das
+// Blatt etwas zu lang für eine Seite, wird es als Ganzes kleiner gesetzt —
+// bis 80 %, darunter läuft es lieber auf eine zweite Seite.
+function fitMonthSheet() {
+  const page = document.querySelector('#print-sheet .pv-page');
+  const ps   = page && page.querySelector('.ps');
+  if (!ps) return;
+  const MM = 96 / 25.4, ROOM = 268;
+  page.style.zoom = 1;
+  ps.style.setProperty('--fit', 1);
+  const h = ps.offsetHeight / MM;
+  ps.style.setProperty('--fit', (h > ROOM && h <= ROOM / 0.8 ? ROOM / h : 1).toFixed(4));
+  page.style.zoom = Math.min(1, (window.innerWidth - 24) / (210 * MM)).toFixed(4);
+}
+
+function openMonthSheet() {
+  let el = $("print-sheet");
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'print-sheet';
+    document.body.appendChild(el);
+  }
+  el.innerHTML = `<div class="pv-bar">
+      <button class="pv-close" onclick="closeMonthSheet()" aria-label="Vorschau schließen">✕</button>
+      <div class="seg">
+        <button type="button" class="${sheetTheme === 'dark' ? 'active' : ''}" onclick="setSheetTheme('dark')">Dunkel</button>
+        <button type="button" class="${sheetTheme === 'light' ? 'active' : ''}" onclick="setSheetTheme('light')">Hell</button>
+      </div>
+      <button class="pv-print" onclick="printMonthSheet()">Drucken</button>
+    </div>
+    <div class="pv-stage"><div class="pv-page">${monthSheetHtml(planMk())}</div></div>`;
+  document.documentElement.classList.add('sheet-open');
+  fitMonthSheet();
+  el.scrollTop = 0;
+  window.addEventListener('resize', fitMonthSheet);
+  document.addEventListener('keydown', sheetKey);
+}
+const sheetKey = e => { if (e.key === 'Escape') closeMonthSheet(); };
+
+function closeMonthSheet() {
+  sheetTitleBack();
+  document.documentElement.classList.remove('sheet-open');
+  window.removeEventListener('resize', fitMonthSheet);
+  document.removeEventListener('keydown', sheetKey);
+  const el = $("print-sheet");
+  if (el) el.innerHTML = '';
+}
+
+function setSheetTheme(t) {
+  sheetTheme = t === 'light' ? 'light' : 'dark';
+  try { localStorage.setItem('turnus:sheet-theme', sheetTheme); } catch (e) {}
+  if (document.documentElement.classList.contains('sheet-open')) openMonthSheet();
+}
+
+// Der Seitentitel wird zum Dateinamen, wenn das Blatt als PDF gesichert wird.
+// Zurückgesetzt wird er, wenn der Druckdialog zu ist — meldet der Browser das
+// nicht, dann beim nächsten Tippen oder beim Schließen der Vorschau.
+let printTitle = null;
+function sheetTitleBack() {
+  window.removeEventListener('afterprint', sheetTitleBack);
+  document.removeEventListener('pointerdown', sheetTitleBack, true);
+  if (printTitle !== null) { document.title = printTitle; printTitle = null; }
+}
+function printMonthSheet() {
+  if (typeof window.print !== 'function') { showToast('Drucken wird hier nicht unterstützt'); return; }
+  if (printTitle === null) printTitle = document.title;
+  document.title = `Monatsplan ${ymOf(planMk())}`;
+  window.addEventListener('afterprint', sheetTitleBack);
+  setTimeout(() => { if (printTitle !== null) document.addEventListener('pointerdown', sheetTitleBack, true); }, 400);
+  window.print();
 }
 
 async function planShift(n) {
