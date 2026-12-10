@@ -1,6 +1,6 @@
 {
  "product": "line6-hx-stomp",
- "updatedAt": "2026-12-09T06:45:00+01:00",
+ "updatedAt": "2026-12-10T06:50:00+01:00",
  "ads": [
   {
    "kaCondition": "Sehr Gut",
@@ -59,6 +59,11 @@
    "checks": [
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 420
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 420
     }
@@ -124,7 +129,7 @@
    "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-brandneu-mit-impulse-responses/3591283180-74-3124",
    "title": "Line 6 HX Stomp - BRANDNEU - mit Impulse Responses",
    "place": "49080 Osnabrück",
-   "price": 475,
+   "price": 450,
    "priceType": "fest",
    "postedAt": "2026-12-05",
    "photos": 6,
@@ -171,9 +176,25 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 475
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 450
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "prices": [
+    {
+     "price": 475,
+     "at": "2026-12-05T12:00:00+01:00"
+    },
+    {
+     "price": 450,
+     "at": "2026-12-10T06:50:00+01:00",
+     "note": "gesehen, geändert seit dem letzten Abruf"
+    }
+   ]
   },
   {
    "kaCondition": "Sehr Gut",
@@ -365,6 +386,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 469
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 469
     }
    ],
    "rev": 2
@@ -374,7 +400,7 @@
    "productId": "line6-hx-stomp",
    "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-modeler/3589506419-74-17516",
    "title": "Line 6 HX Stomp Modeler",
-   "price": 450,
+   "price": 440,
    "priceType": "vb",
    "place": "92342 Freystadt",
    "postedAt": "2026-12-03",
@@ -443,10 +469,26 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 440
     }
    ],
    "rev": 2,
-   "relistOf": "3589359865"
+   "relistOf": "3589359865",
+   "prices": [
+    {
+     "price": 450,
+     "at": "2026-12-03T12:00:00+01:00"
+    },
+    {
+     "price": 440,
+     "at": "2026-12-10T06:50:00+01:00",
+     "note": "gesehen, geändert seit dem letzten Abruf"
+    }
+   ]
   },
   {
    "id": "3589459177",
@@ -520,6 +562,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 449
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 449
     }
@@ -669,6 +716,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 450
     }
    ],
    "rev": 2
@@ -729,6 +781,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 405
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 405
     }
@@ -797,6 +854,11 @@
     },
     {
      "at": "2026-12-06T17:15:00+01:00",
+     "online": true,
+     "price": 650
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 650
     }
@@ -881,6 +943,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 420
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 420
     }
@@ -987,6 +1054,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 500
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 500
     }
    ],
    "rev": 2
@@ -1057,6 +1129,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 450
     }
@@ -1141,6 +1218,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 650
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 650
     }
    ],
    "rev": 2
@@ -1215,6 +1297,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 480
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 480
     }
@@ -1310,6 +1397,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 479
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 479
     }
    ],
    "rev": 2
@@ -1396,6 +1488,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 455
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 455
     }
    ],
    "rev": 2
@@ -1464,9 +1561,18 @@
      "at": "2026-12-06T17:15:00+01:00",
      "online": true,
      "price": 430
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": false
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "status": "archiv",
+   "lastSeenAt": "2026-12-06T17:15:00+01:00",
+   "removedAt": "2026-12-10T06:50:00+01:00",
+   "removedApprox": true,
+   "removedReason": "weg"
   },
   {
    "id": "3577841157",
@@ -1555,6 +1661,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 500
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 500
     }
    ],
    "rev": 2
@@ -1625,6 +1736,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 580
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 580
     }
@@ -1703,6 +1819,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 525
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 525
     }
@@ -1983,6 +2104,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 427
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 427
     }
    ],
    "rev": 2
@@ -2076,6 +2202,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 440
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 440
     }
    ],
    "rev": 2
@@ -2156,6 +2287,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 490
     }
    ],
    "rev": 2
@@ -2221,6 +2357,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 550
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 550
     }
@@ -2313,6 +2454,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 455
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 455
     }
@@ -2447,6 +2593,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 490
     }
    ],
    "rev": 2
@@ -2513,6 +2664,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 450
     }
@@ -2618,6 +2774,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 470
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 470
     }
    ],
    "rev": 2
@@ -2720,9 +2881,18 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": false
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "status": "archiv",
+   "lastSeenAt": "2026-12-09T06:45:00+01:00",
+   "removedAt": "2026-12-10T06:50:00+01:00",
+   "removedApprox": true,
+   "removedReason": "weg"
   },
   {
    "id": "3513653710",
@@ -2824,6 +2994,11 @@
      "at": "2026-12-09T06:45:00+01:00",
      "online": true,
      "price": 449
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 449
     }
    ],
    "rev": 2
@@ -2914,6 +3089,11 @@
     },
     {
      "at": "2026-12-09T06:45:00+01:00",
+     "online": true,
+     "price": 490
+    },
+    {
+     "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 490
     }
