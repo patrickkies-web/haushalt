@@ -1,6 +1,6 @@
 {
  "product": "line6-hx-stomp",
- "updatedAt": "2026-12-10T06:50:00+01:00",
+ "updatedAt": "2026-12-11T06:45:00+01:00",
  "ads": [
   {
    "kaCondition": "Sehr Gut",
@@ -66,6 +66,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 420
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 420
     }
    ],
    "rev": 2
@@ -129,7 +134,7 @@
    "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-brandneu-mit-impulse-responses/3591283180-74-3124",
    "title": "Line 6 HX Stomp - BRANDNEU - mit Impulse Responses",
    "place": "49080 Osnabrück",
-   "price": 450,
+   "price": 470,
    "priceType": "fest",
    "postedAt": "2026-12-05",
    "photos": 6,
@@ -181,6 +186,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 470
     }
    ],
    "rev": 2,
@@ -192,6 +202,11 @@
     {
      "price": 450,
      "at": "2026-12-10T06:50:00+01:00",
+     "note": "gesehen, geändert seit dem letzten Abruf"
+    },
+    {
+     "price": 470,
+     "at": "2026-12-11T06:45:00+01:00",
      "note": "gesehen, geändert seit dem letzten Abruf"
     }
    ]
@@ -391,6 +406,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 469
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 469
     }
    ],
    "rev": 2
@@ -474,6 +494,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 440
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 440
     }
    ],
    "rev": 2,
@@ -495,7 +520,7 @@
    "productId": "line6-hx-stomp",
    "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-gitarren-effektgeraet/3589459177-74-18652",
    "title": "Line 6 HX Stomp Gitarren-Effektgerät",
-   "price": 449,
+   "price": 425,
    "priceType": "fest",
    "place": "35418 Buseck",
    "postedAt": "2026-12-03",
@@ -569,6 +594,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 449
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 425
     }
    ],
    "rev": 2,
@@ -580,6 +610,11 @@
     {
      "price": 449,
      "at": "2026-12-05T06:50:00+01:00",
+     "note": "gesehen, geändert seit dem letzten Abruf"
+    },
+    {
+     "price": 425,
+     "at": "2026-12-11T06:45:00+01:00",
      "note": "gesehen, geändert seit dem letzten Abruf"
     }
    ]
@@ -721,9 +756,18 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": false
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "status": "archiv",
+   "lastSeenAt": "2026-12-10T06:50:00+01:00",
+   "removedAt": "2026-12-11T06:45:00+01:00",
+   "removedApprox": true,
+   "removedReason": "weg"
   },
   {
    "id": "3589297311",
@@ -788,6 +832,10 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 405
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": false
     }
    ],
    "rev": 2,
@@ -801,7 +849,12 @@
      "at": "2026-12-05T06:50:00+01:00",
      "note": "gesehen, geändert seit dem letzten Abruf"
     }
-   ]
+   ],
+   "status": "archiv",
+   "lastSeenAt": "2026-12-10T06:50:00+01:00",
+   "removedAt": "2026-12-11T06:45:00+01:00",
+   "removedApprox": true,
+   "removedReason": "weg"
   },
   {
    "id": "3587876003",
@@ -859,6 +912,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 650
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 650
     }
@@ -948,6 +1006,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 420
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 420
     }
@@ -1059,6 +1122,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 500
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 500
     }
    ],
    "rev": 2
@@ -1134,6 +1202,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 450
     }
@@ -1223,6 +1296,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 650
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 650
     }
    ],
    "rev": 2
@@ -1302,6 +1380,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 480
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 480
     }
@@ -1402,6 +1485,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 479
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 479
     }
    ],
    "rev": 2
@@ -1491,6 +1579,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 455
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 455
     }
@@ -1666,6 +1759,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 500
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 500
     }
    ],
    "rev": 2
@@ -1741,6 +1839,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 580
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 580
     }
@@ -1824,6 +1927,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 525
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 525
     }
@@ -2109,6 +2217,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 427
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 427
     }
    ],
    "rev": 2
@@ -2292,6 +2405,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 490
     }
    ],
    "rev": 2
@@ -2362,6 +2480,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 550
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 550
     }
@@ -2459,6 +2582,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 455
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 455
     }
@@ -2598,6 +2726,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 490
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 490
     }
    ],
    "rev": 2
@@ -2669,6 +2802,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 450
     }
@@ -2777,6 +2915,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 470
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 470
     }
@@ -2999,6 +3142,11 @@
      "at": "2026-12-10T06:50:00+01:00",
      "online": true,
      "price": 449
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
+     "online": true,
+     "price": 449
     }
    ],
    "rev": 2
@@ -3094,6 +3242,11 @@
     },
     {
      "at": "2026-12-10T06:50:00+01:00",
+     "online": true,
+     "price": 490
+    },
+    {
+     "at": "2026-12-11T06:45:00+01:00",
      "online": true,
      "price": 490
     }
