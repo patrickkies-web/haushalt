@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EFE9">
+<title>Anbau komplett – 3D-Modelle</title>
+<style>
+:root{--bg-accent:#E6EBE6;--text-accent:#33574A;--border-accent:#33574A;--bg-neutral:#EAE6DE;--border:#E2DCD1;--text-secondary:#6E675C;--text-primary:#16130F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F2EFE9;color:#16130F;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 6px}.top a{color:#33574A;text-decoration:none;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:4px 0 2px}.sub{color:#6E675C;font-size:13px;margin:0 0 6px}
+button{font:inherit;font-size:13px;color:#16130F;background:#FBFAF7;border:1px solid #E2DCD1;border-radius:999px;padding:5px 12px;cursor:pointer}
+input[type=range]{accent-color:#33574A}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./">← Alle Modelle</a></div>
+<h1>Anbau komplett</h1>
+<p class="sub">Mauern, Fußpfetten, 9 Holzbalken, 9 Dachschrägen bis zum First und die geplante Dämmung von Wand und Decke. Alle Maße in mm nach Aufmaß.</p>
+<h2 class="sr-only">Drehbares 3D-Modell des kompletten Anbaus mit Mauern, Fußpfetten, neun Holzbalken, neun Dachschrägen bis zum First und der geplanten Innendämmung von Wand und Decke, alle Maße in Millimetern nach Aufmaß</h2>
+<style>
+.sel{background:var(--bg-accent)!important;color:var(--text-accent)!important;border-color:var(--border-accent)!important}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.row button{font-size:13px;padding:4px 10px}
+#cv{width:100%;height:420px;touch-action:none;overscroll-behavior:contain;border-radius:12px;background:var(--bg-neutral);overflow:hidden}
+#cv canvas{display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ck{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-bottom:0.5px solid var(--border)}
+.ck span:last-child{text-align:right}
+</style>
+<div class="row"><button id="vS">Schräg</button><button id="vI">Innen vom Wohnhaus</button><button id="vO">Von oben</button><button id="vQ">Querschnitt</button></div>
+<div class="row"><button id="tM">Mauer</button><button id="tD">Dachschrägen</button><button id="tI">Dämmung geplant</button><button id="tL">Maße</button><button id="tB">Beschriftung</button></div>
+<div id="cv"></div>
+<div id="mo" style="font-size:13px;color:var(--text-secondary);min-height:20px;margin:6px 0">1 Finger: drehen. 2 Finger: zoomen und verschieben. Doppeltipp: Ansicht zurück.</div>
+<div class="row"><span style="font-size:13px;color:var(--text-secondary)">Dachneigung</span><button id="d0">46,0°</button><button id="d1">46,85°</button><button id="d2">48,7°</button></div>
+<div id="pl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const S=0.001,$=id=>document.getElementById(id),cm=v=>(Math.round(v)/10).toFixed(1).replace('.',','),mm=v=>Math.round(v).toLocaleString('de-DE');
+// Aufmaß (mm): x quer (Wand B −, Wand C +, 0 = Raummitte), y längs ab Innenfläche Wand A, z über Fertigfußboden
+const XB=-2630,XC=2630,TW=250,LC=6960,LB=7050,ZK=2730,ZP0=2745,ZP1=2810,ZJ1=3050,XR=37,PB=[-2770,-2630],PC=[2704,2844];
+const J=[[110,245],[657,794],[1434,1572],[2232,2367],[3047,3187],[3892,4027],[4744,4882],[5590,5726],[6430,6565]];
+const R=[[40,110],[794,864],[1572,1642],[2367,2437],[3187,3257],[4027,4097],[4882,4952],[5726,5796],[6565,6635]];
+const FB=168,FC=148,DEGS=[46.0,46.85,48.7];
+let DI=1,wallOn=true,roofOn=true,insOn=true,dimOn=false,labOn=true,view='S',LBL=[];
+const box=$('cv'),DPR=Math.min(window.devicePixelRatio||1,2),ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(DPR);ren.setClearColor(0,0);ren.outputEncoding=THREE.sRGBEncoding;ren.localClippingEnabled=true;box.appendChild(ren.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.02,80);
+scene.add(new THREE.HemisphereLight(0xffffff,0xb9b0a3,0.75));const sun=new THREE.DirectionalLight(0xfff3e2,0.65);sun.position.set(-4,9,-3);scene.add(sun);const fill=new THREE.DirectionalLight(0xffffff,0.25);fill.position.set(5,3,8);scene.add(fill);
+const M=(c,o)=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:o!==undefined,opacity:o===undefined?1:o,depthWrite:o===undefined||o>0.6});
+const MT={stone:M(0xb9ae9d),stoneT:M(0xb9ae9d,0.35),mortar:M(0x9d978d),wood:M(0xc89b62),joist:M(0xbf8f57),raft:M(0xa9773f),floor:M(0xd9d3c9),house:M(0xcfc6b8,0.28),fib:M(0x9a7a4c,0.8),fibT:M(0xa98a5c,0.42),plaster:M(0xf3efe7,0.85),gk:M(0xf6f4ef,0.9),bahn:M(0x5b93c4,0.75)};
+const V=(x,y,z)=>new THREE.Vector3(x*S,z*S,y*S);
+let grp=null,rf=null,ins=null,wl=null,dm=null,lb=null;
+function boxm(g,x0,x1,y0,y1,z0,z1,m){const o=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1-x0)*S,Math.abs(z1-z0)*S,Math.abs(y1-y0)*S),m);o.position.copy(V((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));g.add(o);return o}
+function prism(g,pts,y0,d,m){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0]*S,p[1]*S):s.moveTo(p[0]*S,p[1]*S));const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:d*S,bevelEnabled:false}),m);o.position.z=y0*S;g.add(o);return o}
+function plan(g,pts,z0,z1,m){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0]*S,p[1]*S):s.moveTo(p[0]*S,p[1]*S));const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:(z1-z0)*S,bevelEnabled:false}),m);o.rotation.x=Math.PI/2;o.position.y=z1*S;g.add(o);return o}
+function lab(g,txt,x,y,z,sc){const c=document.createElement('canvas'),f=34,k=c.getContext('2d');k.font=f+'px sans-serif';const w=Math.ceil(k.measureText(txt).width)+22;c.width=w;c.height=f+16;const q=c.getContext('2d');q.fillStyle='rgba(255,255,255,0.95)';q.fillRect(0,0,w,c.height);q.strokeStyle='#777';q.strokeRect(0.5,0.5,w-1,c.height-1);q.fillStyle='#1f1f1f';q.font=f+'px sans-serif';q.textBaseline='middle';q.fillText(txt,11,c.height/2);
+const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,toneMapped:false}));const h=(sc||1)*0.26;sp.scale.set(h*w/c.height,h,1);sp.position.copy(V(x,y,z));sp.renderOrder=9;if(g!==dm){sp.visible=labOn;LBL.push(sp)}g.add(sp)}
+function line(g,pts){const a=[];pts.forEach(p=>a.push(p[0]*S,p[2]*S,p[1]*S));const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(a,3));g.add(new THREE.LineSegments(ge,new THREE.LineBasicMaterial({color:0x333333,depthTest:false})))}
+function dim(g,a,b,z,txt,o){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),n=[-dy/L*(o||0),dx/L*(o||0)],A=[a[0]+n[0],a[1]+n[1]],B=[b[0]+n[0],b[1]+n[1]];line(g,[[A[0],A[1],z],[B[0],B[1],z],[A[0],A[1],z-50],[A[0],A[1],z+50],[B[0],B[1],z-50],[B[0],B[1],z+50]]);lab(g,txt,(A[0]+B[0])/2,(A[1]+B[1])/2,z+110,0.75)}
+function vdim(g,x,y,z0,z1,txt){line(g,[[x,y,z0],[x,y,z1],[x-60,y,z0],[x+60,y,z0],[x-60,y,z1],[x+60,y,z1]]);lab(g,txt,x,y,(z0+z1)/2,0.75)}
+function geo(){const a=DEGS[DI]*Math.PI/180,t=Math.tan(a),v=140/Math.cos(a);return{t,v,zr:ZP1+(XR-PB[1])*t,deg:DEGS[DI]}}
+function build(){if(grp){scene.remove(grp);grp.traverse(o=>{if(o.geometry)o.geometry.dispose()})}LBL=[];grp=new THREE.Group();scene.add(grp);const g=grp,G=geo(),t=G.t,v=G.v;
+wl=new THREE.Group();g.add(wl);rf=new THREE.Group();g.add(rf);ins=new THREE.Group();g.add(ins);dm=new THREE.Group();g.add(dm);
+plan(g,[[XB,0],[XC,0],[XC,LC],[XB,LB]],-20,0,MT.floor);
+// Mauern
+boxm(wl,XB-TW,XC+TW,-TW,0,0,ZK,MT.stone);boxm(wl,XB-TW,XB,0,LB,0,ZK,MT.stone);boxm(wl,XC,XC+TW,0,LC,0,ZK,MT.stone);
+const zt=x=>x<XR?ZP1+(x-PB[1])*t+v:ZP1+(PC[0]-x)*t+v;
+prism(wl,[[XB-TW,ZK],[XC+TW,ZK],[XC+TW,Math.max(ZK,zt(XC+TW))],[XR,zt(XR)],[XB-TW,Math.max(ZK,zt(XB-TW))]],-TW,TW,MT.stoneT);
+plan(wl,[[XC+TW,LC],[XB-TW,LB],[XB-TW,LB+300],[XC+TW,LC+300]],0,G.zr+400,MT.house);
+lab(wl,'Wand A (Giebel, Garten), innen 5260',0,-TW,ZK+250,0.85);lab(wl,'Wand B, innen 7050',XB-TW,3500,ZK+250,0.85);lab(wl,'Wand C, innen 6960',XC+TW,3500,ZK+250,0.85);lab(wl,'Wohnhaus',0,(LC+LB)/2+150,3600,0.85);lab(wl,'Giebeldreieck (Aufbau offen, Annahme)',XR,-TW,4300,0.7);
+// Mörtelbett, Mörtelstreifen, Fußpfetten
+boxm(g,PB[0],PB[1],0,LB,ZK,ZP0,MT.mortar);boxm(g,PC[0],PC[1],0,LC,ZK,ZP0,MT.mortar);boxm(g,XC,PC[0],0,LC,ZK,ZP1,MT.mortar);
+boxm(g,PB[0],PB[1],0,LB,ZP0,ZP1,MT.wood);boxm(g,PC[0],PC[1],0,LC,ZP0,ZP1,MT.wood);
+lab(g,'Fußpfette B 140 × 65, bündig',PB[0],600,ZP1+120,0.7);lab(g,'Fußpfette C 140 × 65, 74 eingerückt, Mörtelstreifen 74 × 80',PC[1],600,ZP1+120,0.7);
+// Holzbalken
+J.forEach((j,i)=>{boxm(g,PB[0],PC[1],j[0],j[1],ZP1,ZJ1,MT.joist);lab(g,'Balken '+(i+1),0,(j[0]+j[1])/2,ZJ1+120,0.65)});
+// Dachschrägen 70 × 140, Unterkante durch innere Oberkante Fußpfette, waagerechter Sitz auf der Pfette
+R.forEach((r,i)=>{const xsB=PB[1]-v/t,xsC=PC[0]+v/t;prism(rf,[[xsB,ZP1],[PB[1],ZP1],[XR,G.zr],[XR,G.zr+v],[xsB,ZP1]],r[0],r[1]-r[0],MT.raft);prism(rf,[[xsC,ZP1],[PC[0],ZP1],[XR,G.zr],[XR,G.zr+v],[xsC,ZP1]],r[0],r[1]-r[0],MT.raft);if(i===4||i===8)lab(rf,'Schräge '+(i+1)+' 70 × 140',XB+700,(r[0]+r[1])/2,ZP1+700*t+300,0.65)});
+lab(rf,'First: UK '+mm(G.zr)+', Mitte '+mm(G.zr+v/2)+', OK '+mm(G.zr+v)+' über FFB',XR,3500,G.zr+v+250,0.8);
+// geplante Innendämmung und Decke
+const fields=[[0,J[0][0]]];for(let i=0;i<J.length-1;i++)fields.push([J[i][1],J[i+1][0]]);fields.push([J[8][1],LC]);
+boxm(ins,XB,XB+160,0,LB,0,ZP1,MT.fibT);boxm(ins,XB+160,XB+FB,0,LB,0,ZP1,MT.plaster);boxm(ins,XC-140,XC,0,LC,0,ZP1,MT.fibT);boxm(ins,XC-FC,XC-140,0,LC,0,ZP1,MT.plaster);
+const xw0=XB+FB,xw1=XC-FC;
+fields.forEach(([a,b])=>{boxm(ins,XB,XB+160,a,b,ZP1,ZJ1,MT.fibT);boxm(ins,XC-140,XC,a,Math.min(b,LC),ZP1,ZJ1,MT.fibT);
+boxm(ins,xw0,xw1,a,b,ZP1+120,ZP1+132.5,MT.gk);boxm(ins,xw0,xw1,a,b,ZP1+162.5,ZJ1,MT.fib);boxm(ins,xw0,xw1,a,b,ZP1+161.5,ZP1+162.5,MT.bahn)});
+J.forEach(j=>{[j[0]-1,j[1]].forEach(y=>boxm(ins,xw0,xw1,y,y+1,ZP1+162.5,ZJ1,MT.bahn));boxm(ins,xw0,xw1,j[0]-1,j[1]+1,ZJ1,ZJ1+1,MT.bahn)});
+boxm(ins,xw0,xw1,0,LC,ZJ1+1,ZJ1+161,MT.fibT);
+lab(ins,'Wand B: Holzfaser 160 + Spachtel/Putz 8 = 168',XB+FB,1100,1500,0.7);lab(ins,'Wand C: Holzfaser 140 + Spachtel/Putz 8 = 148',XC-FC,1100,1500,0.7);
+lab(ins,'Decke: Balken 120 sichtbar, GK 12,5, Rahmen 30, Bahn in Schlaufen über die Balken',0,1900,ZP1-150,0.7);lab(ins,'Dämmung 77,5 zwischen, 2 × 80 über den Balken',0,4600,ZJ1+260,0.7);
+// Maße
+dim(dm,[XB,-120],[XC,-120],60,'5260 innen');dim(dm,[XC+TW+150,0],[XC+TW+150,LC],60,'Wand C 6960');dim(dm,[XB-TW-150,0],[XB-TW-150,LB],60,'Wand B 7050');
+let p=0;J.forEach((j,i)=>{dim(dm,[XC-500,p],[XC-500,j[0]],ZP1-200,mm(j[0]-p));p=j[1]});dim(dm,[XC-500,p],[XC-500,p+424],ZP1-200,'424 bis Wohnhaus (Kette)');
+vdim(dm,XB+400,40,0,ZK,'Mauerkrone 2730');vdim(dm,XB+700,40,0,ZP1,'Balken UK 2810');vdim(dm,XB+1000,40,0,ZJ1,'Balken OK 3050');vdim(dm,XR+150,40,0,G.zr,'First UK '+mm(G.zr));
+wl.visible=wallOn;rf.visible=roofOn;ins.visible=insOn;dm.visible=dimOn;draw()}
+// Ansichten und Bedienung
+const VW={S:[1.0,0.55,13,[0,1.8,3.2]],I:[0,0.06,5.0,[0,2.0,1.5]],O:[0,1.52,13,[0,1.5,3.4]],Q:[0,0.02,7.6,[0,3.6,2.8]]};
+let tg=[0,1.8,3.2],az=1,el=0.55,rad=13,clip=null;const clEl=v=>Math.max(-1.45,Math.min(1.52,v));
+function setView(v){view=v;const q=VW[v];az=q[0];el=q[1];rad=q[2];tg=q[3].slice();ren.clippingPlanes=v==='Q'?[new THREE.Plane(new THREE.Vector3(0,0,-1),2800*S)]:[];draw();ui()}
+function panBy(dx,dy){const w=2*rad*Math.tan(cam.fov*Math.PI/360)/420,c=Math.cos(az),s=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);tg[0]+=(-c*dx-s*se*dy)*w;tg[1]+=ce*dy*w;tg[2]+=(s*dx-c*se*dy)*w}
+let rq=false;function draw(){if(rq)return;rq=true;requestAnimationFrame(()=>{rq=false;cam.position.set(tg[0]+rad*Math.cos(el)*Math.sin(az),tg[1]+rad*Math.sin(el),tg[2]+rad*Math.cos(el)*Math.cos(az));cam.lookAt(tg[0],tg[1],tg[2]);ren.render(scene,cam)})}
+function size(){const w=box.clientWidth||360,h=420;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();draw()}
+const cv=ren.domElement,pts=new Map();let moved=false,lastTap=0,lastXY=[0,0];
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=pts.size>1});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
+if(pts.size===1){if(e.pointerType==='mouse'&&(e.buttons===2||e.shiftKey))panBy(dx,dy);else{az-=dx*0.01;el=clEl(el+dy*0.01)}}
+else{const o=[...pts.entries()].find(q=>q[0]!==e.pointerId);if(o){const d0=Math.hypot(p[0]-o[1][0],p[1]-o[1][1]),d1=Math.hypot(e.clientX-o[1][0],e.clientY-o[1][1]);if(d0>10&&d1>10)rad=Math.max(0.6,Math.min(30,rad*d0/d1));panBy(dx/2,dy/2)}}
+pts.set(e.pointerId,[e.clientX,e.clientY]);draw()});
+const up=e=>{if(pts.size===1&&!moved&&e.type!=='pointercancel'){const now=performance.now();if(now-lastTap<320&&Math.hypot(e.clientX-lastXY[0],e.clientY-lastXY[1])<30){lastTap=0;setView(view)}else{lastTap=now;lastXY=[e.clientX,e.clientY]}}pts.delete(e.pointerId)};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
+['touchstart','touchmove','touchend'].forEach(t=>cv.addEventListener(t,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
+cv.addEventListener('wheel',e=>{e.preventDefault();rad=Math.max(0.6,Math.min(30,rad*(e.deltaY>0?1.1:0.9)));draw()},{passive:false});
+function ui(){['S','I','O','Q'].forEach(v=>$('v'+v).classList.toggle('sel',v===view));[['tM',wallOn],['tD',roofOn],['tI',insOn],['tL',dimOn],['tB',labOn]].forEach(([i,b])=>$(i).classList.toggle('sel',b));[0,1,2].forEach(i=>$('d'+i).classList.toggle('sel',i===DI));
+const G=geo(),r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>';let tb='';J.forEach((j,i)=>{tb+=r('Balken '+(i+1)+' / Schräge '+(i+1),mm(j[0])+'–'+mm(j[1])+' / '+mm(R[i][0])+'–'+mm(R[i][1])+(i===4||i===5?' (Feld unsicher)':''))});
+$('pl').innerHTML=r('<b>Anbau komplett</b>','Maße in mm nach Aufmaß; längs ab Innenfläche Wand A, gemessen an Wand C')+r('Grundriss','Wand A innen 5260, Wand B 7050, Wand C 6960, Mauer 250 Naturstein; Seite zum Wohnhaus dadurch schräg')+r('Höhen über FFB','Mauerkrone 2730, Mörtelbett 15 (Annahme), Fußpfette 140 × 65 bis 2810, Holzbalken 140 × 240 bis 3050')+r('Dachneigung '+String(G.deg).replace('.',',')+'°','gerechnet aus 4040 Schrägenlänge (Mittellinie Fußpfette–First); Bandbreite 46,0–48,7° je nach Ansatzpunkt, Kontrollmaß offen')+r('First','Unterkante '+mm(G.zr)+', Oberkante '+mm(G.zr+G.v)+'; 37 aus der Raummitte Richtung Wand C')+tb+r('Rest an Wand C','424 bis Wohnhaus-Innenwand nach Kette (6989); Wand C gemessen 6960: 29 mm ungeklärt')+r('Dämmung geplant (siehe Anschlussmodell)','Wand B Holzfaser 160 + 8, Wand C 140 + 8, Decke 120 Balken sichtbar, GK 12,5 auf Rahmen 30, Bahn in Schlaufen, 77,5 + 2 × 80 Dämmung, U ≈ 0,18')+r('Offen','Feld vor Balken 6; Kontrollmaß 29 mm; Balkenlage an Wand B (parallel zu Wand A angenommen); Breite am Wohnhaus-Ende und Diagonale; Wand A (Giebel) und Anschluss Wohnhaus noch nicht geplant')}
+$('vS').onclick=()=>setView('S');$('vI').onclick=()=>setView('I');$('vO').onclick=()=>setView('O');$('vQ').onclick=()=>setView('Q');
+const tog=(id,f)=>$(id).onclick=()=>{f();ui();draw()};
+tog('tM',()=>{wallOn=!wallOn;wl.visible=wallOn});tog('tD',()=>{roofOn=!roofOn;rf.visible=roofOn});tog('tI',()=>{insOn=!insOn;ins.visible=insOn});tog('tL',()=>{dimOn=!dimOn;dm.visible=dimOn});tog('tB',()=>{labOn=!labOn;LBL.forEach(s=>s.visible=labOn)});
+[0,1,2].forEach(i=>$('d'+i).onclick=()=>{DI=i;build();ui()});
+window.addEventListener('resize',size);build();setView('S');size();
+})();
+</script>
+</main>
+</body>
+</html>

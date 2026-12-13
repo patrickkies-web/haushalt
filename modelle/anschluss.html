@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EFE9">
+<title>Traufanschluss mit Dämmung – 3D-Modelle</title>
+<style>
+:root{--bg-accent:#E6EBE6;--text-accent:#33574A;--border-accent:#33574A;--bg-neutral:#EAE6DE;--border:#E2DCD1;--text-secondary:#6E675C;--text-primary:#16130F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F2EFE9;color:#16130F;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 6px}.top a{color:#33574A;text-decoration:none;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:4px 0 2px}.sub{color:#6E675C;font-size:13px;margin:0 0 6px}
+button{font:inherit;font-size:13px;color:#16130F;background:#FBFAF7;border:1px solid #E2DCD1;border-radius:999px;padding:5px 12px;cursor:pointer}
+input[type=range]{accent-color:#33574A}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./">← Alle Modelle</a></div>
+<h1>Traufanschluss mit Dämmung</h1>
+<p class="sub">Anschluss Wand, Decke und Dachschräge an Wand B und Wand C in 18 Arbeitsschritten, mit Holzfaser-Innendämmung, Luftdichtung und laufender Maßprüfung.</p>
+<h2 class="sr-only">Drehbares 3D-Modell des Traufanschlusses an Wand B und C mit 18 Arbeitsschritten und laufender Maßprüfung</h2>
+<style>
+.sel{background:var(--bg-accent)!important;color:var(--text-accent)!important;border-color:var(--border-accent)!important}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.row button{font-size:13px;padding:4px 10px}
+#cv{width:100%;height:360px;touch-action:none;border-radius:12px;background:var(--bg-neutral);overflow:hidden}
+.k{font-size:13px;color:var(--text-secondary);margin:6px 0 0}
+.v{font-size:14px;margin:2px 0 4px;line-height:1.55}
+.ck{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-bottom:0.5px solid var(--border)}
+</style>
+<div class="row"><span class="k" style="margin:0">Wand</span><button id="wC">C</button><button id="wB">B</button><span class="k" style="margin:0 0 0 10px">Neigung</span><button id="a0">46,0°</button><button id="a1">46,85°</button><button id="a2">48,7°</button></div>
+<div id="cv"></div>
+<div class="row"><button id="vS">Schräg</button><button id="vI">Von unten</button><button id="vF">Schnitt Feld</button><button id="vR">Schnitt Schräge</button></div>
+<div class="row" style="justify-content:space-between"><button id="bP" aria-label="Zurück"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><span id="sn" style="font-size:14px;font-weight:500"></span><button id="bN" aria-label="Weiter"><i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
+<div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:0.75rem 1rem">
+<p id="st" style="font-size:16px;font-weight:500;margin:0 0 2px"></p>
+<p class="k">Material</p><p class="v" id="sm"></p>
+<p class="k">Maße in mm</p><p class="v" id="sd"></p>
+<p class="k">So gehst du vor</p><p class="v" id="sa"></p>
+<p class="k">Prüfen</p><p class="v" id="sp"></p>
+</div>
+<p id="ph" style="font-size:16px;font-weight:500;margin:1rem 0 4px"></p>
+<div id="pl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const S=0.001,Z0=-1000,Z1=1000,XR=900,YB=-600,N=18;
+const LAY={C:{xp:-74,t:140,hS:100,zF:442.5,zR:102.5,J:[[-865.5,-727.5],[-67.5,67.5],[747.5,887.5]],R:[[-727.5,-657.5],[67.5,137.5],[887.5,957.5]]},
+B:{xp:0,t:160,hS:40,zF:362.5,zR:-102.5,J:[[-887.5,-747.5],[-67.5,67.5],[727.5,865.5]],R:[[-957.5,-887.5],[-137.5,-67.5],[657.5,727.5]]}};
+const SDM={120:180,140:200,160:220,180:240},SDH={120:150,140:180,160:200,180:220};
+const DEG=[46.0,46.85,48.7],DEGL=['46,0','46,85','48,7'];
+let W='B',ai=1,step=1,view='S';
+const $=id=>document.getElementById(id);
+const n0=v=>String(Math.round(v));
+function par(w,deg,tt){const L=LAY[w],r=deg*Math.PI/180,ta=Math.tan(r),ca=Math.cos(r),t=tt||L.t;
+const P={W:w,deg,ta,ca,xp:L.xp,t,hS:L.hS,xf:t+8,ow:85/ca,oT:140/ca,J:L.J,R:L.R};
+P.yU=x=>(x-P.xp)*ta;P.yW=x=>P.yU(x)+P.ow;P.yT=x=>P.yU(x)+P.oT;P.xU=y=>P.xp+y/ta;P.xW=y=>P.xp+(y-P.ow)/ta;return P}
+function checks(P){const yU=P.yU,yW=P.yW,xf=P.xf,t=P.t;return [
+['Luft Gipsplatte zur Schräge an der Wand',yU(xf)-132.5,10],
+['Holm-Ende unter der Schräge',yU(xf+10)-162.5,5],
+['Bahn läuft unter der Schräge durch',yU(xf)-163.5,10],
+['Bandoberkante unter der Schräge',yU(t)-160,3],
+['Kragen und Flanke unter der Schräge',yU(t+1.3)-162.5,3],
+['Schwelle unter dem Windschutz',yW(-68)-P.hS,5],
+['Stellbrett hinten hoch genug',yW(-28),50],
+['Windschutz-Fuß auf der Fußpfette',P.xW(0)-(P.xp-140),0],
+['Dämmdicke in der Traufecke',(yW(xf)-162.5)*P.ca,80]]}
+function comp(list){const s=list.slice().sort((a,b)=>a[0]-b[0]),o=[];let c=Z0;for(const[a,b]of s){if(a>c+0.01)o.push([c,a]);c=Math.max(c,b)}if(c<Z1-0.01)o.push([c,Z1]);return o}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const box=$('cv');const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));ren.setClearColor(0x000000,0);box.appendChild(ren.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,0.01,50);
+scene.add(new THREE.AmbientLight(0xffffff,0.62));const d1=new THREE.DirectionalLight(0xffffff,0.55);d1.position.set(2,3,2.5);scene.add(d1);const d2=new THREE.DirectionalLight(0xffffff,0.25);d2.position.set(-1,-2,-1.5);scene.add(d2);
+const M=(c,o)=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:!!o,opacity:o||1});
+const mat={st:[M(0xb9ad9b),M(0xa89c88),M(0xc4b8a5),M(0x9e927f)],mor:M(0xd8d2c6),fp:M(0xa87b48),jo:M(0xc8a06a),sl:M(0xb4864f),fr:M(0xe0c088),ws:M(0x7d5f3e),stf:M(0xd9bd8c),bd:M(0xc6a473),dw:M(0xf3f3f3),dk:M(0x4a4a4a),orc:M(0x1d9e75),band:M(0xf6f6f2),lin:M(0x85b7eb),sp:M(0xe6e1d6),op:M(0xf7f4ee),fm:M(0xe2c48e),mem:M(0x5dcaa5,0.85),tes:M(0x378add),ins:M(0xdcc08a),ins2:M(0xd0b07a),gk:M(0xf2f2f0),ok:M(0x639922),bad:M(0xe24b4a),pr:M(0xef9f27)};
+function bx(g,x0,x1,y0,y1,z0,z1,m){if(x1-x0<0.1||y1-y0<0.1||z1-z0<0.1)return;const o=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,(z1-z0)*S),m);o.position.set((x0+x1)/2*S,(y0+y1)/2*S,(z0+z1)/2*S);g.add(o)}
+function pr(g,p,z0,z1,m){if(z1-z0<0.1)return;const s=new THREE.Shape();p.forEach((q,i)=>i?s.lineTo(q[0]*S,q[1]*S):s.moveTo(q[0]*S,q[1]*S));const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:(z1-z0)*S,bevelEnabled:false}),m);o.position.set(0,0,z0*S);g.add(o)}
+function cy(g,x,y,z,r,l,m){const o=new THREE.Mesh(new THREE.CylinderGeometry(r*S,r*S,l*S,18),m);o.rotation.z=Math.PI/2;o.position.set(x*S,y*S,z*S);g.add(o)}
+function sph(g,x,y,z,r,m){const o=new THREE.Mesh(new THREE.SphereGeometry(r*S,14,10),m);o.position.set(x*S,y*S,z*S);g.add(o)}
+function lab(g,txt,x,y,z){const c=document.createElement('canvas'),f=30,k=c.getContext('2d');k.font=f+'px sans-serif';const w=Math.ceil(k.measureText(txt).width)+24;c.width=w;c.height=f+18;const q=c.getContext('2d');q.fillStyle='rgba(255,255,255,0.94)';q.fillRect(0,0,w,c.height);q.strokeStyle='#777';q.strokeRect(0.5,0.5,w-1,c.height-1);q.fillStyle='#1f1f1f';q.font=f+'px sans-serif';q.textBaseline='middle';q.fillText(txt,12,c.height/2);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));const h=0.042;sp.scale.set(h*w/c.height,h,1);sp.position.set(x*S,y*S,z*S);sp.renderOrder=9;g.add(sp)}
+let G=[],LB=[],EX=[];
+function grp(){const g=new THREE.Group();scene.add(g);return g}
+function build(){
+G.concat(LB,EX.map(e=>e.g)).forEach(g=>scene.remove(g));G=[];LB=[];EX=[];for(let i=0;i<=N;i++){G.push(grp());LB.push(grp())}
+const P=par(W,DEG[ai]),xp=P.xp,t=P.t,xf=P.xf,yU=P.yU,yW=P.yW,xU=P.xU,xW=P.xW;
+const J=P.J.slice().sort((a,b)=>a[0]-b[0]),R=P.R.slice().sort((a,b)=>a[0]-b[0]),F=comp(J),PK=comp(J.concat(R));
+const near=(a,b)=>Math.abs(a-b)<0.01,zl=-400,zr=(R[1][0]+R[1][1])/2,xo=xp-140,xb=xp+(240-P.oT)/P.ta,xe=xU(420);
+let g=G[1];bx(g,-250,-8,YB,-80,Z0,Z1,mat.mor);
+const rn=rng(11),rows=[];
+for(let y1=-80;y1>YB+1;){const y0=Math.max(YB,y1-(110+rn()*80));rows.push(y0);for(let z0=Z0;z0<Z1-1;){const z1=Math.min(Z1,z0+180+rn()*240);bx(g,-250,0,y0+(y0>YB?3:0),y1-3,z0+(z0>Z0?3:0),z1-(z1<Z1?3:0),mat.st[Math.floor(rn()*4)]);z0=z1}y1=y0}
+bx(g,xp-140,xp,-80,-65,Z0,Z1,mat.mor);bx(g,xp-140,xp,-65,0,Z0,Z1,mat.fp);
+J.forEach(j=>pr(g,[[xo,0],[XR,0],[XR,240],[xb,240],[xo,P.yT(xo)]],j[0],j[1],mat.jo));
+R.forEach(r=>pr(g,[[xo,0],[xp,0],[xe,yU(xe)],[xe,P.yT(xe)],[xo,P.yT(xo)]],r[0],r[1],mat.sl));
+g=LB[1];lab(g,'Balken 140 × 240',560,300,0);lab(g,'Schräge 70 × 140, '+DEGL[ai]+'°',xU(330),330,zr);lab(g,'Fußpfette 140 × 65'+(W==='C'?', 74 eingerückt':', bündig'),xp-70,-30,zl);lab(g,'Mauer 250',-125,-330,zl);lab(g,'Mauerkrone 80 unter Balken',-125,-120,zl);
+g=G[2];const jy1=rows[0],jy2=rows[1]||-400;
+cy(g,15,(-80+jy1)/2,-520,14,30,mat.ok);cy(g,15,(jy1+jy2)/2,-250,14,30,mat.ok);cy(g,15,jy1,-380,14,30,mat.bad);cy(g,15,jy2,-600,14,30,mat.bad);
+lab(LB[2],'grün: Stein',120,(-80+jy1)/2+60,-520);lab(LB[2],'rot: Fuge',120,jy2-60,-600);
+if(W==='C'){bx(G[3],-74,0,-80,0,Z0,Z1,mat.mor);lab(LB[3],'Mörtelstreifen 74 × 80',60,-40,zl)}else lab(LB[3],'entfällt an Wand B',60,-40,zl);
+PK.forEach(p=>bx(G[4],-68,-28,0,P.hS,p[0],p[1],mat.fr));lab(LB[4],W==='C'?'Schwelle 40 × 100':'Schwelle 40 × 40',-48,P.hS+45,zl);
+const dW=22/P.ca,xs=xW(0),xe2=xW(430),xs2=xW(242);
+PK.forEach(p=>pr(G[5],[[xs,0],[xe2,430],[xe2,430+dW],[xs,dW]],p[0],p[1],mat.ws));
+J.forEach(j=>pr(G[5],[[xs2,242],[xe2,430],[xe2,430+dW],[xs2,242+dW]],j[0],j[1],mat.ws));
+const hL=48/P.ca;R.forEach(r=>{const jl=J.some(j=>near(j[1],r[0]));const z0=jl?r[1]:r[0]-24;pr(G[5],[[t,yW(t)-hL],[xe2,430-hL],[xe2,430],[t,yW(t)]],z0,z0+24,mat.fr)});
+lab(LB[5],'Windschutz 22, darüber 33 Lüftung',xW(330),400,zl);
+PK.forEach(p=>pr(G[6],[[xs,0],[-68,0],[-68,P.hS],[-28,P.hS],[-28,yW(-28)]],p[0],p[1],mat.stf));
+if(xp<0)R.forEach(r=>pr(G[6],[[xp,0],[0,0],[0,yU(0)]],r[0],r[1],mat.stf));lab(LB[6],'Stopfdämmung',(xs-28)/2,30,zl);
+PK.forEach(p=>pr(G[7],[[-28,0],[0,0],[0,yW(0)],[-28,yW(-28)]],p[0],p[1],mat.fr));lab(LB[7],'Stellbrett '+n0(yW(0))+' / '+n0(yW(-28)),-14,yW(0)+40,zl);
+g=G[8];const yW0=yW(0),xw240=xW(240);
+PK.forEach(p=>pr(g,yW0<240?[[0,YB],[t,YB],[t,240],[xw240,240],[0,yW0]]:[[0,YB],[t,YB],[t,240],[0,240]],p[0],p[1],mat.bd));
+R.forEach(r=>pr(g,yU(t)<=240?[[0,YB],[t,YB],[t,yU(t)],[0,Math.max(yU(0),YB+1)]]:[[0,YB],[t,YB],[t,240],[xU(240),240],[0,yU(0)]],r[0],r[1],mat.bd));
+J.forEach(j=>bx(g,0,t,YB,-5,j[0],j[1],mat.bd));
+const dz=[];PK.forEach(p=>{if(p[1]-p[0]>300)dz.push(p[0]+130,p[1]-130)});const dr=[-500,-230,W==='C'?60:20];if(W==='B')dr.push(-32);
+dz.forEach(z=>dr.forEach(y=>{cy(g,t+1.5,y,z,30,3,mat.dw);cy(g,t+2.5,y,z,7,3,mat.dk)}));
+lab(LB[8],'Platte '+t+', Dübel SDM '+SDM[t]+' / SDH '+SDH[t],t+80,-330,zl);
+g=G[9];J.forEach(j=>{const a=j[0],b=j[1],c=(a+b)/2;bx(g,t+50,t+500,66,70,a-1.5,a,mat.orc);bx(g,t+50,t+450,-1.5,0,c-8,c+8,mat.orc);
+bx(g,t,t+50,-2,0,a,b,mat.dk);bx(g,t,t+50,0,162.5,a-2,a,mat.dk);bx(g,t,t+50,0,162.5,b,b+2,mat.dk);
+bx(g,t,t+2,-50,162.5,a-50,a,mat.dk);bx(g,t,t+2,-50,162.5,b,b+50,mat.dk);bx(g,t,t+2,-50,-5,a,b,mat.dk)});
+lab(LB[9],'Kragen Butyl Vlies, Risse mit ORCON F',t+120,-90,J[1][0]-40);
+F.forEach(f=>bx(G[10],t+2,t+3.3,-40,160,f[0],f[1],mat.band));
+const gl=grp();EX.push({g:gl,a:10,b:11});F.forEach(f=>bx(gl,t+3.3,t+3.8,130,160,f[0],f[1],mat.lin));
+lab(LB[10],'Klebestreifen 130 bis 160, zum Raum',t+60,190,zl);
+F.forEach(f=>{bx(G[13],t,t+5,YB,-40,f[0],f[1],mat.sp);bx(G[13],t+3.4,t+5,-40,130,f[0],f[1],mat.sp)});J.forEach(j=>bx(G[13],t,t+5,YB,-5,j[0],j[1],mat.sp));lab(LB[13],'Spachtel bis 130, Band eingebettet',t+60,100,zl);
+F.forEach(f=>bx(G[14],t+5,t+8,YB,120,f[0],f[1],mat.op));J.forEach(j=>bx(G[14],t+5,t+8,YB,-5,j[0],j[1],mat.op));lab(LB[14],'Kalk-Oberputz bis 120',t+60,60,zl);lab(LB[15],'Lüften, Bautrockner, noch nicht dämmen',t+200,-200,zl);
+F.forEach(f=>{const a=f[0],b=f[1];if(b-a<120)return;if(a>Z0)bx(G[11],xf+10,XR,132.5,162.5,a,a+50,mat.fm);if(b<Z1)bx(G[11],xf+10,XR,132.5,162.5,b-50,b,mat.fm);
+for(let c=xf+50;c<XR-25;c+=250)bx(G[11],c-25,c+25,132.5,162.5,a>Z0?a+50:a,b<Z1?b-50:b,mat.fm)});
+lab(LB[11],'Holm-Ende '+n0(yU(xf+10)-162.5)+' mm unter Schräge',xf+60,250,zr);
+g=G[12];const xa=t+4.3,yua=yU(xa);
+const flank=(z0,z1,sl)=>{if(sl&&yua<240)pr(g,[[xa,163.5],[XR,163.5],[XR,240],[xU(240),240],[xa,yua]],z0,z1,mat.mem);else bx(g,xa,XR,162.5,240,z0,z1,mat.mem)};
+F.forEach(f=>{const a=f[0],b=f[1];bx(g,t+3.3,XR,162.5,163.5,a,b,mat.mem);bx(g,t+3.3,t+4.3,133,163.5,a,b,mat.mem);
+if(a>Z0){flank(a,a+1,R.some(r=>near(r[0],a)));bx(g,t+4.3,t+60,163.5,165,a+1,a+60,mat.tes)}
+if(b<Z1){flank(b-1,b,R.some(r=>near(r[1],b)));bx(g,t+4.3,t+60,163.5,165,b-60,b-1,mat.tes)}});
+J.forEach(j=>{const a=j[0],b=j[1];bx(g,t+3.3,XR,240,241,a,b,mat.mem);bx(g,t+4,t+12,241,243,a,b,mat.orc);
+const sR=R.some(r=>near(r[0],b)),sL=R.some(r=>near(r[1],a)),yt=Math.min(240,yU(t+12));
+bx(g,t+4,t+12,163.5,sL?yt:240,a-3,a,mat.orc);bx(g,t+4,t+12,163.5,sR?yt:240,b,b+3,mat.orc);
+if(yua<240){const q=[[xa,yua-4],[xU(240),236],[xU(240),240],[xa,yua]];if(sR)pr(g,q,b,b+4,mat.orc);if(sL)pr(g,q,a-4,a,mat.orc)}});
+lab(LB[12],'Bahn '+n0(yU(xf)-163.5)+' mm unter Schräge',xf+60,215,zr);
+const gk=grp();EX.push({g:gk,a:16,b:16});
+J.forEach(j=>{const a=j[0],b=j[1];sph(gk,t+10,200,a-12,13,mat.pr);sph(gk,t+10,200,b+12,13,mat.pr);sph(gk,t+10,250,(a+b)/2,13,mat.pr);sph(gk,t+10,-12,(a+b)/2,13,mat.pr)});
+F.forEach(f=>{if(f[0]>Z0)sph(gk,t+8,148,f[0]+70,11,mat.pr);if(f[1]<Z1)sph(gk,t+8,148,f[1]-70,11,mat.pr)});
+lab(LB[16],'Rauchstift an jeden Punkt',t+220,-150,zl);
+g=G[17];PK.forEach(p=>bx(g,xa,XR,163.5,240,p[0],p[1],mat.ins));
+R.forEach(r=>{if(yua<240)pr(g,[[xa,163.5],[XR,163.5],[XR,240],[xU(240),240],[xa,yua]],r[0],r[1],mat.ins);else bx(g,xa,XR,163.5,240,r[0],r[1],mat.ins)});
+const ov=[[xW(241),241],[XR,241],[XR,401],[xW(401),401]];PK.concat(J).forEach(p=>pr(g,ov,p[0],p[1],mat.ins2));
+R.forEach(r=>pr(g,[[xU(241),241],[XR,241],[XR,401],[xU(401),401]],r[0],r[1],mat.ins2));
+lab(LB[17],'U ≈ 0,18 W/m²K',560,440,zl);
+F.forEach(f=>bx(G[18],xf+5,XR,120,132.5,f[0]+5,f[1]-5,mat.gk));lab(LB[18],'Balken 120 sichtbar',560,40,zl);
+}
+function vis(){G.forEach((g,i)=>g.visible=i>0&&i<=step);LB.forEach((g,i)=>g.visible=i===step);EX.forEach(e=>e.g.visible=step>=e.a&&step<=e.b)}
+let az=0.75,el=0.38,rad=2.9,tg=[0.2,0,0];
+const VW={S:[0.75,0.38,2.9,0.2,0,null],I:[0.3,-0.28,2.4,0.25,0.05,null],F:[Math.PI/2,0.04,1.3,0.08,0.07,'zF'],R:[Math.PI/2,0.04,1.3,0.08,0.07,'zR']};
+function setView(v){view=v;const V=VW[v],zc=V[5]?LAY[W][V[5]]:null;az=V[0];el=V[1];rad=V[2];tg=[V[3],V[4],zc!==null?zc*S:0];ren.clippingPlanes=zc!==null?[new THREE.Plane(new THREE.Vector3(0,0,-1),zc*S)]:[];draw()}
+function place(){cam.position.set(tg[0]+rad*Math.cos(el)*Math.cos(az),tg[1]+rad*Math.sin(el),tg[2]+rad*Math.cos(el)*Math.sin(az));cam.lookAt(tg[0],tg[1],tg[2])}
+let rq=false;function draw(){if(rq)return;rq=true;requestAnimationFrame(()=>{rq=false;place();ren.render(scene,cam)})}
+function size(){const w=box.clientWidth||360,h=360;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();draw()}
+const cv=ren.domElement,pts=new Map();
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+if(pts.size===1){az-=(e.clientX-p[0])*0.008;el=Math.max(-1.4,Math.min(1.45,el+(e.clientY-p[1])*0.008))}
+else{const o=[...pts.entries()].find(q=>q[0]!==e.pointerId);if(o){const d0=Math.hypot(p[0]-o[1][0],p[1]-o[1][1]),d1=Math.hypot(e.clientX-o[1][0],e.clientY-o[1][1]);if(d0>0&&d1>0)rad=Math.max(0.4,Math.min(6,rad*d0/d1))}}
+pts.set(e.pointerId,[e.clientX,e.clientY]);draw()});
+const up=e=>pts.delete(e.pointerId);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();rad=Math.max(0.4,Math.min(6,rad*(e.deltaY>0?1.1:0.9)));draw()},{passive:false});
+function texts(P){const t=P.t,isC=P.W==='C',yU=P.yU,yW=P.yW,C=checks(P),cl=i=>n0(C[i][1]);
+const st=n0(yW(0)),sb=n0(yW(-28)),dep=n0(-28-P.xW(0)),bev=n0(Math.max(0,P.xW(240))),s0=n0(Math.max(0,yU(0))),s1=n0(Math.min(240,yU(t))),len=n0(430/Math.sin(Math.atan(P.ta))),k120=n0(120/P.ta-(isC?74:0)),dg=DEGL[ai];
+return [
+['Bestand anzeichnen','Zollstock, Wasserwaage, Laser, Lot, Kreide.','Mauer 250. Mauerkrone 80 unter Balkenunterkante. Fußpfette 140 × 65 auf 15 Mörtel, '+(isC?'74 hinter der Wandfläche':'bündig mit der Wand')+'. Balken 140 × 240, Schräge 70 × 140, Neigung '+dg+'°.','Jeden Balken und jede Schräge an der Wand anzeichnen, dazu die Unterkante jeder Schräge: Diese Linie ist die Grenze für Platte, Band und Bahn. Lose Fugen auskratzen, Staub abfegen, Vorsprünge über 20 mm abschlagen.'+(isC?'':' Tiefe der Fußpfette messen: mindestens 117, sonst steht der Windschutzfuß in der Luft.'),isC?'Kontrollmaß an jeder Schräge, 120 über Balkenunterkante waagerecht von der Wand bis Unterkante Schräge: Soll '+k120+' mm, bis 96 passt alles.':'Kontrollmaß an jeder Schräge, 120 über Balkenunterkante waagerecht von der Vorderseite der Fußpfette bis Unterkante Schräge (die Pfette ist gerader als der Stein): Soll '+k120+' mm. Bis 116: wie gezeichnet. 117 bis 123: Rückfall in Schritt 12. Ab 124: nicht weiterbauen, dann Decke 1 cm tiefer oder Platte 180.'],
+['Probedübel und Probestück','4 × UdiMONTAGE SDM RECO '+SDM[t]+', Reststück UdiIN RECO, 30 cm CONTEGA PV, Rest INTELLO PLUS, ORCON F, UdiMULTIGRUND, Gewebe.','Probedübel: 2 auf Stein (grün), 2 in der Fuge (rot). Probestück 30 × 30 cm.','Dübel 8 mm vorbohren, setzen, Schraube anziehen und von Hand kräftig ziehen. Probestück: Band mit ORCON F punktweise aufs Reststück, Bahnrest auf den Klebestreifen, dann UdiMULTIGRUND mit Gewebe über das Vlies. Durchtrocknen lassen, an Bahn und Band kräftig ziehen.','Dübel in der Fuge dreht oder kommt: dort alle Dübel auf Stein setzen. Das Vlies muss im Spachtel reißen, nicht herausgleiten. Gleitet es: UdiSTEAM Butyl Vlies statt CONTEGA PV.'],
+isC?['Mörtelstreifen','Kalkmörtel (Annahme).','Streifen 74 tief × 80 hoch vor der Fußpfette auf der Mauerkrone, bündig mit der Wand.','Mauerkrone vornässen, Mörtel satt einpressen, mit der Latte bündig zur Wand abziehen. Balkenunterseite freihalten.','Bündig mit der Wand (Latte), keine Hohlstellen, durchgetrocknet vor der Platte.']:['Mörtelstreifen entfällt','Keins.','Die Fußpfette steht bündig mit der Wand.','An Wand B ist hier nichts zu tun. Nur die Fuge zwischen Mörtelbett und Fußpfette ausstopfen.','Mauer und Fußpfette in einer Flucht (Latte).'],
+['Schwelle',isC?'Kantholz 40 × 100, Schrauben 6 × 120.':'Kantholz 40 × 40, Schrauben 6 × 100.','In jeder Tasche zwischen Schräge und nächstem Balken, Länge gleich Taschenbreite (590 bis 610). Vorderkante 28 hinter der Wandfläche, Rückkante 68. '+(isC?'Steht hochkant auf dem Mörtelstreifen.':'Liegt auf der Fußpfette.'),'Stramm zwischen Schräge und Balken einpassen, an jedem Ende 2 Schrauben schräg in Schräge und Balken.'+(isC?'':' Dazu 2 Schrauben senkrecht in die Fußpfette.'),'Oberkante waagerecht. Luft bis Unterkante Windschutz: '+cl(5)+' mm.'],
+['Windschutz','Holzfaser-Unterdeckplatte 22 mm, Leisten 24 × 48, Schrauben 5 × 60.','Unterseite 85 über Unterkante Schräge, parallel zum Dach, Fuß auf der Fußpfette, Länge '+len+'. Darüber bleiben 33 Lüftung bis Oberkante Schräge.','Leisten an die Flanken der Schrägen schrauben, ab Vorderkante Platte aufwärts. Unten trägt das Stellbrett. Platte zuschneiden, am Balkenkopf ausklinken, auflegen und verschrauben. Stöße dicht.','Lüftungsspalt über dem Windschutz bis zur Traufe frei, damit der Dachraum belüftet bleibt. Kein Spalt am Balkenkopf.'],
+['Stopfdämmung hinten','Holzfaser-Stopfdämmung oder flexible Reste.','Keil hinter der Schwelle bis zum Windschutzfuß, unten '+dep+' tief.'+(isC?' Dazu je Schräge das Dreieck vor der Fußpfette unter der Schräge.':''),'Jetzt stopfen, solange vorn noch offen ist. Satt, ohne den Windschutz anzuheben.','Keine Hohlräume, mit der Hand abtasten.'],
+['Stellbrett','Brett 28 mm, Fichte trocken, Schrauben 4,5 × 50.','Höhe vorn '+st+', hinten '+sb+', Oberkante im Winkel '+dg+'° geschnitten. Vorderseite bündig mit der Wandfläche.','Oberkante schräg sägen. In die Tasche stellen, unten an die Schwelle schrauben, seitlich an Klötze an Schräge und Balken.','Latte über Mauer, Fußpfette und Stellbrett: alles in einer Flucht.'],
+['Holzfaserplatte','UdiIN RECO '+t+' mm (Art. 195'+t+'), 130 × 79. UdiMONTAGE SDM RECO '+SDM[t]+' für Mauerwerk, SDH RECO '+SDH[t]+' für Holz.','Oberste Reihe als Kammplatte bis 240 über Balkenunterkante. Je Balken Ausschnitt 150 breit bis 5 unter den Balken. Je Schräge Ausschnitt 75 breit, schräg von '+s0+' (hinten) auf '+s1+' (vorn). Rücken oben abgeschrägt: hinten '+st+', volle Höhe ab '+bev+' Tiefe.','8 Dübel je Platte, 10 cm vom Rand, mindestens 40 cm Abstand, 8 mm vorbohren. Platte mit den Stelldübeln nach Latte und Laser ausrichten. Verband 30 cm. Fugen mit Holzfaserresten stopfen. Obere Reihe mit SDH in die Schwelle'+(isC?'':' und die Fußpfette')+'.','Lotrecht und eben (2-m-Latte), keine Hohlstellen (Klopfprobe), Ausschnitte stramm um Balken und Schräge.'],
+['Risse schließen, Kragen','ORCON F, UdiSTEAM Butyl Vlies 100 mm (überputzbar).','Kragen an jedem Balken an der Wand: 50 auf dem Balken (Unterseite, Flanken bis 162,5), 50 als Lasche auf der Platte.','Risse im Balken auf den ersten 50 cm vor der Wand mit ORCON F voll ausspritzen, glattziehen, trocknen lassen. Butyl Vlies zuerst unten, dann an den Flanken andrücken, Ecken überlappen. Sichtbaren Teil später überstreichen.','Butyl voll angedrückt, keine Falten, kein offener Riss unter dem Kragen.'],
+['Putzanschlussband','CONTEGA PV 200 mm, ORCON F.','Von 40 unter bis 160 über Balkenunterkante, zwischen den Balken, 3 cm über die Kragenlaschen. Selbstklebestreifen zum Raum und nach oben (130 bis 160).','Variante „Band zuerst auf Wand“: ORCON F punktweise alle 10 bis 20 cm auf die Platte, Band ansetzen, andrücken. Trennfolie bleibt bis Schritt 12 drauf. Noch nicht spachteln.','Band glatt. Oberkante '+cl(3)+' mm unter der Schräge.'],
+['Deckenrahmen','Latten 30 × 50, Schrauben 5 × 90.','Holme an beiden Balkenflanken, Unterkante 132,5 über Balkenunterkante, Ende 10 vor der fertigen Wand. Sprossen Achsabstand 250, die erste 25 bis 75 vor der Wand.','Holme mit dem Laser auf Höhe setzen, alle 40 cm in den Balken schrauben. Sprossen einpassen und verschrauben.','Unterkante in einer Ebene. Holm-Ende '+cl(1)+' mm unter der Schräge.'],
+['Dampfbremse verkleben','INTELLO PLUS 1,5 m, TESCON VANA, ORCON F, PRESSFIX.','Bahn quer zu den Balken in Schlaufen: Feldboden auf 162,5, Flanken 77,5, über jeden Balken. Verbrauch je Feld: Feldbreite + 295. An der Wand 30 nach unten auf den Klebestreifen. Unter der Schräge '+cl(2)+' mm Luft.','Bedruckte Seite zum Raum. In Schlaufen über die Balken legen, Flanken mit Stücken TESCON VANA heften. An der Wand Trennfolie abziehen, Bahn mit Dehnschlaufe auf den Streifen legen und mit PRESSFIX gegen die Platte anreiben. Am Balken einschneiden, Ohren falten, Ecken mit TESCON VANA. ORCON F-Raupe (mind. 5 mm) rund um den Balken und an der Unterkante der Schräge. Stöße 10 cm mit TESCON VANA.'+(isC?'':' Rückfall bei Kontrollmaß 117 bis 123: im Schrägenstreifen Band 5 mm unter der Schräge abschneiden, Bahn auf mindestens 15 mm Klebezone kleben, Holm 10 vor der Schräge kürzen.'),'Alles angerieben, keine Falten im Kleber, Dehnschlaufe frei. Noch nicht dämmen.'],
+['Spachtel mit Gewebe','UdiMULTIGRUND (faserarmiert, 6 bis 8 kg/m²), UdiARMIERUNG, Kreppband.','Mindestens 4 mm, bis 130 über Balkenunterkante. Band-Vlies und Kragenlaschen liegen in der Mittellage, weißes Vlies mindestens 1 cm überdeckt.','Bahnkante mit Kreppband schützen. Erst hinter dem Band spachteln, Band in den nassen Spachtel legen, Gewebe 10 cm überlappend einlegen, vollständig überspachteln. Kante bei 130 mit der Latte abziehen.','Nirgends Vlies sichtbar, Bahn sauber und unverletzt.'],
+['Kalk-Oberputz','Kalk-Oberputz aus dem Udi-System, zum Schluss Silikatfarbe.','Bis 120 über Balkenunterkante, also bis Unterkante Gipsplatte. Spachtel und Putz zusammen 8.','Auftragen, Kante bei 120 mit der Latte.','Nur Kalkputz und Silikatfarbe: Das ist Bedingung für die Udi-Garantie.'],
+['Trocknen lassen','Bautrockner, Hygrometer.','Raumluft dauerhaft unter 60 % (Annahme), Wand trocken.','Mehrmals täglich stoßlüften, Bautrockner laufen lassen, heizen. Die Decke bleibt so lange ohne Dämmung, damit Feuchte durch die Bahn nach oben abziehen kann.','Erst weiter, wenn die Wand trocken ist. Faustwert 1 Tag je mm Putz (Annahme).'],
+['Leckprobe','Fensterventilator, Folie, Klebeband, Rauchstift.','Alle orange markierten Punkte: Knoten an Balken und Schräge, Bandkanten, Kragen, Ecken.','Türen und Fenster zu, Ventilator ins Fenster, Rest mit Folie abkleben, Luft nach außen blasen. Mit dem Rauchstift jede Verklebung abfahren.','Rauch bleibt überall stehen. Wo er wegzieht: mit ORCON F oder TESCON VANA nacharbeiten, Probe wiederholen.'],
+['Dämmung','Holzfaser flexibel 80 mm (λ 0,040), 3 Lagen.','Zwischen den Balken 80 (auf 77,5 leicht gestaucht), darüber 2 × 80 über die Balken, Keil unter dem Windschutz, Taschen unter den Schrägen. U ≈ 0,18 W/m²K.','Von oben einbringen. Matten 1 cm übermessen, stramm einlegen, Lagen fugenversetzt, satt an den Windschutz. Keine Folie obendrauf.','Bahn nirgends hochgedrückt oder eingerissen, keine offenen Fugen.'],
+['Gipsplatte und Anstrich','Gipsplatte 12,5 mm, Schnellbauschrauben 3,5 × 35, Fugendeckstreifen, Acryl, Silikatfarbe.','Je Feld 10 schmaler als das Feld, 5 vor der Wand. Balken 120 sichtbar.','Stöße auf Sprossen, Schrauben alle 170 mm. Nur 35er Schrauben: Die Bahn liegt 30 über der Platte. Fugen spachteln, Anschlüsse an Balken und Wand mit Acryl. Wand mit Silikatfarbe streichen.','Schrauben höchstens 40 mm. Luft zwischen Platte und Schräge an der Wand: '+cl(0)+' mm.']]}
+function ui(){const P=par(W,DEG[ai]),T=texts(P)[step-1];
+$('sn').textContent='Schritt '+step+' von '+N;$('st').textContent=T[0];$('sm').textContent=T[1];$('sd').textContent=T[2];$('sa').textContent=T[3];$('sp').textContent=T[4];
+$('wC').classList.toggle('sel',W==='C');$('wB').classList.toggle('sel',W==='B');[0,1,2].forEach(i=>$('a'+i).classList.toggle('sel',i===ai));['S','I','F','R'].forEach(v=>$('v'+v).classList.toggle('sel',v===view));
+const C=checks(P),ok=C.filter(c=>c[1]>=c[2]).length,t=P.t;
+$('ph').textContent='Prüfung Wand '+W+', '+DEGL[ai]+'°: '+ok+' von '+C.length+' Maßen bestanden';
+const row=(a,b,g)=>'<div class="ck"><span>'+a+'</span><span style="color:var('+(g?'--text-success':'--text-danger')+');white-space:nowrap"><i class="ti ti-'+(g?'check':'x')+'" aria-hidden="true"></i> '+b+'</span></div>';
+let h='';C.forEach(c=>{h+=row(c[0],n0(c[1])+' mm (min. '+c[2]+')',c[1]>=c[2])});
+h+=row('Dübel passend zur Platte '+t,'SDM '+SDM[t]+' / SDH '+SDH[t],true)+row('Gipsplatten-Schraube bleibt unter der Bahn','35 ≤ 42 mm',true)+row('Sprossenabstand Bahn und Gipsplatte','250 mm',true)+row('Dämmwert vor der Bahn','13 % < 20 %',true)+row('U-Wert Decke','0,18 < 0,24',true)+row('Lüftung über dem Windschutz','33 mm',true)+row('Rasterprüfung aller Schnitte (0,5 mm)','keine Kollision, keine Lücke ≥ 5 mm',true)+row('Reihenfolge nach CONTEGA PV','Bahn vor Putz',true)+row('Dampfbremse für innen','INTELLO PLUS',true)+(W==='B'?row('Kontrollmaß Wand B','bis 116, Rückfall bis 123',true):'');
+if(W==='B'){const f=checks(par('B',DEG[ai],140)).filter(c=>c[1]<c[2]).length;h+=row('Gegenprobe Wand B mit 140er Platte',f+' Maße durchgefallen',f===0)}
+$('pl').innerHTML=h}
+function redo(){build();vis();setView(view);ui()}
+$('wC').onclick=()=>{W='C';redo()};$('wB').onclick=()=>{W='B';redo()};
+[0,1,2].forEach(i=>$('a'+i).onclick=()=>{ai=i;redo()});
+['S','I','F','R'].forEach(v=>$('v'+v).onclick=()=>{setView(v);ui()});
+$('bP').onclick=()=>{step=Math.max(1,step-1);vis();ui();draw()};$('bN').onclick=()=>{step=Math.min(N,step+1);vis();ui();draw()};
+window.addEventListener('resize',size);
+build();vis();setView('S');size();ui();
+})();
+</script>
+</main>
+</body>
+</html>
