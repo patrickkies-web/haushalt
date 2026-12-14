@@ -21,7 +21,7 @@ input[type=range]{accent-color:#33574A}
 <main>
 <div class="top"><a href="./">← Alle Modelle</a></div>
 <h1>Traufanschluss mit Dämmung</h1>
-<p class="sub">Anschluss Wand, Decke und Dachschräge an Wand B und Wand C in 27 Arbeitsschritten, jeder in Teilschritten mit Nahansicht, Maßen und Beschriftung im Bild: Windschutz-Kassette, Holzfaser-Innendämmung, Kragen, Dampfbremse mit allen Klebestellen, Leiterrahmen, Gipsplattendecke mit 120 mm sichtbarem Balken, jede Schraube mit Richtung, Höhennachweis und Einkaufsliste. Jeder Teilschritt lässt sich als 3D-Bewegung abspielen, dazu ein Film über alle Schritte. Von Fachleuten und einem Laien ohne Vorwissen geprüft, Produkte gegen die Herstellerdatenblätter abgeglichen.</p>
+<p class="sub">Anschluss Wand, Decke und Dachschräge an Wand B und Wand C in 27 Arbeitsschritten, jeder in Teilschritten mit Nahansicht, Maßen und Beschriftung im Bild: Windschutz-Kassette, Holzfaser-Innendämmung, Kragen, Dampfbremse mit allen Klebestellen, Leiterrahmen, Gipsplattendecke mit 120 mm sichtbarem Balken, jede Schraube mit Richtung, Höhennachweis und Einkaufsliste. Die Arbeitsschritte lassen sich als Bewegung abspielen: Band um den Balken kleben und falten, Teile einsetzen, Werkzeuge bei der Arbeit, dazu ein Film über alle Schritte. Von Fachleuten und einem Laien ohne Vorwissen geprüft, Produkte gegen die Herstellerdatenblätter abgeglichen.</p>
 <h2 class="sr-only">Drehbares 3D-Modell des Traufanschlusses an Wand B und C: 27 Arbeitsschritte, jeder in Teilschritten mit Nahansicht, Maßen und Beschriftung im Bild, dazu Höhennachweis und Einkaufsliste</h2>
 <style>
 .sel{background:var(--bg-accent)!important;color:var(--text-accent)!important;border-color:var(--border-accent)!important}
@@ -345,92 +345,131 @@ F.forEach(f=>bx(G[27],t+8,t+8.3,YB,YGK-1.4,f[0],f[1],mat.pt));
 lab(LB[25],'Kanten anfasen, Tiefengrund, Uniflott, Kurt, Q2',900,30,zc);lab(LB[26],'KEIM Grundierweiss, 2 × Biosil, dann Trenn-Fix abschneiden',900,30,zc);lab(LB[27],'UdiLIVE BIO-Innenfarbe, am Balken mit dem Pinsel',t+60,30,zl);
 INFO.XG=XG;INFO.P=P;INFO.F=F;INFO.J=J;INFO.R=R;INFO.sx=sx;setupMV(P);
 }
-// === Film: Bewegung je Teilschritt (einschieben, wachsen, falten, kleben, Schrauben eindrehen) ===
-function MVSPEC(P){const t=P.t,sx=INFO.sx||1e9,sl=[P.ca*380,P.sa*380,0],nX=(b,o)=>!(o.rotation&&(o.rotation.x||o.rotation.y||o.rotation.z)),cxm=b=>(b.min.x+b.max.x)/2,o=(s,y,a,t0,t1,ap)=>({s,y,a,t0:t0||0,t1:t1===undefined?1:t1,ap:!!ap});
+// === Film: die Arbeitsschritte bewegen sich (Teile einsetzen, Band kleben und falten, Werkzeuge arbeiten) ===
+let TL=null;const TOOLS={};
+function mkTools(){if(TL||!THREE.Matrix4)return;TL=new THREE.Group();scene.add(TL);const L=c=>new THREE.MeshLambertMaterial({color:c});
+const B=(g,x0,x1,y0,y1,z0,z1,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,(z1-z0)*S),m);o.position.set((x0+x1)/2*S,(y0+y1)/2*S,(z0+z1)/2*S);g.add(o)};
+const Cz=(g,r0,r1,z0,z1,m)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1*S,r0*S,(z1-z0)*S,20),m);o.rotation.x=Math.PI/2;o.position.set(0,0,(z0+z1)/2*S);g.add(o)};
+const Cx=(g,r,x0,x1,zc,m)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r*S,r*S,(x1-x0)*S,24),m);o.rotation.z=Math.PI/2;o.position.set((x0+x1)/2*S,0,zc*S);g.add(o)};
+const N=n=>{const g=new THREE.Group();g.visible=false;TL.add(g);TOOLS[n]=g;return g};
+const wh=L(0xf2f1ec),gy=L(0xc9c7c0),st=L(0x9aa3a8),dk=L(0x2b2b2b),rd=L(0xc0392b),wd=L(0xb98a4f),bl=L(0x2f6db5),yl=L(0xf0c419),bg=L(0xe3cfa3);
+let g=N('gun');Cz(g,1.2,5,0,55,wh);Cz(g,24,24,55,265,gy);B(g,-4,4,-4,4,265,335,st);B(g,-12,12,-26,0,235,300,rd);B(g,-10,10,-95,-26,255,285,rd);
+g=N('brush');B(g,-25,25,-6,6,0,35,bg);B(g,-26,26,-7,7,35,47,st);Cz(g,7,8,47,190,wd);
+g=N('trowel');B(g,-140,140,-60,60,0,1.5,st);B(g,-80,-70,-5,5,1.5,30,dk);B(g,70,80,-5,5,1.5,30,dk);B(g,-90,90,-12,12,30,52,wd);
+g=N('roller');Cx(g,25,-90,90,25,wh);B(g,90,97,-4,4,25,230,st);B(g,82,105,-12,12,230,350,dk);
+g=N('knife');B(g,-1,1,-9,9,0,28,st);B(g,-9,9,-12,12,28,150,yl);
+g=N('drill');Cz(g,2.5,2.5,0,35,st);Cz(g,14,14,35,75,dk);Cz(g,28,28,75,230,bl);B(g,-16,16,-150,-25,150,200,dk);B(g,-30,30,-185,-150,135,215,dk);
+g=N('sand');B(g,-60,60,-30,30,1.5,30,L(0xa0784a));B(g,-61,61,-31,31,0,1.5,L(0x8d8d8d));
+g=N('roll');Cx(g,55,-30,30,55,L(0x378add));Cx(g,38,-31,31,55,wh);
+g=N('krepp');Cx(g,50,-25,25,50,L(0xe8d9a8));Cx(g,38,-26,26,50,wh);
+g=N('memroll');Cx(g,60,-750,750,60,L(0x5dcaa5));
+g=N('tack');B(g,-18,18,-14,14,0,60,rd);B(g,-14,14,14,46,30,170,dk)}
+const _x=new THREE.Vector3(),_y=new THREE.Vector3(),_z=new THREE.Vector3(),_m=THREE.Matrix4?new THREE.Matrix4():null;
+function putTool(nm,p,n,xa){const T=TOOLS[nm];if(!T)return;T.visible=true;T.position.set(p[0]*S,p[1]*S,p[2]*S);_z.set(n[0],n[1],n[2]).normalize();
+if(xa){_x.set(xa[0],xa[1],xa[2]);_x.addScaledVector(_z,-_x.dot(_z)).normalize()}else{if(Math.abs(_z.y)>0.9)_y.set(1,0,0);else _y.set(0,1,0);_x.crossVectors(_y,_z).normalize()}
+_y.crossVectors(_z,_x);_m.makeBasis(_x,_y,_z);T.quaternion.setFromRotationMatrix(_m)}
+function MVSPEC(P){const t=P.t,sx=INFO.sx||1e9,sl=[P.ca*380,P.sa*380,0],f=INFO.foc||{},zc0=f.zFld||0,yt=-420,J=INFO.J||[],
+nX=(b,o)=>!(o.rotation&&(o.rotation.x||o.rotation.y||o.rotation.z)),cxm=b=>(b.min.x+b.max.x)/2,czm=b=>(b.min.z+b.max.z)/2,
+side=b=>{const z=czm(b),j=J.find(q=>z>q[0]-80&&z<q[1]+80);return j?(z<(j[0]+j[1])/2?'a':'b'):''},
+o=(s,y,a,t0,t1,ap,tl)=>({s,y,a,t0:t0||0,t1:t1===undefined?1:t1,ap:!!ap,tl:tl||null}),
+GUNs=[1,-0.7,0],GUNt=[1,1,0];
+const ring=b=>b.min.x>t+5&&b.max.x<t+15;
 return {
-[K(1,2)]:{ops:[o({in:'new'},'g',['x','min'])]},
-[K(1,3)]:{ops:[o({in:'new'},'g',['y','max'])]},
 [K(2,1)]:{ops:[o({in:'new'},'t',[170,0,0])]},
 [K(2,2)]:{ops:[o({in:'new',xm:['tbl']},'t',[0,140,0])]},
-[K(3,1)]:{ops:[o({in:'new'},'g',['y','min'])]},
-[K(4,1)]:{ops:[o({scr:'Messschraube'},'d')]},
+[K(3,1)]:{ops:[o({in:'new'},'sw',{ax:'z'},0,1,1,{n:'trowel',d:[1,0.35,0]})]},
+[K(4,1)]:{ops:[o({scr:'Messschraube'},'d',null,0,1,0,{n:'drill'})]},
 [K(4,2)]:{ops:[o({in:'new',xm:['tbl']},'t',[0,140,0])]},
-[K(4,4)]:{d:3000,ops:[o({in:'step:4',xs:['Messschraube']},'t',sl,0,0.62),o({scr:'Kopfleiste an Schräge'},'d',null,0.66,1)]},
+[K(4,4)]:{d:3200,ops:[o({in:'step:4',xs:['Messschraube']},'t',sl,0,0.55),o({scr:'Kopfleiste an Schräge'},'d',null,0.6,1,0,{n:'drill'})]},
 [K(5,1)]:{ops:[o({in:'new'},'t',[150,0,0])]},
 [K(6,1)]:{ops:[o({in:'new'},'t',[230,0,0])]},
-[K(6,2)]:{ops:[o({scr:'Schwelle schräg|Schwelle in Fußpfette'},'d')]},
+[K(6,2)]:{d:3000,ops:[o({scr:'Schwelle schräg|Schwelle in Fußpfette'},'d',null,0,1,0,{n:'drill'})]},
 [K(7,1)]:{d:2800,ops:[o({in:'new',m:['stf']},'t',[150,0,0],0,0.45),o({in:'new',xm:['stf']},'t',[230,0,0],0.45,1,1)]},
-[K(7,2)]:{ops:[o({scr:'Stellbrett an Schwelle|Stellbrett an Flanke'},'d')]},
-[K(8,1)]:{ops:[o({in:'new',m:['gh']},'g',['x','min'])]},
-[K(8,2)]:{ops:[o({in:'new',xm:['tbl']},'t',[0,120,0])]},
-[K(8,3)]:{ops:[o({in:'new'},'g',['y','max'])]},
-[K(8,4)]:{ops:[o({in:'new'},'g',['x','min'])]},
-[K(8,5)]:{ops:[o({in:'new'},'g',['y','max'])]},
-[K(8,6)]:{ops:[o({in:'new'},'t',[0,120,0])]},
-[K(8,7)]:{ops:[o({in:'new'},'g',['y','max'])]},
-[K(8,8)]:{ops:[o({in:'new'},'t',[0,100,0],0,0.4),o({ng:'peel'},'r',['x',0,0.6],0.45,1)]},
-[K(8,9)]:{d:3600,ops:[o({in:'new'},'w')]},
-[K(8,10)]:{d:2800,ops:[o({in:'new'},'w')]},
+[K(7,2)]:{d:3000,ops:[o({scr:'Stellbrett an Schwelle|Stellbrett an Flanke'},'d',null,0,1,0,{n:'drill'})]},
+[K(8,2)]:{d:3000,ops:[o({in:'new',xm:['tbl'],f:b=>b.max.x<t+455},'t',[0,120,0],0,0.3),o({in:'new',f:b=>b.min.x>t+455},'h',['z',Math.PI,0,t+510,yt+1,70],0.35,0.95)]},
+[K(8,4)]:{ops:[o({in:'new'},'g',['x','min'],0,1,0,{n:'gun',d:GUNs})]},
+[K(8,5)]:{d:3200,ops:[o({in:'new'},'w',null,0,1,0,{n:'sand',d:[1,-0.15,0],osc:['x',14]})]},
+[K(8,6)]:{d:3000,ops:[o({in:'new'},'t',[0,120,0],0,0.25),o({k:1},'k',{p0:[t+420.5,yt+2.2,zc0-260],p1:[t+420.5,yt+2.2,zc0+260]},0.3,0.75,0,{n:'knife',d:[0.3,1,0],x:[0,0,1]}),o({in:'new',f:b=>b.min.x>t+431},'t',[-12,0,0],0.8,1)]},
+[K(8,7)]:{d:3000,ops:[o({in:'new'},'w',null,0,1,0,{n:'brush',d:[1,-0.4,0]})]},
+[K(8,8)]:{ops:[o({in:'new'},'t',[0,100,0],0,0.35),o({ng:'peel'},'r',['x',0,0.6],0.4,1)]},
+[K(8,9)]:{d:4200,ops:[o({in:'new'},'c',{mv:[120,-70,0]})]},
+[K(8,10)]:{d:3200,ops:[o({in:'new'},'w',null,0,1,0,{n:'gun',d:GUNs})]},
 [K(9,1)]:{d:2800,ops:[o({in:'new'},'t',[0,-330,0])]},
-[K(9,2)]:{d:3000,ops:[o({in:'new',m:['dw']},'t',[180,0,0],0,0.45),o({scr:'SDM|SDH'},'d',null,0.4,1)]},
+[K(9,2)]:{d:3600,ops:[o({in:'new',m:['dw']},'t',[180,0,0],0,0.3),o({scr:'SDM|SDH'},'d',null,0.32,1,0,{n:'drill'})]},
 [K(10,1)]:{ops:[o({in:'new'},'t',[90,0,0])]},
-[K(10,2)]:{ops:[o({in:'new'},'g',['x','min'])]},
-[K(10,3)]:{ops:[o({in:'new'},'g',['y','max'])]},
+[K(10,2)]:{d:2800,ops:[o({in:'new'},'g',['x','min'],0,1,0,{n:'knife',d:[1,-0.3,0]})]},
+[K(10,3)]:{d:2800,ops:[o({in:'new'},'g',['y','max'],0,1,0,{n:'brush',d:[1,-0.3,0]})]},
 [K(10,4)]:{d:3000,ops:[]},
-[K(10,5)]:{ops:[o({in:'new'},'p')]},
+[K(10,5)]:{d:2800,ops:[o({in:'new'},'p',null,0,1,0,{n:'gun',d:[1,-0.6,0]})]},
 [K(10,6)]:{ops:[o({in:'new'},'t',[140,0,0])]},
-[K(11,1)]:{d:3000,ops:[o({in:'step:11',m:['orc'],f:b=>b.max.y<60},'p',null,0,0.3),o({in:'new',m:['band']},'t',[170,0,0],0.3,0.9,1)]},
-[K(11,2)]:{ops:[o({in:'step:11',m:['orc'],f:b=>b.min.y>100},'g',['y','min'],0,1,1)]},
+[K(11,1)]:{d:3400,ops:[o({in:'step:11',m:['orc'],f:b=>b.max.y<60},'p',null,0,0.4,0,{n:'gun',d:[1,-0.3,0]}),o({in:'new',m:['band']},'t',[60,0,0],0.42,0.9,1)]},
+[K(11,2)]:{ops:[o({in:'step:11',m:['orc'],f:b=>b.min.y>100},'g',['y','min'],0,1,1,{n:'gun',d:[1,-0.5,0]})]},
 [K(12,1)]:{ops:[o({in:'step:12'},'t',[0,-300,0])]},
-[K(12,2)]:{ops:[o({scr:'Holm in Sprosse'},'d')]},
-[K(12,3)]:{ops:[o({scr:'Wandsprosse an Holm'},'d')]},
-[K(13,2)]:{d:2800,ops:[o({in:'step:13',m:['shim']},'t',[0,-70,0],0,0.45,1),o({scr:'Holm an Balken'},'d',null,0.45,1)]},
-[K(14,1)]:{ops:[o({in:'new',m:['mem']},'t',[0,320,0])]},
-[K(14,2)]:{ops:[o({in:'step:14',m:['stp']},'p',null,0,1,1)]},
-[K(15,1)]:{ops:[o({in:'step:15',m:['tes'],f:b=>Math.abs(cxm(b)-sx)<45},'g',['z','min'],0,1,1)]},
-[K(15,2)]:{ops:[o({in:'step:15',m:['orc'],f:b=>b.min.x<t+1&&b.max.y<171},'p',null,0,1,1)]},
-[K(15,3)]:{d:2800,ops:[o({in:'step:15',m:['band']},'h',['z',Math.PI/2,0,t+1.5,YM1])]},
-[K(15,4)]:{ops:[o({in:'step:15',m:['orc'],f:b=>b.min.x>t+5&&b.max.x<t+15},'g',['y','min'],0,1,1)]},
-[K(15,5)]:{ops:[o({in:'step:15',m:['orc','mem','tes'],f:b=>b.max.y>200&&!(b.min.x>t+5&&b.max.x<t+15)&&Math.abs(cxm(b)-sx)>=45},'g',['x','min'],0,1,1)]},
+[K(12,2)]:{d:3000,ops:[o({scr:'Holm in Sprosse'},'d',null,0,1,0,{n:'drill'})]},
+[K(12,3)]:{d:3000,ops:[o({scr:'Wandsprosse an Holm'},'d',null,0,1,0,{n:'drill'})]},
+[K(13,2)]:{d:3200,ops:[o({in:'step:13',m:['shim']},'t',[0,-70,0],0,0.35,1),o({scr:'Holm an Balken'},'d',null,0.38,1,0,{n:'drill'})]},
+[K(14,1)]:{d:3200,ops:[o({in:'new',m:['mem']},'sw',{ax:'z'},0,1,1,{n:'memroll',d:[0,1,0],x:[1,0,0],top:1})]},
+[K(14,2)]:{d:3000,ops:[o({in:'step:14',m:['stp']},'p',null,0,1,1,{n:'tack',d:[0.3,1,0]})]},
+[K(15,1)]:{d:3000,ops:[o({in:'step:15',m:['tes'],f:b=>Math.abs(cxm(b)-sx)<45},'sw',{ax:'z'},0,1,1,{n:'roll',d:[0,1,0],x:[1,0,0],top:1})]},
+[K(15,2)]:{ops:[o({in:'step:15',m:['orc'],f:b=>b.min.x<t+1&&b.max.y<171},'p',null,0,1,1,{n:'gun',d:GUNt})]},
+[K(15,3)]:{d:2800,ops:[o({in:'step:15',m:['band']},'h',['z',Math.PI/2,0,t+1.5,YM1,0])]},
+[K(15,4)]:{d:3200,ops:[o({in:'step:15',m:['orc'],f:b=>ring(b)&&b.min.y<235&&side(b)==='a'},'g',['y','min'],0,0.34,1,{n:'gun',d:[0.3,0.7,-1]}),o({in:'step:15',m:['orc'],f:b=>ring(b)&&b.min.y>=235},'g',['z','min'],0.34,0.66,1,{n:'gun',d:[0.3,1,0]}),o({in:'step:15',m:['orc'],f:b=>ring(b)&&b.min.y<235&&side(b)==='b'},'g',['y','max'],0.66,1,1,{n:'gun',d:[0.3,0.7,1]})]},
+[K(15,5)]:{ops:[o({in:'step:15',m:['orc','mem','tes'],f:b=>b.max.y>200&&!ring(b)&&Math.abs(cxm(b)-sx)>=45},'g',['x','min'],0,1,1,{n:'gun',d:GUNt})]},
 [K(16,1)]:{ops:[o({in:'new'},'p')]},
 [K(17,1)]:{d:2800,ops:[o({in:'new',m:['ins']},'t',[0,260,0],0,0.5),o({in:'new',m:['ins2']},'t',[0,260,0],0.45,1,1)]},
-[K(18,1)]:{ops:[o({in:'new'},'g',['x','min'])]},
-[K(19,1)]:{d:3000,ops:[o({in:'new',m:['sp']},'g',['y','min'],0,0.4),o({in:'new',m:['gew'],f:nX},'t',[30,0,0],0.38,0.62,1),o({in:'new',m:['sp2']},'g',['y','min'],0.6,1,1)]},
+[K(18,1)]:{d:2800,ops:[o({in:'new'},'g',['x','min'],0,1,0,{n:'brush',d:[0.3,-1,0]})]},
+[K(19,1)]:{d:3600,ops:[o({in:'new',m:['sp']},'g',['y','min'],0,0.4,0,{n:'trowel',d:[1,0,0]}),o({in:'new',m:['gew'],f:nX},'t',[30,0,0],0.4,0.6,1),o({in:'new',m:['sp2']},'g',['y','min'],0.6,1,1,{n:'trowel',d:[1,0,0]})]},
 [K(19,2)]:{ops:[o({in:'step:19',m:['gew'],f:(b,q)=>!nX(b,q)},'t',[60,0,0],0,1,1)]},
-[K(19,3)]:{ops:[o({in:'step:19',m:['cut']},'g',['y','min'],0,1,1)]},
-[K(21,1)]:{ops:[o({in:'new',m:['op']},'g',['y','min'],0,0.7),o({in:'new',m:['cut']},'g',['y','min'],0.7,1,1)]},
-[K(23,1)]:{ops:[o({in:'new',m:['las']},'g',['x','min'])]},
-[K(23,2)]:{ops:[o({in:'step:23',m:['krp']},'g',['x','min'],0,0.5,1),o({in:'step:23',m:['tfx']},'g',['x','min'],0.5,1,1)]},
+[K(19,3)]:{ops:[o({in:'step:19',m:['cut']},'g',['y','min'],0,1,1,{n:'knife',d:[1,-0.4,0]})]},
+[K(21,1)]:{d:3200,ops:[o({in:'new',m:['op']},'g',['y','min'],0,0.7,0,{n:'trowel',d:[1,0,0]}),o({in:'new',m:['cut']},'g',['y','min'],0.7,1,1,{n:'knife',d:[1,-0.4,0]})]},
+[K(23,2)]:{d:3200,ops:[o({in:'step:23',m:['krp']},'g',['x','min'],0,0.5,1,{n:'krepp',d:[0,0,1],x:[0,1,0],side:1}),o({in:'step:23',m:['tfx']},'g',['x','min'],0.5,1,1,{n:'krepp',d:[0,0,1],x:[0,1,0],side:1})]},
 [K(24,1)]:{ops:[o({in:'new',m:['gk']},'t',[0,-230,0])]},
-[K(24,2)]:{ops:[o({scr:'Gipsplatte'},'d')]},
-[K(25,1)]:{ops:[o({in:'new'},'g',['x','min'])]},
-[K(26,1)]:{ops:[o({in:'new'},'g',['z','min'])]},
-[K(27,1)]:{ops:[o({in:'new'},'g',['y','min'])]}}}
-function setupMV(P){MV=[];MVO=[];MVK={};try{if(!THREE.Box3)return;
+[K(24,2)]:{d:3000,ops:[o({scr:'Gipsplatte'},'d',null,0,1,0,{n:'drill'})]},
+[K(25,1)]:{ops:[o({in:'new'},'g',['x','min'],0,1,0,{n:'trowel',d:[0,-1,0]})]},
+[K(26,1)]:{ops:[o({in:'new'},'g',['z','min'],0,1,0,{n:'roller',d:[0,-1,0],x:[1,0,0]})]},
+[K(27,1)]:{ops:[o({in:'new'},'g',['y','min'],0,1,0,{n:'roller',d:[1,0,0],x:[0,0,1]})]}}}
+function setupMV(P){MV=[];MVO=[];MVK={};try{if(!THREE.Box3||!THREE.Matrix4)return;mkTools();
 const MN=new Map();Object.keys(mat).forEach(k=>(Array.isArray(mat[k])?mat[k]:[mat[k]]).forEach(m=>MN.set(m,k)));
 const SM=new Set();SCRM.forEach(q=>q.m.forEach(m=>SM.add(m)));
 const TOP=[];G.forEach((g,i)=>{if(i>0)TOP.push([g,K(i,1),i])});EX.forEach(e=>TOP.push([e.g,K(e.a,1),e.a]));SG.forEach(e=>TOP.push([e.g,e.a,-1]));const STG=new Map();SCRM.forEach(q=>q.m.forEach(m=>STG.set(m,q.tag)));
 const BX=new THREE.Box3(),bb=q=>{if(!q.userData.bb){BX.setFromObject(q);q.userData.bb={min:{x:BX.min.x/S,y:BX.min.y/S,z:BX.min.z/S},max:{x:BX.max.x/S,y:BX.max.y/S,z:BX.max.z/S}}}return q.userData.bb};
-const reg=q=>{if(!q.userData.mv){q.userData.mv=1;q.userData.p0=[q.position.x,q.position.y,q.position.z];q.userData.s0=[q.scale.x,q.scale.y,q.scale.z];q.userData.r0=[q.rotation.x,q.rotation.y,q.rotation.z];MVO.push(q)}return q};
+const reg=q=>{if(!q.userData.mv){q.userData.mv=1;q.userData.p0=[q.position.x,q.position.y,q.position.z];q.userData.s0=[q.scale.x,q.scale.y,q.scale.z];MVO.push(q)}return q};
 const pick=(sel,k,scal)=>{let gs=[];if(sel.in==='new')gs=TOP.filter(q=>q[1]===k);else if(sel.in)gs=TOP.filter(q=>q[2]===+sel.in.slice(5));const out=[];
 gs.forEach(q=>q[0].children.slice().forEach(c=>{if(scal&&SM.has(c))return;if(sel.xs&&sel.xs.includes(STG.get(c)))return;const mn=c.material?MN.get(c.material):null;if(sel.m&&!(mn&&sel.m.includes(mn)))return;if(sel.xm&&mn&&sel.xm.includes(mn))return;if(sel.f&&!sel.f(bb(c),c))return;out.push(c)}));return out};
 const SP=MVSPEC(P),J=INFO.J||[];
-Object.keys(SP).forEach(ks=>{const k=+ks,D=SP[ks];MVK[k]=D;D.ops.forEach(op=>{
-if(op.y==='d'){const tg=op.s.scr.split('|');SCRM.filter(q=>tg.includes(q.tag)).forEach(q=>{q.m.forEach(reg);MV.push({k,y:'d',o:q.m,v:q.v,l:q.l,t0:op.t0,t1:op.t1})});return}
-if(op.y==='r'){const h=NG[op.s.ng];if(h){reg(h);MV.push({k,y:'r',o:[h],a:op.a,t0:op.t0,t1:op.t1})}return}
-if(op.y==='h'){const os=pick(op.s,k,false);if(!os.length)return;const a=op.a,par_=os[0].parent,h=new THREE.Group();h.position.set(a[3]*S,a[4]*S,0);par_.add(h);os.forEach(c=>{c.position.x-=a[3]*S;c.position.y-=a[4]*S;h.add(c)});reg(h);MV.push({k,y:'r',o:[h],a:[a[0],a[1],a[2]],t0:op.t0,t1:op.t1});return}
-if(op.y==='w'){const os=pick(op.s,k,true),cls={A:[],B:[],C:[]};os.forEach(c=>{const b=bb(c),z=(b.min.z+b.max.z)/2,j=J.find(q=>z>q[0]-80&&z<q[1]+80);if(!j)return;if(b.max.y<=2.5)cls.B.push(c);else if(z<(j[0]+j[1])/2)cls.A.push(c);else cls.C.push(c)});
-[['A',['y','max'],0,0.34],['B',['z','min'],0.34,0.64],['C',['y','min'],0.64,0.94]].forEach(([c,a,t0,t1])=>{cls[c].forEach(q=>{reg(q);MV.push({k,y:'g',o:[q],a,t0,t1,ap:false})})});return}
-const os=pick(op.s,k,op.y==='g'||op.y==='p');os.forEach(reg);if(os.length)MV.push({k,y:op.y,o:os,a:op.a,t0:op.t0,t1:op.t1,ap:op.ap})})});
-MV.forEach(m=>{if(m.y==='g'||m.y==='p')m.o.forEach(q=>bb(q))})}catch(e){MV=[];MVO=[]}}
-function applyMV(){if(!MV.length)return;try{const key=K(step,sub),ez=v=>v*v*(3-2*v);
-MVO.forEach(q=>{const u=q.userData;q.position.set(u.p0[0],u.p0[1],u.p0[2]);q.scale.set(u.s0[0],u.s0[1],u.s0[2]);if(u.mvh){q.visible=true;u.mvh=false}});
-const ee=m=>key<m.k?0:key>m.k?1:ez(Math.max(0,Math.min(1,(animU-m.t0)/Math.max(0.001,m.t1-m.t0)))),hide=q=>{q.visible=false;q.userData.mvh=true};
-[['g','p'],['t','o','d'],['r']].forEach(pass=>MV.forEach(m=>{if(!pass.includes(m.y))return;const e=ee(m);
-if(m.y==='g'){const ax=m.a[0],sv=Math.max(1e-4,e);m.o.forEach(q=>{const b=q.userData.bb,Pv=(m.a[1]==='min'?b.min[ax]:b.max[ax])*S;q.position[ax]=Pv+sv*(q.position[ax]-Pv);q.scale[ax]*=sv;if(e===0&&m.ap)hide(q)})}
-else if(m.y==='p'){const sv=Math.max(1e-4,e);m.o.forEach(q=>{const b=q.userData.bb;['x','y','z'].forEach(ax=>{const c=(b.min[ax]+b.max[ax])/2*S;q.position[ax]=c+sv*(q.position[ax]-c);q.scale[ax]*=sv});if(e===0)hide(q)})}
-else if(m.y==='t'||m.y==='o'){const f=m.y==='t'?1-e:e;m.o.forEach(q=>{q.position.x+=m.a[0]*S*f;q.position.y+=m.a[1]*S*f;q.position.z+=m.a[2]*S*f;if(e===0&&m.ap)hide(q)})}
-else if(m.y==='d'){const f=(1-e)*m.l*S;m.o.forEach(q=>{q.position.x-=m.v[0]*f;q.position.y-=m.v[1]*f;q.position.z-=m.v[2]*f;if(e===0)hide(q)})}
+const cls3=os=>{const r={A:[],B:[],C:[]};os.forEach(c=>{const b=bb(c),z=(b.min.z+b.max.z)/2,j=J.find(q=>z>q[0]-80&&z<q[1]+80);if(!j)return;if(b.max.y<=2.5)r.B.push(c);else if(z<(j[0]+j[1])/2)r.A.push(c);else r.C.push(c)});return r};
+Object.keys(SP).forEach(ks=>{const k=+ks,D=SP[ks];MVK[k]=D;D.ops.forEach(op=>{const base={k,t0:op.t0,t1:op.t1,tl:op.tl,ap:op.ap};
+if(op.y==='d'){const tg_=op.s.scr.split('|'),L_=SCRM.filter(q=>tg_.includes(q.tag));L_.forEach(q=>q.m.forEach(reg));if(L_.length)MV.push(Object.assign({y:'d',S:L_},base));return}
+if(op.y==='r'){const h=NG[op.s.ng];if(h){reg(h);MV.push(Object.assign({y:'r',o:[h],a:op.a},base))}return}
+if(op.y==='k'){MV.push(Object.assign({y:'k',o:[],a:op.a},base));return}
+if(op.y==='h'){const os=pick(op.s,k,false);if(!os.length)return;const a=op.a,h=new THREE.Group();h.position.set(a[3]*S,a[4]*S,0);os[0].parent.add(h);os.forEach(c=>{c.position.x-=a[3]*S;c.position.y-=a[4]*S;h.add(c);if(c.userData.mv){c.userData.p0=[c.position.x,c.position.y,c.position.z]}});reg(h);MV.push(Object.assign({y:'r',o:[h],a:[a[0],a[1],a[2]]},base));if(a[5])MV.push(Object.assign({y:'j',o:[h],a:[0,a[5],0]},base));return}
+if(op.y==='c'){const byP=new Map();pick(op.s,k,true).forEach(c=>{const b=bb(c),z=(b.min.z+b.max.z)/2,j=J.find(q=>z>q[0]-80&&z<q[1]+80);if(!j)return;const cl=b.max.y<=2.5?'B':(z<(j[0]+j[1])/2?'A':'C'),key=c.parent.uuid+'|'+j[0];if(!byP.has(key))byP.set(key,{par:c.parent,j,A:[],B:[],C:[]});byP.get(key)[cl].push(c)});
+byP.forEach(q=>{const a=q.j[0],b=q.j[1],H1=new THREE.Group();H1.position.set(0,0,a*S);q.par.add(H1);const H2=new THREE.Group();H2.position.set(0,0,(b-a)*S);H1.add(H2);
+q.B.forEach(c=>{c.position.z-=a*S;H1.add(c)});q.C.forEach(c=>{c.position.z-=b*S;H2.add(c)});reg(H1);q.A.forEach(reg);H2.userData.p0=[0,0,(b-a)*S];
+MV.push(Object.assign({y:'t',o:q.A.concat([H1]),a:op.a.mv},base,{t0:0,t1:0.24}));MV.push(Object.assign({y:'r',o:[H1],a:['x',Math.PI/2,0]},base,{t0:0.3,t1:0.6}));MV.push(Object.assign({y:'r',o:[H2],a:['x',Math.PI/2,0]},base,{t0:0.64,t1:0.94}))});return}
+if(op.y==='w'){const r=cls3(pick(op.s,k,true)),WD={A:[0.35,-0.35,-1],B:[0.35,-1,0],C:[0.35,-0.35,1]};[['A',['y','max'],0,0.34],['B',['z','min'],0.34,0.64],['C',['y','min'],0.64,0.96]].forEach(([c,a,t0,t1])=>{if(r[c].length){r[c].forEach(reg);MV.push(Object.assign({y:'g',o:r[c],a},base,{tl:op.tl?Object.assign({},op.tl,{d:WD[c]}):null,t0:op.t0+(op.t1-op.t0)*t0,t1:op.t0+(op.t1-op.t0)*t1}))}});return}
+const os=pick(op.s,k,op.y==='g'||op.y==='p'||op.y==='sw');os.forEach(reg);if(!os.length)return;const m=Object.assign({y:op.y,o:os,a:op.a},base);
+if(op.y==='sw'){const ax=op.a.ax;let lo=1e9,hi=-1e9;os.forEach(c=>{const b=bb(c);lo=Math.min(lo,b.min[ax]);hi=Math.max(hi,b.max[ax])});m.lo=lo;m.hi=hi}
+MV.push(m)})});
+MV.forEach(m=>{(m.o||[]).forEach(q=>{if(q.userData&&!q.userData.bb&&q.parent)bb(q)})})}catch(e){MV=[];MVO=[]}}
+function applyMV(){if(!MV.length)return;try{const key=K(step,sub),ez=v=>v*v*(3-2*v),cl=v=>Math.max(0,Math.min(1,v)),T0=[tg[0]/S,tg[1]/S,tg[2]/S],dist=p=>Math.hypot(p[0]-T0[0],p[1]-T0[1],p[2]-T0[2]),cen=b=>[(b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2,(b.min.z+b.max.z)/2];
+if(TL)TL.children.forEach(v=>v.visible=false);
+MVO.forEach(q=>{const u=q.userData;q.position.set(u.p0[0],u.p0[1],u.p0[2]);if(u.s0)q.scale.set(u.s0[0],u.s0[1],u.s0[2]);if(u.mvh){q.visible=true;u.mvh=false}});
+const ee=m=>key<m.k?0:key>m.k?1:ez(cl((animU-m.t0)/Math.max(0.001,m.t1-m.t0))),hide=q=>{q.visible=false;q.userData.mvh=true},live=(m,e)=>key===m.k&&animU<1&&e>0&&e<1&&m.tl;
+const surf=(b,c,d,sk)=>{const ax=['x','y','z'];let i=-1;[0,1,2].forEach(q=>{if(q===sk)return;if(i<0||Math.abs(d[q])>Math.abs(d[i]))i=q});c[i]=d[i]>0?b.max[ax[i]]:b.min[ax[i]];return c};
+const seqE=(m,e,n)=>{const NQ=Math.min(6,n);return i=>i<NQ?cl(e*NQ-i):e};
+[['g','p','sw'],['t','o','d','j','k'],['r']].forEach(pass=>MV.forEach(m=>{if(!pass.includes(m.y))return;const e=ee(m);
+if(m.y==='g'){const ax=m.a[0],sv=Math.max(1e-4,e);m.o.forEach(q=>{const b=q.userData.bb,Pv=(m.a[1]==='min'?b.min[ax]:b.max[ax])*S;q.position[ax]=Pv+sv*(q.position[ax]-Pv);q.scale[ax]*=sv;if(e===0&&m.ap)hide(q)});
+ if(live(m,e)){if(!m.fo)m.fo=m.o.slice().sort((p,q)=>dist(cen(p.userData.bb))-dist(cen(q.userData.bb)))[0];const b=m.fo.userData.bb,c=cen(b),i={x:0,y:1,z:2}[ax];c[i]=m.a[1]==='min'?b.min[ax]+e*(b.max[ax]-b.min[ax]):b.max[ax]-e*(b.max[ax]-b.min[ax]);let d=m.tl.d;if(m.tl.side){const z=c[2],j=(INFO.J||[]).find(q=>z>q[0]-80&&z<q[1]+80);if(j)d=[0,0,z<(j[0]+j[1])/2?-1:1]}surf(b,c,d,i);if(m.tl.osc){const j={x:0,y:1,z:2}[m.tl.osc[0]];c[j]+=m.tl.osc[1]*Math.sin(animU*60)}putTool(m.tl.n,c,d,m.tl.x)}}
+else if(m.y==='sw'){const ax=m.a.ax,fr=m.lo+e*(m.hi-m.lo);m.o.forEach(q=>{const b=q.userData.bb,w=Math.max(0.001,b.max[ax]-b.min[ax]),eo=key<m.k?0:key>m.k?1:cl((fr-b.min[ax])/w),sv=Math.max(1e-4,eo),Pv=b.min[ax]*S;q.position[ax]=Pv+sv*(q.position[ax]-Pv);q.scale[ax]*=sv;if(eo===0&&m.ap)hide(q)});
+ if(live(m,e)){if(!m.gb){let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];m.o.forEach(q=>{const b=q.userData.bb;['x','y','z'].forEach((a,i)=>{mn[i]=Math.min(mn[i],b.min[a]);mx[i]=Math.max(mx[i],b.max[a])})});m.gb={min:{x:mn[0],y:mn[1],z:mn[2]},max:{x:mx[0],y:mx[1],z:mx[2]}}}const c=cen(m.gb),i={x:0,y:1,z:2}[ax];c[i]=fr;surf(m.gb,c,m.tl.d,i);putTool(m.tl.n,c,m.tl.d,m.tl.x)}}
+else if(m.y==='p'){if(!m.ord)m.ord=m.o.slice().sort((p,q)=>dist(cen(p.userData.bb))-dist(cen(q.userData.bb)));const E=seqE(m,e,m.ord.length);let cur=null;m.ord.forEach((q,i)=>{const ei=key<m.k?0:key>m.k?1:(m.tl?E(i):e),sv=Math.max(1e-4,ei),b=q.userData.bb;['x','y','z'].forEach(ax=>{const c=(b.min[ax]+b.max[ax])/2*S;q.position[ax]=c+sv*(q.position[ax]-c);q.scale[ax]*=sv});if(ei===0)hide(q);if(ei>0&&ei<1&&!cur)cur=q});
+ if(live(m,e)&&cur){const b=cur.userData.bb;putTool(m.tl.n,surf(b,cen(b),m.tl.d,-1),m.tl.d,m.tl.x)}}
+else if(m.y==='t'||m.y==='o'||m.y==='j'){const f=m.y==='t'?1-e:m.y==='o'?e:Math.sin(Math.PI*e);m.o.forEach(q=>{q.position.x+=m.a[0]*S*f;q.position.y+=m.a[1]*S*f;q.position.z+=m.a[2]*S*f;if(e===0&&m.ap)hide(q)})}
+else if(m.y==='d'){if(!m.ord)m.ord=m.S.slice().sort((p,q)=>dist([p.m[1].userData.p0[0]/S,p.m[1].userData.p0[1]/S,p.m[1].userData.p0[2]/S])-dist([q.m[1].userData.p0[0]/S,q.m[1].userData.p0[1]/S,q.m[1].userData.p0[2]/S]));const E=seqE(m,e,m.ord.length);let cur=null;
+ m.ord.forEach((s,i)=>{const ei=key<m.k?0:key>m.k?1:E(i),fd=(1-ei)*s.l*S;s.m.forEach(q=>{q.position.x-=s.v[0]*fd;q.position.y-=s.v[1]*fd;q.position.z-=s.v[2]*fd;if(ei===0)hide(q)});if(ei>0&&ei<1&&!cur)cur=s});
+ if(live(m,e)&&cur){const h=cur.m[1].position;putTool(m.tl.n,[h.x/S-cur.v[0]*2,h.y/S-cur.v[1]*2,h.z/S-cur.v[2]*2],[-cur.v[0],-cur.v[1],-cur.v[2]])}}
+else if(m.y==='k'){if(live(m,e)){const p0=m.a.p0,p1=m.a.p1;putTool(m.tl.n,p0.map((v,i)=>v+(p1[i]-v)*e),m.tl.d,m.tl.x)}}
 else if(m.y==='r'){m.o.forEach(q=>{q.rotation[m.a[0]]=m.a[1]+(m.a[2]-m.a[1])*e})}}))}catch(e){}}
 function vis(){const key=K(step,sub),U0=SUBC&&SUBC[sub-1],solo=!!(U0&&U0.solo&&view==='N');G.forEach((g,i)=>g.visible=!solo&&i>0&&i<=step);LB.forEach(g=>g.visible=false);EX.forEach(e=>e.g.visible=!solo&&step>=e.a&&step<=e.b);SG.forEach(e=>e.g.visible=key>=e.a&&key<=e.b&&(!solo||e.bench));applyMV();Object.keys(AN).forEach(k=>{const a=AN[k];a.f(key<a.k?0:key>a.k?1:animU)});const U=SUBC&&SUBC[sub-1],fd=!!(U&&U.fade)&&view==='N',xo=xray||!!(U&&U.xr),kp=(U&&U.keep)||[],see=xo||!!(U&&U.cam&&U.cam[1]>0.5);Object.keys(mat).forEach(k=>(Array.isArray(mat[k])?mat[k]:[mat[k]]).forEach(m=>{let o=m.b0,gr=false;if(xo&&WOOD.includes(k))o=0.22;else if(fd&&FADE.includes(k)&&!kp.includes(k)){if(FADE0.includes(k))o=0;else if(see)o=0.1;else gr=true}if(m.color&&m.color.getHex){if(m.c0===undefined)m.c0=m.color.getHex();m.color.setHex(gr?0xdcd8d0:m.c0)}if(U&&U.fade2&&U.fade2.includes(k))o=0.3;if(xo&&(k==='las'||k==='las2'))o=0;m.opacity=o;m.depthWrite=o>0.99||(!xo&&!fd&&k==='mem')}))}
 let az=0.75,el=0.38,rad=3.4,tg=[0.45,0,0];
@@ -443,7 +482,7 @@ let rq=false;function draw(){if(rq)return;rq=true;requestAnimationFrame(()=>{rq=
 const ovE=$('ov'),ovS=$('ovs');
 function prj(p){const v=new THREE.Vector3(p[0]*S,p[1]*S,p[2]*S).project(cam);return [(v.x+1)/2*box.clientWidth,(1-v.y)/2*box.clientHeight,v.z]}
 function ln(a,b,c,w,o){return '<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-opacity="'+o+'"/>'}
-function ovl(){if(!ovE||!ovE.getBoundingClientRect)return;const cw=box.clientWidth,ch=box.clientHeight;ovE.innerHTML='';if(ANIMING){ovS.innerHTML='';mmap();return}
+function ovl(){if(!ovE||!ovE.getBoundingClientRect)return;const cw=box.clientWidth,ch=box.clientHeight;ovE.innerHTML='';
 const U=curSub(),labs=(U&&U.lab)||(LT[step]||[]),dims=(U&&U.dim)||[],occ=[],vis_=p=>p[2]<1&&p[2]>-1;let sv='';
 const hit=b=>occ.some(o=>!(b[2]+5<o[0]||b[0]-5>o[2]||b[3]+5<o[1]||b[1]-5>o[3]));occ.push([0,0,148,120]);
 dims.forEach(d=>{const o=d[3]||[0,0,0],q1=d[0].map((v,i)=>v+o[i]),q2=d[1].map((v,i)=>v+o[i]),A=prj(d[0]),B=prj(d[1]),C=prj(q1),D=prj(q2);if(![A,B,C,D].every(vis_))return;
@@ -662,7 +701,7 @@ lab:[['10 abschneiden',[t+437,yt,z0-120]],['Kante mit Klebestreifen',[t+335,yt+0
 lab:[['TESCON PRIMER RP',[t-20,110,zF]]],dim:[[[t-35,0,zF],[t-5,0,zF],'30',[0,-40,0]],[[t-5,0,zF],[t,0,zF],'5',[0,-40,0]],[[t-40,0,zF],[t-40,YFR,zF],'162,5',[-40,0,0]]]},
 {t:'Gelbe Folie lösen',x:'Die gelbe Folie nur auf den ersten 100 vom Klebestreifen lösen und umknicken. Den Rest ziehst du beim Ankleben Stück für Stück ab, sonst klebt der Streifen an den Fingern. Die Folien auf der blauen Seite bleiben dran.',lg:'band',cam:tc,solo:1,
 lab:[['gelbe Folie lösen',[t+340,-362,z0-215]],['Kleber frei (rosa)',[t+340,yt+0.2,z0-185]]]},
-{t:'Am Balken ankleben',x:'Die Kante MIT dem Klebestreifen genau an die Anlegelinie, Vliesseite zum Holz. Auf einer Seite bei 162,5 anfangen, ohne Zug über die Unterseite zur anderen Seite, dort bei 162,5 abschneiden. Nur den Klebestreifen (20) mit dem PRESSFIX, einem Andrückwerkzeug aus Kunststoff, fest anreiben und gut um die unteren Balkenkanten drücken. Wo der Klebestreifen endet, zeigt außen die Fuge zwischen der 20er und der 40er Folie. Die nächsten 10 bis zur Knicklinie NICHT anreiben: Das ist die Bewegungszone, damit das Band nicht abreißt, wenn der Balken arbeitet. Die Lasche (60) hängt lose nach vorn, Folien bleiben drauf. Warum nur bis 162,5, obwohl der Balken 240 hoch ist: Über 162,5 liegen später der Deckenrahmen aus Latten (Schritt 12) und die Dampfbremse an der Balkenseite. Die Dampfbremse wird in Schritt 15 mit einem Kleberring dicht an den Balken geklebt und in der Ecke mit diesem Kragen verbunden. Oben auf dem Balken kommt deshalb auch kein Band hin.',lg:'band',fade:1,cam:camB(f,t,720),
+{t:'Am Balken ankleben',x:'Die Kante MIT dem Klebestreifen genau an die Anlegelinie, Vliesseite zum Holz. Auf einer Seite bei 162,5 anfangen, ohne Zug über die Unterseite zur anderen Seite, dort bei 162,5 abschneiden. Nur den Klebestreifen (20) mit dem PRESSFIX, einem Andrückwerkzeug aus Kunststoff, fest anreiben und gut um die unteren Balkenkanten drücken. Wo der Klebestreifen endet, zeigt außen die Fuge zwischen der 20er und der 40er Folie. Die nächsten 10 bis zur Knicklinie NICHT anreiben: Das ist die Bewegungszone, damit das Band nicht abreißt, wenn der Balken arbeitet. Die Lasche (60) hängt lose nach vorn, Folien bleiben drauf. Warum nur bis 162,5, obwohl der Balken 240 hoch ist: Über 162,5 liegen später der Deckenrahmen aus Latten (Schritt 12) und die Dampfbremse an der Balkenseite. Die Dampfbremse wird in Schritt 15 mit einem Kleberring dicht an den Balken geklebt und in der Ecke mit diesem Kragen verbunden. Oben auf dem Balken kommt deshalb auch kein Band hin.',lg:'band',fade:1,xr:1,cam:Object.assign([-0.55,-0.42,800,t-15,60,zm],{w:'Balkenende schräg von unten, Balken durchsichtig'}),
 lab:[['Klebestreifen klebt',[t-20,120,zF+sg*HT0]],['10 frei',[t-5,60,zF+sg*HT0]],['Lasche 60, lose',[t+35,120,zF+sg*HT0]]].concat(ori(f,t)),dim:[[[t-30,0,zF],[t-10,0,zF],'20',[0,-40,0]],[[t-10,0,zF],[t,0,zF],'10',[0,-40,0]],[[t,0,zF],[t+60,0,zF],'60',[0,-40,0]]]},
 {t:'Hinterkante mit ORCON sichern',x:'Eine dünne Raupe ORCON CLASSIC (höchstens 2 dick; nicht ORCON F, denn hier liegt TESCON PRIMER, und darauf sieht pro clima nur ORCON CLASSIC oder MULTIBOND vor) an die hintere Bandkante legen, halb aufs Holz, halb an die Bandkante, nicht auf die 20er Folie außen. Sie dichtet die Holzporen hinter dem Band. Die Platte erst am nächsten Tag aufsetzen: Das ORCON hat dann eine Haut, beim leichten Antippen bleibt nichts am Finger.',lg:'band',fade:1,cam:camB(f,t,620),
 lab:[['ORCON-Raupe an der Bandkante',[t-31,100,zF+sg*1]]]}]};
@@ -690,7 +729,7 @@ function camU(f,x,r){const c=[f.sg*0.35,-1.05,r||1900,x,140,f.zFld];c.w='Decke z
 function camO(f,t,r){const c=[f.sg*0.6,0.8,r||950,t+60,190,f.zF+f.sg*40];c.w='Ecke Wand/Balken von oben aus dem Dachraum';return c}
 const SICHER=' Im Dachraum nur auf Laufbohlen quer über den Balken gehen, nie auf die offene Decke treten.';
 SUBDEF[1]=P=>{const f=INFO.foc,t=P.t,zF=f.zF,sg=f.sg,xf=P.xf,fa=f.fld[0],fb=f.fld[1],k=P.xU(120),km=Math.floor(kmax(P.W,P.W==='B'&&T180?180:undefined));return [
-{t:'Wo du bist und die Höhe 0',x:'Der Raum hat vier Wände (Skizze): Wand A ist der Giebel, gegenüber die Wohnhauswand. Die Deckenbalken laufen von Wand B nach Wand C; dort sitzt jeweils die Traufe, also der untere Dachrand. Oben im Modell wählst du Wand B oder C. Alle Höhen zählen ab einer gemeinsamen Höhe 0: der Unterkante des tiefsten Balkens. Laser auf die Unterkante jedes Balkens richten, der tiefste gibt die 0. Zu jedem Bild gibt es unten rechts „▶ Abspielen“: Dann fährt die Ansicht an die Stelle und zeigt in Bewegung, was in diesem Teilschritt passiert. „▶▶ Film ab hier“ unten links spielt alle Bilder nacheinander ab, Antippen hält ihn an.',svg:'G',cam:Object.assign([0.75,0.38,3400,450,0,0],{w:'Übersicht über die Traufe an Wand '+P.W}),lab:[['Deckenbalken',[1100,240,(f.a+f.b)/2]],['Schräge (Sparren)',[P.xU(420),440,f.sd===1?f.b+35:f.a-35]],['Fußpfette',[P.xp-70,-30,f.zP]],['Mauer Wand '+P.W,[-120,-420,f.zFld]]]},
+{t:'Wo du bist und die Höhe 0',x:'Der Raum hat vier Wände (Skizze): Wand A ist der Giebel, gegenüber die Wohnhauswand. Die Deckenbalken laufen von Wand B nach Wand C; dort sitzt jeweils die Traufe, also der untere Dachrand. Oben im Modell wählst du Wand B oder C. Alle Höhen zählen ab einer gemeinsamen Höhe 0: der Unterkante des tiefsten Balkens. Laser auf die Unterkante jedes Balkens richten, der tiefste gibt die 0. Zu jedem Arbeitsschritt gibt es unten rechts „▶ Abspielen“: Dann bewegen sich die Teile und Werkzeuge so, wie du arbeitest, zum Beispiel wird das Band um den Balken geklebt, die Lasche umgeklappt, die Schraube eingedreht. „▶▶ Film ab hier“ unten links spielt alle Bilder nacheinander ab, Antippen hält ihn an.',svg:'G',cam:Object.assign([0.75,0.38,3400,450,0,0],{w:'Übersicht über die Traufe an Wand '+P.W}),lab:[['Deckenbalken',[1100,240,(f.a+f.b)/2]],['Schräge (Sparren)',[P.xU(420),440,f.sd===1?f.b+35:f.a-35]],['Fußpfette',[P.xp-70,-30,f.zP]],['Mauer Wand '+P.W,[-120,-420,f.zFld]]]},
 {t:'Zwei Höhenlinien',x:'Mit dem Kreuzlinienlaser an jede Seitenfläche (Flanke) jedes Balkens zwei Linien, mit Bleistift nachziehen: rot auf 132,5, dort kommt später die Unterkante des Deckenrahmens hin; orange auf 121, bis dahin bleibt der Balken später sichtbar.',lg:'las',cam:[sg*Math.PI/2,0.05,560,t+100,110,zF],fade:1,keep:['las','las2'],
 lab:[['Laserlinie 132,5: Unterkante Rahmen',[t+220,132.5,zF]],['Linie 121: Grenze der Sichtfläche',[t+150,121,zF]]],dim:[[[t+40,0,zF],[t+40,132.5,zF],'132,5'],[[t+90,0,zF],[t+90,121,zF],'121']]},
 {t:'Tiefen: Wandflucht und Knicklinie',x:'Waagerecht zählt alles ab der Wandflucht (0): der Mauerfläche, auf der die Dämmplatte später liegt. Die Anleitung rechnet mit der Mauer ohne Putz: alten Putz vorher bis auf den Stein abschlagen. Die Plattenfläche liegt bei '+t+', die fertige Wand mit Putz bei '+(t+8)+'. Wo die Plattenfläche später den Balken trifft, liegt die Knicklinie (Skizze); sie wird in Schritt 8 genau angerissen.',svg:'T',cam:camB(f,t,850),fade:1,
@@ -820,16 +859,12 @@ function flat(){const a=[];for(let s_=1;s_<=N;s_++){const n=subsOf(s_).length;fo
 let moved=false;
 function camNow(){return {az,el,rad,tg:tg.slice()}}
 function go(s,i,mode,from){if(filmT){clearTimeout(filmT);filmT=null}step=s;sub=i;SUBC=subsOf(step);moved=false;const rv=$('rv');if(rv.style)rv.style.display='none';if(view==='N')setView('N');animU=1;vis();ui();draw();if(mode)playSub(from,mode===2)}
-function playSub(from,camOnly){if(anT){cancelAnimationFrame(anT);anT=null}if(!box.getBoundingClientRect){animU=1;return}
-if(view==='N')setView('N');CAMT=camNow();CAMLOCK=false;
-const k=K(step,sub),D=MVK[k],U=curSub(),Dp=camOnly?0:(((U&&U.anim)||(D&&D.ops.length))?((D&&D.d)||2400):0);
-CAMF=from||{az:CAMT.az-0.35,el:Math.max(-1.3,Math.min(1.3,CAMT.el+0.15)),rad:CAMT.rad*1.7,tg:CAMT.tg.slice()};
-const Dc=view==='N'?(camOnly?650:950):0;let da=CAMT.az-CAMF.az;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
-const t0=performance.now();ANIMING=true;animU=Dp?0:1;
-const setC=e=>{if(CAMLOCK)return;az=CAMT.az-da*(1-e);el=CAMF.el+(CAMT.el-CAMF.el)*e;rad=CAMF.rad*Math.pow(CAMT.rad/CAMF.rad,e);tg=CAMF.tg.map((v,i)=>v+(CAMT.tg[i]-v)*e)};
-setC(0);vis();draw();
-const f=()=>{const tt=performance.now()-t0,cu=Dc?Math.min(1,tt/Dc):1,pu=Dp?Math.max(0,Math.min(1,(tt-Dc)/Dp)):1;setC(cu*cu*(3-2*cu));animU=pu;vis();draw();
-if(cu<1||pu<1)anT=requestAnimationFrame(f);else{anT=null;ANIMING=false;setC(1);draw();uiPlay();if(FILM)filmT=setTimeout(filmNext,2600)}};
+function playSub(from,camOnly){if(anT){cancelAnimationFrame(anT);anT=null}if(!box.getBoundingClientRect||camOnly){animU=1;return}
+if(view==='N')setView('N');const k=K(step,sub),D=MVK[k],U=curSub(),Dp=((U&&U.anim)||(D&&D.ops.length))?((D&&D.d)||2400):0;
+if(!Dp){animU=1;ANIMING=false;vis();draw();uiPlay();if(FILM)filmT=setTimeout(filmNext,2600);return}
+const t0=performance.now();ANIMING=true;animU=0;vis();draw();
+const f=()=>{const pu=Math.max(0,Math.min(1,(performance.now()-t0-250)/Dp));animU=pu;vis();draw();
+if(pu<1)anT=requestAnimationFrame(f);else{anT=null;ANIMING=false;draw();uiPlay();if(FILM)filmT=setTimeout(filmNext,2600)}};
 anT=requestAnimationFrame(f);uiPlay()}
 function filmNext(){filmT=null;if(!FILM)return;const n=SUBC.length,fr=camNow();if(sub<n)go(step,sub+1,1,fr);else if(step<N)go(step+1,1,1,fr);else{FILM=false;uiPlay()}}
 function uiPlay(){const fm=$('fm');if(fm&&fm.style)fm.textContent=FILM?'❚❚ Film anhalten':'▶▶ Film ab hier'}
