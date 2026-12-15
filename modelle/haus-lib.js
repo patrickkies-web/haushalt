@@ -46,7 +46,7 @@ const ROOMS={
   wall(h,[3000,0],[Bx(LC),LC],TI,0,ZT,[[DB0,DB1,0,HE-685,null]],MT.wE,'Wand Büro / Kinderzimmer, 12,1: 71,0 + Durchbruch ≈ '+cm(DB1-DB0)+' * + 40,8 + Kamin 31,0');
   wall(h,[Bx(LC)-267,LC],[Bx(LC),LC],TI,0,ZT,[],MT.wE,'Wand D Büro hinter dem Kamin');
   poly(h,[[Bx(KY)-267,KY],[Bx(KY),KY],[Bx(LC),LC],[Bx(LC)-267,LC]],0,ZT,MT.kam,'Kamin im Büro: 26,7 breit, 31,0 tief');
-  poly(d,PE,HE-178-13,HE-178,MT.gk,'Neue Decke Büro: GK 12,5 auf CD 60/27, abgehängt durch den alten Putz; Unterkante 17,8 unter dem alten Putz (aus dem Badmodell)');boxm(d,0,335,0,LC,HE-232,HE-178-13,MT.gk,'Koffer an der Wand zur Küche für die Sammelleitung DN 110: 33,5 breit, 23,2 unter dem alten Putz');lab(d,'Neue Decke 17,8 unter dem alten Putz, Koffer 23,2',1500,2000,HE-400,0.7);
+  poly(d,PE,HE-180-13,HE-180,MT.gk,'Neue Decke Büro: GK 12,5 auf CD 60/27, abgehängt durch den alten Putz; Unterkante 18,0 unter dem alten Putz (aus dem Badmodell)');boxm(d,0,335,0,LC,HE-232,HE-178-13,MT.gk,'Koffer an der Wand zur Küche für die Sammelleitung DN 110: 33,5 breit, 23,2 unter dem alten Putz');lab(d,'Neue Decke 17,8 unter dem alten Putz, Koffer 23,2',1500,2000,HE-400,0.7);
   const WN={A:[[0,-1],[1500,0]],B:[[1,0],[3000,2000]],C:[[-1,0],[0,2000]],D:[[0,1],[1500,LC]]},L=(t,x,y,z,w)=>{const sp=lab(m,t,x,y,z,0.6);if(w){sp.userData.w=WN[w];LW.push(sp)}return sp};
   L('Wand A 300,0',1500,60,HE+150,'A');L('Fenster 161,0',1485,60,HE-150,'A');L('Brüstung 83,7',1485,60,700,'A');
   L('Wand C 398,2',60,LC/2+600,HE+150,'C');L('Tür 92,8, Sturz 66 unter Decke',60,LC-1674,HE-560,'C');
