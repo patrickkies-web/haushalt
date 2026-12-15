@@ -6,7 +6,7 @@
 window.HausModell=function(cfg){
 const S=0.001,host=cfg.el,cm=v=>(Math.round(v)/10).toFixed(1).replace('.',',');
 // ---------- Maße ----------
-const HE=2600,DH=2000,CP=35,BH=215,FB=83,HO=2500,ZT=HE+CP,ZO=ZT+BH,FO=ZO+FB,TE=240,TO=121,TA=240,TI=121;
+const HE=2600,DH=2000,CP=32,BH=215,FB=83,HO=2500,ZT=HE+CP,ZO=ZT+BH,FO=ZO+FB,TE=240,TO=121,TA=240,TI=121;
 const LC=1210+928+1844,WD=1102+930+714+267,Bx=y=>3000+(WD-3000)*y/LC,KY=LC-310,DB0=710,DB1=KY-408;
 const PO=[[0,0],[2998,0],[2998,3670],[2740,3670],[2740,3992],[0,4000]];
 const JB2=[[7,82,25,86],[822,919,833,930],[1615,1714,1623,1722],[2412,2509,2413,2513],[2917,2976,2929,2990]],YM=2000,JBL=['7,5 / 6,1','9,7','9,9','9,7 / 10,0','5,9 / 6,1'];
@@ -30,7 +30,7 @@ function wall(g,a,b,th,z0,z1,ops,m,t,cen){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math
   if(gl){const o=new THREE.Mesh(new THREE.BoxGeometry((s1-s0)*S,(zt-zb)*S,10*S),MT.glas),sm=(s0+s1)/2;o.position.copy(V(a[0]+u[0]*sm+n[0]*th*0.5,a[1]+u[1]*sm+n[1]*th*0.5,(zb+zt)/2));o.rotation.y=-Math.atan2(u[1],u[0]);tag(o,gl);g.add(o)}});
  pcs.push([s,L+th,z0,z1]);
  pcs.forEach(([s0,s1,za,zb])=>{if(s1-s0<1||zb-za<1)return;const o=new THREE.Mesh(new THREE.BoxGeometry((s1-s0)*S,(zb-za)*S,th*S),m),sm=(s0+s1)/2;o.position.copy(V(a[0]+u[0]*sm+n[0]*th/2,a[1]+u[1]*sm+n[1]*th/2,(za+zb)/2));o.rotation.y=-Math.atan2(u[1],u[0]);tag(o,t);g.add(o);WALLS.push({o,n,p:[mx,my]})})}
-function wall2(g,a,b,z0,z1,ops,m,t,cen){wall(g,a,b,120,z0,z1,ops,m,t+' · innere Schale Sandstein 12 (zweischalig: Sandstein 12 + Luftschicht 7 + Klinker 12)',cen);const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),u=[dx/L,dy/L];let n=[u[1],-u[0]];const c=cen||[1500,2000],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if((mx+n[0]*10-c[0])**2+(my+n[1]*10-c[1])**2<(mx-c[0])**2+(my-c[1])**2)n=[-n[0],-n[1]];const o=190,a2=[a[0]+n[0]*o-u[0]*o,a[1]+n[1]*o-u[1]*o],b2=[b[0]+n[0]*o+u[0]*o,b[1]+n[1]*o+u[1]*o];wall(g,a2,b2,120,z0,z1,(ops||[]).map(q=>[q[0]+o,q[1]+o,q[2],q[3],null]),MT.kl,t+' · Vorsatzschale Klinker 12 vor 7 cm Luftschicht',c)}
+function wall2(g,a,b,z0,z1,ops,m,t,cen,air){const ag=air||70;wall(g,a,b,120,z0,z1,ops,m,t+' · innere Schale Sandstein 12 (zweischalig: Sandstein 12 + Luftschicht '+ag/10+' + Klinker 12)',cen);const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),u=[dx/L,dy/L];let n=[u[1],-u[0]];const c=cen||[1500,2000],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if((mx+n[0]*10-c[0])**2+(my+n[1]*10-c[1])**2<(mx-c[0])**2+(my-c[1])**2)n=[-n[0],-n[1]];const o=120+ag,a2=[a[0]+n[0]*o-u[0]*o,a[1]+n[1]*o-u[1]*o],b2=[b[0]+n[0]*o+u[0]*o,b[1]+n[1]*o+u[1]*o];wall(g,a2,b2,120,z0,z1,(ops||[]).map(q=>[q[0]+o,q[1]+o,q[2],q[3],null]),MT.kl,t+' · Vorsatzschale Klinker 12 vor '+ag/10+' cm Luftschicht',c)}
 function skq(g,fa,fb,y0,y1,z0,z1,m,t){const ys=[y0];if(y0<YM&&y1>YM)ys.push(YM);ys.push(y1);for(let k=0;k<ys.length-1;k++){const a=ys[k],b=ys[k+1];poly(g,[[fa(a),a],[fb(a),a],[fb(b),b],[fa(b),b]],z0,z1,m,t)}}
 function lab(g,txt,x,y,z,sc){const c=document.createElement('canvas'),f=34,k=c.getContext('2d');k.font=f+'px sans-serif';const w=Math.ceil(k.measureText(txt).width)+22;c.width=w;c.height=f+16;const q=c.getContext('2d');q.fillStyle='rgba(255,255,255,0.94)';q.fillRect(0,0,w,c.height);q.strokeStyle='#888';q.strokeRect(0.5,0.5,w-1,c.height-1);q.fillStyle='#1f1f1f';q.font=f+'px sans-serif';q.textBaseline='middle';q.fillText(txt,11,c.height/2);
  const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));const h=(sc||1)*0.17;sp.scale.set(h*w/c.height,h,1);sp.position.copy(V(x,y,z));sp.renderOrder=9;g.add(sp);return sp}
@@ -46,7 +46,7 @@ const ROOMS={
   wall(h,[3000,0],[Bx(LC),LC],TI,0,ZT,[[DB0,DB1,0,HE-685,null]],MT.wE,'Wand Büro / Kinderzimmer, 12,1: 71,0 + Durchbruch ≈ '+cm(DB1-DB0)+' * + 40,8 + Kamin 31,0');
   wall(h,[Bx(LC)-267,LC],[Bx(LC),LC],TI,0,ZT,[],MT.wE,'Wand D Büro hinter dem Kamin');
   poly(h,[[Bx(KY)-267,KY],[Bx(KY),KY],[Bx(LC),LC],[Bx(LC)-267,LC]],0,ZT,MT.kam,'Kamin im Büro: 26,7 breit, 31,0 tief');
-  poly(d,PE,HE-178-13,HE-178,MT.gk,'Neue Decke Büro: GK 12,5 auf CD 60/27, abgehängt durch den alten Putz; Unterkante 17,8 unter dem alten Putz (aus dem Badmodell, Putz 3,5 *)');boxm(d,0,335,0,LC,HE-232,HE-178-13,MT.gk,'Koffer an der Wand zur Küche für die Sammelleitung DN 110: 33,5 breit, 23,2 unter dem alten Putz');lab(d,'Neue Decke 17,8 unter dem alten Putz, Koffer 23,2',1500,2000,HE-400,0.7);
+  poly(d,PE,HE-178-13,HE-178,MT.gk,'Neue Decke Büro: GK 12,5 auf CD 60/27, abgehängt durch den alten Putz; Unterkante 17,8 unter dem alten Putz (aus dem Badmodell)');boxm(d,0,335,0,LC,HE-232,HE-178-13,MT.gk,'Koffer an der Wand zur Küche für die Sammelleitung DN 110: 33,5 breit, 23,2 unter dem alten Putz');lab(d,'Neue Decke 17,8 unter dem alten Putz, Koffer 23,2',1500,2000,HE-400,0.7);
   const WN={A:[[0,-1],[1500,0]],B:[[1,0],[3000,2000]],C:[[-1,0],[0,2000]],D:[[0,1],[1500,LC]]},L=(t,x,y,z,w)=>{const sp=lab(m,t,x,y,z,0.6);if(w){sp.userData.w=WN[w];LW.push(sp)}return sp};
   L('Wand A 300,0',1500,60,HE+150,'A');L('Fenster 161,0',1485,60,HE-150,'A');L('Brüstung 83,7',1485,60,700,'A');
   L('Wand C 398,2',60,LC/2+600,HE+150,'C');L('Tür 92,8, Sturz 66 unter Decke',60,LC-1674,HE-560,'C');
@@ -70,13 +70,13 @@ const ROOMS={
   wall(h,[-TI,4372],[-TI,LC],TI,0,ZT,[],MT.wE,'Wand Küche, Verlängerung hinter dem Büro (12,1 *)',cQ);
   wall2(h,Q0,Q1,0,ZT,[[877,2477,820,HE-230,'Fenster Küche: 160,0 breit, Brüstung 82,0, Oberkante 23,0 unter der Decke']],MT.wE,'Küche Wand A (Fensterwand): 113,3 + Fenster 160,0 + 87,7 = 361,0',cQ);
   wall(h,Q3,Q2,TI,0,ZT,[[900,1830,0,HE-680,null]],MT.wE,'Küche Wand gegenüber dem Fenster, 12,1 *: 90,0 + Tür 93,0 + 179,0 = 362,0 (Fensterwand 361,0); Türsturz 68 unter der Decke',cQ);
-  wall(h,Q1,Q2,TE,0,ZT,[],MT.wE,'Küche Wand gegenüber der Bürotür, 435,5 (Dicke offen, 24 *)',cQ);
+  wall2(h,Q1,Q2,0,ZT,[],MT.wE,'Küche Außenwand gegenüber der Bürotür, 435,5',cQ,60);
   poly(h,PQ,HE,ZT,MT.put,'Decke Küche (Höhe wie Büro angenommen)');
   lab(m,'Küche 361,0 × 437,2 / 435,5',cQ[0],cQ[1],HE+150,0.75);lab(m,'Fenster 160,0',-TI-1677,60,HE-100,0.6);lab(m,'Brüstung 82,0',-TI-1677,60,500,0.6);lab(m,'Fenster 23,0 unter Decke',-TI-1677,60,HE+40,0.6);lab(m,'Wand 113,3',-TI-3043,60,1500,0.55);lab(m,'Wand 87,7',-TI-438,60,1500,0.55);
   lab(m,'Tür zum Büro 92,8, Sturz 66 unter Decke',-TI-60,1674,HE-560,0.6);lab(m,'Wand 121,0',-TI-60,605,1500,0.55);lab(m,'Wand 223,4',-TI-60,3255,1500,0.55);
-  lab(m,'Tür 93,0, Sturz 68 unter Decke',-TI-1365,4300,HE-560,0.6);lab(m,'Wand 90,0',-TI-450,4310,1500,0.55);lab(m,'Wand 179,0',-TI-2720,4300,1500,0.55);lab(m,'Wand 435,5 (Dicke offen)',-TI-3550,2180,1500,0.6)}},
+  lab(m,'Tür 93,0, Sturz 68 unter Decke',-TI-1365,4300,HE-560,0.6);lab(m,'Wand 90,0',-TI-450,4310,1500,0.55);lab(m,'Wand 179,0',-TI-2720,4300,1500,0.55);lab(m,'Außenwand 435,5 (12 + 6 + 12)',-TI-3550,2180,1500,0.6)}},
  decke:{name:'Decke EG / Bad: Putz und Balken',build(h,d,m){
-  poly(h,[[0,0],[3000,0],[Bx(KY),KY],[Bx(KY)-267,KY],[Bx(KY)-267,LC],[0,LC]],HE,ZT,MT.put,'Alte Putzdecke (bleibt): Latten ca. 2 × 2 cm quer zu den Balken, Putz; Dicke 3,5 *');
+  poly(h,[[0,0],[3000,0],[Bx(KY),KY],[Bx(KY)-267,KY],[Bx(KY)-267,LC],[0,LC]],HE,ZT,MT.put,'Alte Putzdecke (bleibt): Latten 1,7 × 1,7 cm quer zu den Balken (gemessen), Putz; Dicke 3,2 (1,5 Putz unter den Latten *)');
   JB2.forEach((j,i)=>{const ye=i===4?3670:3996;skq(h,y=>bfx(i,y,0),y=>bfx(i,y,1),0,ye,ZT,ZO,MT.bal,'Holzbalken '+(i+1)+', Breite an Wand A / Mitte '+JBL[i]+' cm, Höhe 21,5 cm')});
   lab(m,'Balken 21,5 hoch',1500,600,ZO+100,0.75)}},
  bad:{name:'OG: Bad',build(h,d,m){
