@@ -29,25 +29,43 @@ input[type=range]{accent-color:#33574A}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="haus-lib.js"></script>
 <script>
-(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['eg','decke','bad'],details:{bad:false},dims:false,views:{'Übersicht':[-0.75,0.42,10.5,[1.5,2.7,2.0]],'Von oben':[-0.02,1.45,10,[1.5,1.5,2.0]],'Von der Seite':[-1.5708,0.1,10,[1.5,2.8,2.0]]}});
+(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['eg','kind','kueche','decke','bad'],details:{bad:false},dims:false,views:{'Übersicht':[-0.75,0.45,15,[1.5,2.4,2.2]],'Von oben':[-0.02,1.45,15,[1.5,1.5,2.2]],'Fensterseite (Schnitt)':[3.02,0.1,15,[1.5,2.4,2.0]],'Von der Seite':[-1.5708,0.1,13,[1.5,2.8,2.0]]}});
 const $=id=>document.getElementById(id),cm=H.cm,r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>',A=t=>'<span class="an">'+t+'</span>';
-$('pl').innerHTML='<h2>Räume im Modell</h2>'+r('EG: Raum unter dem Bad','<a class="lk" href="raum-eg.html">eigenes Modell</a>')+r('OG: Bad','<a class="lk" href="bad.html">eigenes Modell</a>')
-+'<h2>EG: Raum unter dem Bad (Aufmaß 15.12.2026)</h2>'
-+r('Wand A (Fenster), ab Ecke A/C','68,0 · Fenster 161,0 · 71,0 = 300,0')
-+r('Fenster EG','Brüstung 83,7 · Oberkante 29,0 unter der Decke · Höhe '+A(cm(H.HE-290-837)+' *'))
-+r('Wand C, ab Ecke A/C','121,0 · Tür 92,8 · 184,4 = 398,2')
-+r('Wand D (Tür), ab Ecke C/D','110,2 · Tür 93,0 · 71,4 · Kamin 26,7 = 301,3')
-+r('Türen','bodengleich · Höhe '+A(cm(H.DH)+' *'))
-+r('Kamin EG','26,7 breit · 31,0 tief, Ecke B/D, deckungsgleich mit dem Kamin im Bad')
-+r('Wand B, ab Kamin Richtung Fenster','Kamin 31,0 · 40,8 · Durchbruch '+A('≈ '+cm(H.DB)+' *')+' · 71,0')
+$('pl').innerHTML='<h2>Räume im Modell</h2>'+r('EG: Büro (unter dem Bad)','<a class="lk" href="raum-eg.html">eigenes Modell</a>')+r('EG: Kinderzimmer','<a class="lk" href="raum-kind.html">eigenes Modell</a>')+r('EG: Küche','<a class="lk" href="raum-kueche.html">eigenes Modell</a>')+r('OG: Bad','<a class="lk" href="bad.html">eigenes Modell</a>')
++'<h2>Büro (unter dem Bad)</h2>'
++r('Wand A (Fenster), ab Ecke zur Küche','68,0 · Fenster 161,0 · 71,0 = 300,0 · zweischalig')
++r('Fenster Büro','Brüstung 83,7 · Oberkante 29,0 unter der Decke · Höhe '+A(cm(H.HE-290-837)+' *'))
++r('Wand zur Küche, ab Fensterwand','121,0 · Tür 92,8 · 184,4 = 398,2 · 12,1')
++r('Wand D (Tür), ab Ecke zur Küche','110,2 · Tür 93,0 · 71,4 · Kamin 26,7 = 301,3')
++r('Türen Büro','bodengleich · Tür zur Küche: Sturz 66 unter der Decke, Höhe '+A(cm(H.HE-660)+' *')+' · Tür D: Sturz '+A('68 *'))
++r('Kamin','26,7 breit · 31,0 tief, Ecke zum Kinderzimmer / Wand D')
++r('Wand zum Kinderzimmer, ab Kamin','Kamin 31,0 · 40,8 · Durchbruch '+A('≈ '+cm(H.DB)+' *')+' · 71,0 · 12,1')
 +r('Durchbruch','bodengleich · Sturz 68,5 unter der Decke · Höhe '+A(cm(H.HE-685)+' *'))
++r('Decke Büro','alte Putzdecke bleibt; neue Decke 17,8 unter dem alten Putz, Koffer an der Wand zur Küche 33,5 breit und 23,2 tief (aus dem Badmodell, Putz '+A('3,5 *')+')')
++'<h2>Kinderzimmer (rechts vom Büro)</h2>'
++r('Größe innen','361,0 × 398,0')
++r('Wand zum Büro','12,1 · mit dem großen Durchbruch')
++r('Außenwand ohne Fenster (Seite der Fensterwand Büro)','361,0 · zweischalig')
++r('Fensterwand, ab Außenwand','71,0 · Fenster 257,5 · 69,5 = 398,0 · zweischalig')
++r('Fenster Kinderzimmer','Brüstung 68,0 · Oberkante 18,0 unter der Decke · Höhe '+A(cm(H.HE-180-680)+' *'))
++r('Wand mit Tür, ab Ecke Fensterwand','190,0 · Tür 93,0 · 78,0 = 361,0 · 12,1 · Türsturz '+A('68 *'))
++'<h2>Küche (links vom Büro)</h2>'
++r('Fensterwand, von links beim Blick aufs Fenster','113,3 · Fenster 160,0 · 87,7 = 361,0 · zweischalig')
++r('Fenster Küche','Brüstung 82,0 · Oberkante 23,0 unter der Decke · Höhe '+A(cm(H.HE-230-820)+' *'))
++r('Wand zum Büro, ab Fensterwand','121,0 · Tür 92,8 · 223,4 = 437,2 · 12,1 · Türsturz 66 unter der Decke')
++r('Wand gegenüber dem Fenster, ab Wand zum Büro','90,0 · Tür 93,0 · 179,0 = 362,0 (1 cm mehr als die Fensterwand) · Türsturz 68 unter der Decke')
++r('Wand gegenüber der Bürotür','435,5, also 1,7 cm kürzer als die Wand zum Büro: Raum leicht schief, im Modell an der hinteren Ecke ausgeglichen · Dicke '+A('offen, 24 *'))
++'<h2>Wandaufbau</h2>'
++r('Außenwände (Fensterseite Bad, Küche, Büro, Kinderzimmer; Kinderzimmer seitlich)','zweischalig: Sandstein 12 · Luftschicht 7 · Klinker 12 = 31')
++r('Innenwände','Sandstein 12,1')
 +'<h2>Annahmen (*)</h2>'
-+r('Raumhöhe EG',A(cm(H.HE)+' cm'))
-+r('Türhöhe',A(cm(H.DH)+' cm: die Angabe „168 von der Decke bis zur Türoberkante“ passt nur zu rund 3,68 m Raumhöhe'))
++r('Raumhöhe EG, alle Räume gleich',A(cm(H.HE)+' cm'))
++r('Türhöhen',A('Raumhöhe minus Sturzmaß 66 bzw. 68'))
 +r('Breite Durchbruch',A('398,2 − 31,0 − 40,8 − 71,0'))
-+r('Wanddicken EG, Wand A im Bad',A('24 cm'))
++r('Fensterwände',A('Küche, Büro und Kinderzimmer innen auf einer Linie'))
++r('Lage übereinander',A('Fensterwand und Wand zur Küche in EG und Bad deckungsgleich'))
 +r('Alte Putzdecke',A('3,5 cm'))
-+r('Lage übereinander',A('Innenseiten Wand A und Wand C in EG und Bad deckungsgleich'));
++r('Wand Küche gegenüber der Bürotür',A('Dicke 24'));
 })();
 </script>
 </main>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F2EFE9">
-<title>EG – Raum unter dem Bad</title>
+<title>EG – Büro unter dem Bad</title>
 <style>
 :root{--bg-accent:#E6EBE6;--text-accent:#33574A;--border-accent:#33574A;--bg-neutral:#EAE6DE;--border:#E2DCD1;--text-secondary:#6E675C;--text-primary:#16130F}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -21,7 +21,7 @@ input[type=range]{accent-color:#33574A}
 <body>
 <main>
 <div class="top"><a href="./">← Alle Modelle</a></div>
-<h1>EG: Raum unter dem Bad</h1>
+<h1>EG: Büro (unter dem Bad)</h1>
 <p class="sub">Einzelmodell zum Arbeiten. Dieselben Maße wie im Gesamtmodell: Änderungen hier stehen dort automatisch mit drin. Werte mit * sind Annahmen.</p>
 <div id="cv"></div>
 <div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name und Maß des Bauteils · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
@@ -29,25 +29,30 @@ input[type=range]{accent-color:#33574A}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="haus-lib.js"></script>
 <script>
-(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['eg','decke'],off:['decke'],dims:true,rad:6,views:{'Übersicht':[-0.75,0.55,7,[1.5,1.1,2.0]],'Von oben':[-0.02,1.45,7,[1.5,0.4,2.0]],'Innen, Blick zum Fenster':[0,0.03,0.7,[1.5,1.5,2.6]],'Innen, Blick zur Tür':[3.1416,0.03,0.7,[1.5,1.5,1.4]]}});
+(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['eg','decke'],off:['decke'],details:{eg:true},dims:true,rad:6,views:{'Übersicht':[-0.75,0.55,7,[1.5,1.1,2.0]],'Von oben':[-0.02,1.45,7,[1.5,0.4,2.0]],'Innen, Blick zum Fenster':[0,0.03,0.7,[1.5,1.5,2.6]],'Innen, Blick zur Tür':[3.1416,0.03,0.7,[1.5,1.5,1.4]]}});
 const $=id=>document.getElementById(id),cm=H.cm,r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>',A=t=>'<span class="an">'+t+'</span>';
 $('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></p>'
-+'<h2>EG: Raum unter dem Bad (Aufmaß 15.12.2026)</h2>'
-+r('Wand A (Fenster), ab Ecke A/C','68,0 · Fenster 161,0 · 71,0 = 300,0')
-+r('Fenster EG','Brüstung 83,7 · Oberkante 29,0 unter der Decke · Höhe '+A(cm(H.HE-290-837)+' *'))
-+r('Wand C, ab Ecke A/C','121,0 · Tür 92,8 · 184,4 = 398,2')
-+r('Wand D (Tür), ab Ecke C/D','110,2 · Tür 93,0 · 71,4 · Kamin 26,7 = 301,3')
-+r('Türen','bodengleich · Höhe '+A(cm(H.DH)+' *'))
-+r('Kamin EG','26,7 breit · 31,0 tief, Ecke B/D, deckungsgleich mit dem Kamin im Bad')
-+r('Wand B, ab Kamin Richtung Fenster','Kamin 31,0 · 40,8 · Durchbruch '+A('≈ '+cm(H.DB)+' *')+' · 71,0')
++'<h2>Büro (unter dem Bad)</h2>'
++r('Wand A (Fenster), ab Ecke zur Küche','68,0 · Fenster 161,0 · 71,0 = 300,0 · zweischalig')
++r('Fenster Büro','Brüstung 83,7 · Oberkante 29,0 unter der Decke · Höhe '+A(cm(H.HE-290-837)+' *'))
++r('Wand zur Küche, ab Fensterwand','121,0 · Tür 92,8 · 184,4 = 398,2 · 12,1')
++r('Wand D (Tür), ab Ecke zur Küche','110,2 · Tür 93,0 · 71,4 · Kamin 26,7 = 301,3')
++r('Türen Büro','bodengleich · Tür zur Küche: Sturz 66 unter der Decke, Höhe '+A(cm(H.HE-660)+' *')+' · Tür D: Sturz '+A('68 *'))
++r('Kamin','26,7 breit · 31,0 tief, Ecke zum Kinderzimmer / Wand D')
++r('Wand zum Kinderzimmer, ab Kamin','Kamin 31,0 · 40,8 · Durchbruch '+A('≈ '+cm(H.DB)+' *')+' · 71,0 · 12,1')
 +r('Durchbruch','bodengleich · Sturz 68,5 unter der Decke · Höhe '+A(cm(H.HE-685)+' *'))
++r('Decke Büro','alte Putzdecke bleibt; neue Decke 17,8 unter dem alten Putz, Koffer an der Wand zur Küche 33,5 breit und 23,2 tief (aus dem Badmodell, Putz '+A('3,5 *')+')')
++'<h2>Wandaufbau</h2>'
++r('Außenwände (Fensterseite Bad, Küche, Büro, Kinderzimmer; Kinderzimmer seitlich)','zweischalig: Sandstein 12 · Luftschicht 7 · Klinker 12 = 31')
++r('Innenwände','Sandstein 12,1')
 +'<h2>Annahmen (*)</h2>'
-+r('Raumhöhe EG',A(cm(H.HE)+' cm'))
-+r('Türhöhe',A(cm(H.DH)+' cm: die Angabe „168 von der Decke bis zur Türoberkante“ passt nur zu rund 3,68 m Raumhöhe'))
++r('Raumhöhe EG, alle Räume gleich',A(cm(H.HE)+' cm'))
++r('Türhöhen',A('Raumhöhe minus Sturzmaß 66 bzw. 68'))
 +r('Breite Durchbruch',A('398,2 − 31,0 − 40,8 − 71,0'))
-+r('Wanddicken EG, Wand A im Bad',A('24 cm'))
++r('Fensterwände',A('Küche, Büro und Kinderzimmer innen auf einer Linie'))
++r('Lage übereinander',A('Fensterwand und Wand zur Küche in EG und Bad deckungsgleich'))
 +r('Alte Putzdecke',A('3,5 cm'))
-+r('Lage übereinander',A('Innenseiten Wand A und Wand C in EG und Bad deckungsgleich'));
++r('Wand Küche gegenüber der Bürotür',A('Dicke 24'));
 })();
 </script>
 </main>

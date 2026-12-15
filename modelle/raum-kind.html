@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EFE9">
+<title>EG – Kinderzimmer</title>
+<style>
+:root{--bg-accent:#E6EBE6;--text-accent:#33574A;--border-accent:#33574A;--bg-neutral:#EAE6DE;--border:#E2DCD1;--text-secondary:#6E675C;--text-primary:#16130F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F2EFE9;color:#16130F;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 6px}.top a{color:#33574A;text-decoration:none;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:4px 0 2px}.sub{color:#6E675C;font-size:13px;margin:0 0 6px}
+button{font:inherit;font-size:13px;color:#16130F;background:#FBFAF7;border:1px solid #E2DCD1;border-radius:999px;padding:5px 12px;cursor:pointer}
+input[type=range]{accent-color:#33574A}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+<style>#cv{position:relative;height:min(80vh,900px);min-height:480px;border-radius:14px;overflow:hidden;background:#FBFAF7;border:1px solid #E2DCD1;touch-action:none}#cv:fullscreen{height:100vh;border-radius:0}#cv canvas{display:block}#mo{font-size:13px;color:#6E675C;margin:6px 0 10px}h2{font-size:16px;font-weight:600;margin:18px 0 6px}.ck{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #E2DCD1;font-size:14px}.ck span:last-child{text-align:right}.an{color:#8a5a00}.lk{color:#33574A}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./">← Alle Modelle</a></div>
+<h1>EG: Kinderzimmer</h1>
+<p class="sub">Einzelmodell zum Arbeiten. Dieselben Maße wie im Gesamtmodell: Änderungen hier stehen dort automatisch mit drin. Werte mit * sind Annahmen.</p>
+<div id="cv"></div>
+<div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name und Maß des Bauteils · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
+<div id="pl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="haus-lib.js"></script>
+<script>
+(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['kind'],dims:true,rad:7,views:{'Übersicht':[-0.75,0.55,8,[4.95,1.1,2.0]],'Von oben':[-0.02,1.45,8,[4.95,0.4,2.0]],'Innen, Blick zum Fenster':[-1.5708,0.03,0.7,[6.1,1.5,2.0]],'Innen, Blick zum Büro':[1.5708,0.03,0.7,[3.9,1.5,2.0]]}});
+const $=id=>document.getElementById(id),cm=H.cm,r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>',A=t=>'<span class="an">'+t+'</span>';
+$('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></p>'
++'<h2>Kinderzimmer (rechts vom Büro)</h2>'
++r('Größe innen','361,0 × 398,0')
++r('Wand zum Büro','12,1 · mit dem großen Durchbruch')
++r('Außenwand ohne Fenster (Seite der Fensterwand Büro)','361,0 · zweischalig')
++r('Fensterwand, ab Außenwand','71,0 · Fenster 257,5 · 69,5 = 398,0 · zweischalig')
++r('Fenster Kinderzimmer','Brüstung 68,0 · Oberkante 18,0 unter der Decke · Höhe '+A(cm(H.HE-180-680)+' *'))
++r('Wand mit Tür, ab Ecke Fensterwand','190,0 · Tür 93,0 · 78,0 = 361,0 · 12,1 · Türsturz '+A('68 *'))
++'<h2>Wandaufbau</h2>'
++r('Außenwände (Fensterseite Bad, Küche, Büro, Kinderzimmer; Kinderzimmer seitlich)','zweischalig: Sandstein 12 · Luftschicht 7 · Klinker 12 = 31')
++r('Innenwände','Sandstein 12,1')
++'<h2>Annahmen (*)</h2>'
++r('Raumhöhe EG, alle Räume gleich',A(cm(H.HE)+' cm'))
++r('Türhöhen',A('Raumhöhe minus Sturzmaß 66 bzw. 68'))
++r('Breite Durchbruch',A('398,2 − 31,0 − 40,8 − 71,0'))
++r('Fensterwände',A('Küche, Büro und Kinderzimmer innen auf einer Linie'))
++r('Lage übereinander',A('Fensterwand und Wand zur Küche in EG und Bad deckungsgleich'))
++r('Alte Putzdecke',A('3,5 cm'))
++r('Wand Küche gegenüber der Bürotür',A('Dicke 24'));
+})();
+</script>
+</main>
+</body>
+</html>
