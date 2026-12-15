@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EFE9">
+<title>Haus – 3D-Gesamtmodell</title>
+<style>
+:root{--bg-accent:#E6EBE6;--text-accent:#33574A;--border-accent:#33574A;--bg-neutral:#EAE6DE;--border:#E2DCD1;--text-secondary:#6E675C;--text-primary:#16130F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F2EFE9;color:#16130F;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 6px}.top a{color:#33574A;text-decoration:none;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:4px 0 2px}.sub{color:#6E675C;font-size:13px;margin:0 0 6px}
+button{font:inherit;font-size:13px;color:#16130F;background:#FBFAF7;border:1px solid #E2DCD1;border-radius:999px;padding:5px 12px;cursor:pointer}
+input[type=range]{accent-color:#33574A}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+<style>#cv{position:relative;height:min(80vh,900px);min-height:480px;border-radius:14px;overflow:hidden;background:#FBFAF7;border:1px solid #E2DCD1;touch-action:none}#cv:fullscreen{height:100vh;border-radius:0}#cv canvas{display:block}#mo{font-size:13px;color:#6E675C;margin:6px 0 10px}h2{font-size:16px;font-weight:600;margin:18px 0 6px}.ck{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #E2DCD1;font-size:14px}.ck span:last-child{text-align:right}.an{color:#8a5a00}.lk{color:#33574A}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./">← Alle Modelle</a></div>
+<h1>Haus – Gesamtmodell</h1>
+<p class="sub">Alle aufgemessenen Räume in einem Modell, ohne Beschriftung im Bild. Über „☰ Räume“ blendest du Räume, Details und Maße ein und aus. Jeder Raum hat zusätzlich ein eigenes Modell zum Arbeiten. Werte mit * sind Annahmen.</p>
+<div id="cv"></div>
+<div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name und Maß des Bauteils · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
+<div id="pl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="haus-lib.js"></script>
+<script>
+(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['eg','decke','bad'],details:{bad:false},dims:false,views:{'Übersicht':[-0.75,0.42,10.5,[1.5,2.7,2.0]],'Von oben':[-0.02,1.45,10,[1.5,1.5,2.0]],'Von der Seite':[-1.5708,0.1,10,[1.5,2.8,2.0]]}});
+const $=id=>document.getElementById(id),cm=H.cm,r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>',A=t=>'<span class="an">'+t+'</span>';
+$('pl').innerHTML='<h2>Räume im Modell</h2>'+r('EG: Raum unter dem Bad','<a class="lk" href="raum-eg.html">eigenes Modell</a>')+r('OG: Bad','<a class="lk" href="bad.html">eigenes Modell</a>')
++'<h2>EG: Raum unter dem Bad (Aufmaß 15.12.2026)</h2>'
++r('Wand A (Fenster), ab Ecke A/C','68,0 · Fenster 161,0 · 71,0 = 300,0')
++r('Fenster EG','Brüstung 83,7 · Oberkante 29,0 unter der Decke · Höhe '+A(cm(H.HE-290-837)+' *'))
++r('Wand C, ab Ecke A/C','121,0 · Tür 92,8 · 184,4 = 398,2')
++r('Wand D (Tür), ab Ecke C/D','110,2 · Tür 93,0 · 71,4 · Kamin 26,7 = 301,3')
++r('Türen','bodengleich · Höhe '+A(cm(H.DH)+' *'))
++r('Kamin EG','26,7 breit · 31,0 tief, Ecke B/D, deckungsgleich mit dem Kamin im Bad')
++r('Wand B, ab Kamin Richtung Fenster','Kamin 31,0 · 40,8 · Durchbruch '+A('≈ '+cm(H.DB)+' *')+' · 71,0')
++r('Durchbruch','bodengleich · Sturz 68,5 unter der Decke · Höhe '+A(cm(H.HE-685)+' *'))
++'<h2>Annahmen (*)</h2>'
++r('Raumhöhe EG',A(cm(H.HE)+' cm'))
++r('Türhöhe',A(cm(H.DH)+' cm: die Angabe „168 von der Decke bis zur Türoberkante“ passt nur zu rund 3,68 m Raumhöhe'))
++r('Breite Durchbruch',A('398,2 − 31,0 − 40,8 − 71,0'))
++r('Wanddicken EG, Wand A im Bad',A('24 cm'))
++r('Alte Putzdecke',A('3,5 cm'))
++r('Lage übereinander',A('Innenseiten Wand A und Wand C in EG und Bad deckungsgleich'));
+})();
+</script>
+</main>
+</body>
+</html>
