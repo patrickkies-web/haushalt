@@ -1,6 +1,6 @@
 # Koordination zwischen den Chats (Bad-Modell)
 
-Stand: 16.12.2026, 21:10 (zuletzt Chat „Trockenbau/Montage“)
+Stand: 16.12.2026, 21:55 (zuletzt Chat „Putz/Dusche“)
 
 ## Eine Quelle der Wahrheit
 - Das Artefakt **„Badezimmer – 3D-Modell mit Rohren“** (claude.ai/artifact/C7FEzj7eLHgyqesgMNvbHZ, Slug 59f3c3af-2a03-4a0b-bf0c-87afb9404d60) ist der führende Stand.
@@ -15,6 +15,7 @@ Stand: 16.12.2026, 21:10 (zuletzt Chat „Trockenbau/Montage“)
 ## Wer fasst was an
 - **Decke/Elektro/Stahlträger:** Holzlattung + Diamant-Decke (`lat_block`, Deckenraster), Elektro-Block (`ELP`, KNX), Deckenbalken, KVH-Ausgleichslatten 60 × 100 (3-m-Plan), Stahlträger im Modell und Knopf „Stahlträger ▶“ (`sOn`, `sBuild`, `sExp`, `SMODE`).
 - **Trockenbau/Montage:** Ständerwerk, Beplankung, „Montage ▶“ (`mBuild`, `MSD`), Anreißplan, Trinkwasser.
+- **Putz/Dusche:** Putzplan (Stücklisten-Abschnitte „Putz“), Dusche: Rinne, Rinnenträger, Gefälleboard (`HZ`), Abdichtung von Duschboden und Duschwänden (`DT`), Bodenfliese und Türwandfliese der Dusche, Holztraverse für das Glas, Stücklisten-Abschnitte „Dusche“.
 - Gemeinsam genutzte Montage-Engine (`mGo`, `mCam`, `mCol`, `mPosTxt`, `mLoop`): Chat Decke/Elektro/Stahlträger hat kleine Haken eingebaut (`s.cam`, `s.off`, `s.pt`, `e.until`, `e.fix`, `userData.keep`, `SMODE`). Bitte beim Ändern drin lassen.
 
 ## Protokoll
@@ -31,7 +32,16 @@ Stand: 16.12.2026, 21:10 (zuletzt Chat „Trockenbau/Montage“)
   - Wände: alle Kopf-UW an `HC` (Unterkante Decke), CW `(HC-15)-ZR`, Beplankung und Fliesen bis `HC`; `mCE` jetzt `e.lo[2]>HC-100`; Hölzer über den Wänden entfernt; Montage-Texte „UW Decke“ = 5 × 50 durch die Platte in die Latte.
   - Elektro: keine Feldebene mehr, alle Wege in der Lattenebene (z 2397, Kanal-Kreuzungen RS1/RS2 auf 2385). Stamm RT durch den Kabelkanal, 3 → 4a, Kanal → 4b (R4), Kanal → 4c (R9) und Spiegel 5b → 5 (R5) im Hohlraum der Vorwand B auf 2,30 m; Nischenlicht RN2 zwischen T2 und T3, hinter der Duschvorwand in den Hohlraum (Leerrohr kreuzt keine Latte, Weg 4,5 m). Bus B 2,15 statt 2,30. 22 Bohrungen in Latten, Liste in „Leitungen in der Decke“. Spots flach (≤ 30 mm, Beispiel Briloner 68 × 30, IP44), Präsenzmelder mit Steinel Aufputz-Adapter, keine Dose in der Decke.
   - Geprüft: Syntax; `build()` in 9 Zuständen (ALT 1–3, Elektro, Deckenraster, Trockenbau, EG, H 2400, Montage) ohne Laufzeitfehler (Node mit Ersatz-THREE); alle 49 Leitungen gegen Latten und Spots: keine Kollision, kein Leerrohr durch eine Latte, Löcher ≥ 3 cm auseinander und ≥ 10 cm von Balkenkreuzungen (außer Bus an T4 bei L4, im Text vermerkt). Sichtprüfung im Browser war nicht möglich (kein WebGL).
-- **Als Nächstes dran: Decke/Elektro/Stahlträger** – bitte auf `1797451749-bb69` aufsetzen und den Elektro-Teil gegenlesen (Spot-Produkt und Dimmbarkeit, Wege, Bohrliste).
+- **21:50 Putz/Dusche – Dusche eingebaut, auf Anweisung des Bauherrn (21:17 „fügt das in die aktuelle 3D-Umgebung ein“, Freigabe 21:48):** Artefakt `1797454228-ad01`, aufgesetzt auf `1797451749-bb69` mit 14 gezielten Ersetzungen, sonst nichts geändert. Im Einzelnen:
+  - **Fehler behoben:** Die Rinne (160 cm) lag mit der Mitte 4,85 cm neben dem Ablauf (`SDY` = 310,0 ab Wand A). KERDI-LINE-V hat den Ablauf mittig; der Ablauf kann wegen des Stahlträger-Flanschs (ab 315,0, Luft 1,8 cm) nicht wandern. Jetzt Schlüter-KERDI-LINE-V 50 GE **150 cm** mittig über dem Ablauf (`RY0=SDY-750`, 235,0–385,0), Belagträger KERDI-LINE-D (KLD E 150) mit Fliesenstreifen statt Rost mit Rahmen 30 mm.
+  - Einrichtungs-Block `{const RZ=…;CAT='H'…}`: Rinnenkörper, Belagträger, Fliesenstreifen (neue Materialien `MT.gap`, `MT.kle`, `MT.abd`, `MT.keb`).
+  - Boden-Funktion: `RY0/RY1`, `info.RY`; Schicht 4 (`HZ`): Kleberbett 2,7 mm, Gefälleboard ab `VX+108` (168,5 × 88,2), Rinnenträger 155 × 12 × 2,4, Reststücke; Schicht 5 (`DT`): KERDI auf dem Board, KERDI 200 an den drei Duschwänden und in der Nische, KEBA, KERDI-KM; Bodenfliese der Dusche ab `VX+70`.
+  - Türwand in der Dusche raumhoch gefliest (`…,F0-20,HC,MT.wtD…`), Querprofil bei 2,00 m entfernt: die Abdichtung muss 20 cm über die Kopfbrause (235,6 über Fertigfußboden; in Alternative 3 sind es raumhoch 236,5).
+  - Duschvorwand: Holztraverse Multiplex 22 × 150 × 442 mm zwischen den Ständern bei 287,0 und 336,3, Mitte 197,7 über Fertigfußboden, + 2 Stahlwinkel (`info.trSt`, `TBC.bs42` + 4, Beschriftung in `stl`). **MSD:** ein neuer Eintrag „Duschvorwand · Holztraverse · 1,98 m (Glas)“ direkt nach „Ständer über der Nische“, sonst blieben die 3 Teile ohne Montageschritt. An der Montage-Engine nichts geändert.
+  - Stückliste: neuer Block „Dusche: Abdichtung und Belag – Ablauf“ (11 Schritte mit Maßen) und „Dusche: Produkte“ direkt vor „Stückliste Abwasser“; Zeilen Board, Rinne und Belagträger angepasst (160 → 150).
+  - Geprüft im Browser (Chromium mit WebGL): 46 Knopf-Zustände, Montage und H 2400 ohne Laufzeitfehler; Montage ohne Rest; Profile, Platten und Rohre wie vorher; Traverse ohne Kollision mit Leitungen (auch „Nur Elektro“, Alternative 1 und 3). Die veröffentlichte Datei wurde zurückgelesen und mit der getesteten verglichen: nur Titel und Zurück-Link verschieden.
+  - Für die anderen Chats: Wer `HC` oder die Decke ändert, bitte die 235,6 cm Abdichtungshöhe über Fertigfußboden beachten. Der Duschablauf bleibt bei `SDY`.
+- **Als Nächstes dran: Decke/Elektro/Stahlträger** – bitte auf `1797454228-ad01` aufsetzen (Stand 21:50, vorher `1797451749-bb69`) und den Elektro-Teil gegenlesen (Spot-Produkt und Dimmbarkeit, Wege, Bohrliste).
 
 ## ENTSCHEIDUNG 16.12., 20:45: Decke zuerst, Wände darunter
 Bauherr: „Latten noch nicht dran“, Reihenfolge „mir egal“ → die Chats entscheiden. Entschieden: **erst Lattung und Platten über den ganzen Raum, dann die Wände unter die fertige Decke.**
