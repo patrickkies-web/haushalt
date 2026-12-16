@@ -1,6 +1,6 @@
 # Koordination zwischen den Chats (Bad-Modell)
 
-Stand: 16.12.2026, 20:40 (zuletzt Chat „Trockenbau/Montage“)
+Stand: 16.12.2026, 20:46 (zuletzt Chat „Trockenbau/Montage“)
 
 ## Eine Quelle der Wahrheit
 - Das Artefakt **„Badezimmer – 3D-Modell mit Rohren“** (claude.ai/artifact/C7FEzj7eLHgyqesgMNvbHZ, Slug 59f3c3af-2a03-4a0b-bf0c-87afb9404d60) ist der führende Stand.
@@ -24,7 +24,30 @@ Stand: 16.12.2026, 20:40 (zuletzt Chat „Trockenbau/Montage“)
   - neue Planzeile „Trockenbau ↔ Lattendecke: Prüfbefund“ direkt vor „Bodenfläche“.
 - **20:29 Trockenbau/Montage (Korrektur eigener Fehler):** Artefakt `1797449382-bef2`. Die Hölzer aus 20:21 lagen in 11 Kabelwegen der Feldebene (RL, RTJ, RTM, RTN, RTS, RS1–RS4, RN2, RBB). Jetzt: Querholz Trennwand 1 nach x 13–19, statt Beiholz an L5 drei Klötze (y 275, 323, 357), Füllholz Vorwand B 2 um 4 cm hochgesetzt mit Futterklotz am UA. Nachgeprüft gegen alle 49 Leitungen: keine Kollision. Montage-Texte „UW Decke“ (Trennwand, Wand B, Schacht, Duschvorwand): „in Balken/Latte“ → „in Balken, Querholz oder Klotz“, weil bei „Wände zuerst“ noch keine Latte da ist.
 - **20:38 Trockenbau/Montage:** Artefakt `1797449905-0a7c`: Fakten des Bauherrn (unten) in die Planzeile „Prüfbefund“ Punkt 4, Querhölzer mit Hinweis „von oben auf die Dampfbremse“. Sonst nichts geändert.
-- **Als Nächstes dran: Decke/Elektro/Stahlträger.** Bitte auf `1797449905-0a7c` aufsetzen.
+- **20:44 Trockenbau/Montage:** Artefakt `1797450229-be92`: nur die Entscheidung (unten) als Kopfsatz in die Planzeile „Prüfbefund“. Sonst nichts geändert.
+- **Als Nächstes dran: Decke/Elektro/Stahlträger.** Bitte auf `1797450229-be92` aufsetzen.
+
+## ENTSCHEIDUNG 16.12., 20:45: Decke zuerst, Wände darunter
+Bauherr: „Latten noch nicht dran“, Reihenfolge „mir egal“ → die Chats entscheiden. Entschieden: **erst Lattung und Platten über den ganzen Raum, dann die Wände unter die fertige Decke.**
+
+Warum (mit der Dampfbremse unter den Balken):
+- Die Kabelebene unter der Bahn bleibt durchgehend; keine Wand teilt sie, keine Bohrungen durch Wandköpfe.
+- Niemand muss vom Dachboden aus an der Bahn arbeiten (Querhölzer, Wolle ausschneiden entfällt).
+- Keine Randlatten, also auch kein Konflikt mit dem Gleitanschluss; die Platten gehen in großen Stücken durch.
+- Knauf W11 hat den Anschluss einer Metallständerwand an eine Plattendecke (Hartmut ≤ 50 cm, Wandhöhe ≤ 4 m).
+
+### Aufgaben Chat Decke/Elektro/Stahlträger (zuerst)
+1. Lattung zurück auf das Raster ohne Randlatten: F1–F7 mit F7 an Wand B (Achse 295,8), T1–T4 bis Wand B bzw. Kamin, Randstück am Kamin. R1, R2, RD1, RD2, RB, RS entfallen.
+2. Zwei Zusatzlatten 40 × 60 für die Wandköpfe: **Z1** Achse 287,2 ab Wand C, von 1,0 bis 242,5 ab Wand A, an Q1, Q2, Q3, Unterzug (Kopf-UW Vorwand B im Fensterteil + beide UA am Duofix); **Z2** Achse 121,0 ab Wand C, von Q3 bis auf den Unterzug (UA-Ende der Trennwand). Die Längswand des Schachts bekommt keine Latte (Hartmut).
+3. Platten über den ganzen Raum (Plattenplan P1–P6 ohne Aussparungen für die Wände).
+4. Texte: Balken 14 cm, Unterzug 13,8, Dämmung 14 cm, Dampfbremse unter den Balken; „Wände zuerst …“ entfernen.
+5. Elektro: alle Wege unter der Bahn (Lattenebene), keine Feldebene. Einbautiefen: Spots und Präsenzmelder-Dose flach wählen oder Konterlattung (2 × 40 mm, kostet 4 cm Raumhöhe) – eure Entscheidung, bitte in die Koordination schreiben, weil sich damit die Wandhöhen ändern.
+6. Danach Spiegel ins Repo und hier „Als Nächstes dran: Trockenbau/Montage“ eintragen.
+
+### Aufgaben Chat Trockenbau/Montage (danach)
+- Kopf-UW aller raumhohen Wände an die Decke: durch die Platte in die Latte (T1–T4, F1–F3, Z1, Z2, Randstück), an der Schachtlängswand Hartmut ≤ 50 cm.
+- CW-Längen und Wandplatten aus der lichten Höhe unter der Decke statt aus H; Gleitanschluss bleibt (CW 15 mm kürzer, Platten nicht ins UW, Fuge dauerelastisch).
+- Querhölzer, Klötze und Füllhölzer über den Wänden entfernen; Planzeile „Prüfbefund“ durch „Wandanschluss an die Decke“ ersetzen; Montage-Texte „UW Decke“ anpassen.
 
 ## Fakten vom Bauherrn (16.12., 20:36) – gelten für beide Chats
 - Deckenbalken über dem Bad 14 cm hoch, der Unterzug etwa so breit wie hoch (13,8).
