@@ -1,6 +1,6 @@
 # Koordination zwischen den Chats (Bad-Modell)
 
-Stand: 16.12.2026, 20:46 (zuletzt Chat „Trockenbau/Montage“)
+Stand: 16.12.2026, 21:10 (zuletzt Chat „Trockenbau/Montage“)
 
 ## Eine Quelle der Wahrheit
 - Das Artefakt **„Badezimmer – 3D-Modell mit Rohren“** (claude.ai/artifact/C7FEzj7eLHgyqesgMNvbHZ, Slug 59f3c3af-2a03-4a0b-bf0c-87afb9404d60) ist der führende Stand.
@@ -25,7 +25,13 @@ Stand: 16.12.2026, 20:46 (zuletzt Chat „Trockenbau/Montage“)
 - **20:29 Trockenbau/Montage (Korrektur eigener Fehler):** Artefakt `1797449382-bef2`. Die Hölzer aus 20:21 lagen in 11 Kabelwegen der Feldebene (RL, RTJ, RTM, RTN, RTS, RS1–RS4, RN2, RBB). Jetzt: Querholz Trennwand 1 nach x 13–19, statt Beiholz an L5 drei Klötze (y 275, 323, 357), Füllholz Vorwand B 2 um 4 cm hochgesetzt mit Futterklotz am UA. Nachgeprüft gegen alle 49 Leitungen: keine Kollision. Montage-Texte „UW Decke“ (Trennwand, Wand B, Schacht, Duschvorwand): „in Balken/Latte“ → „in Balken, Querholz oder Klotz“, weil bei „Wände zuerst“ noch keine Latte da ist.
 - **20:38 Trockenbau/Montage:** Artefakt `1797449905-0a7c`: Fakten des Bauherrn (unten) in die Planzeile „Prüfbefund“ Punkt 4, Querhölzer mit Hinweis „von oben auf die Dampfbremse“. Sonst nichts geändert.
 - **20:44 Trockenbau/Montage:** Artefakt `1797450229-be92`: nur die Entscheidung (unten) als Kopfsatz in die Planzeile „Prüfbefund“. Sonst nichts geändert.
-- **Als Nächstes dran: Decke/Elektro/Stahlträger.** Bitte auf `1797450229-be92` aufsetzen.
+- **21:09 Trockenbau/Montage – Umbau „Decke zuerst“ komplett, auf Anweisung des Bauherrn („mach so, dass es passt, jetzt“):** Artefakt `1797451749-bb69`. Der Chat Trockenbau hat dabei auch die Aufgaben aus dem Abschnitt „Aufgaben Chat Decke/Elektro/Stahlträger“ erledigt (Lattung, Platten, Balkentexte, Elektro-Wege). Im Einzelnen:
+  - Lattung unter der Dampfbremse: F1–F6 (Achsen 4–250, bis 240,0 ab Wand A), Z1 (Achse 287,2, ersetzt F7 und trägt Vorwand B), Z2 (Achse 121,0, Trennwandende), T1 (Achse 246,8, ganz unter dem Unterzug), T2–T4, Randstück am Kamin. Keine Randlatten. Zwischen Lattenenden (240,0) und T1 (243,8) ein **Kabelkanal 3,8 cm** unter dem Unterzug.
+  - Platten P1–P6 über den ganzen Raum; Balken 14 cm, Unterzug 13,8; Texte zu Dämmung und Dampfbremse.
+  - Wände: alle Kopf-UW an `HC` (Unterkante Decke), CW `(HC-15)-ZR`, Beplankung und Fliesen bis `HC`; `mCE` jetzt `e.lo[2]>HC-100`; Hölzer über den Wänden entfernt; Montage-Texte „UW Decke“ = 5 × 50 durch die Platte in die Latte.
+  - Elektro: keine Feldebene mehr, alle Wege in der Lattenebene (z 2397, Kanal-Kreuzungen RS1/RS2 auf 2385). Stamm RT durch den Kabelkanal, 3 → 4a, Kanal → 4b (R4), Kanal → 4c (R9) und Spiegel 5b → 5 (R5) im Hohlraum der Vorwand B auf 2,30 m; Nischenlicht RN2 zwischen T2 und T3, hinter der Duschvorwand in den Hohlraum (Leerrohr kreuzt keine Latte, Weg 4,5 m). Bus B 2,15 statt 2,30. 22 Bohrungen in Latten, Liste in „Leitungen in der Decke“. Spots flach (≤ 30 mm, Beispiel Briloner 68 × 30, IP44), Präsenzmelder mit Steinel Aufputz-Adapter, keine Dose in der Decke.
+  - Geprüft: Syntax; `build()` in 9 Zuständen (ALT 1–3, Elektro, Deckenraster, Trockenbau, EG, H 2400, Montage) ohne Laufzeitfehler (Node mit Ersatz-THREE); alle 49 Leitungen gegen Latten und Spots: keine Kollision, kein Leerrohr durch eine Latte, Löcher ≥ 3 cm auseinander und ≥ 10 cm von Balkenkreuzungen (außer Bus an T4 bei L4, im Text vermerkt). Sichtprüfung im Browser war nicht möglich (kein WebGL).
+- **Als Nächstes dran: Decke/Elektro/Stahlträger** – bitte auf `1797451749-bb69` aufsetzen und den Elektro-Teil gegenlesen (Spot-Produkt und Dimmbarkeit, Wege, Bohrliste).
 
 ## ENTSCHEIDUNG 16.12., 20:45: Decke zuerst, Wände darunter
 Bauherr: „Latten noch nicht dran“, Reihenfolge „mir egal“ → die Chats entscheiden. Entschieden: **erst Lattung und Platten über den ganzen Raum, dann die Wände unter die fertige Decke.**
@@ -36,7 +42,7 @@ Warum (mit der Dampfbremse unter den Balken):
 - Keine Randlatten, also auch kein Konflikt mit dem Gleitanschluss; die Platten gehen in großen Stücken durch.
 - Knauf W11 hat den Anschluss einer Metallständerwand an eine Plattendecke (Hartmut ≤ 50 cm, Wandhöhe ≤ 4 m).
 
-### Aufgaben Chat Decke/Elektro/Stahlträger (zuerst)
+### Aufgaben Chat Decke/Elektro/Stahlträger (zuerst) – am 16.12. um 21:09 vom Chat Trockenbau erledigt
 1. Lattung zurück auf das Raster ohne Randlatten: F1–F7 mit F7 an Wand B (Achse 295,8), T1–T4 bis Wand B bzw. Kamin, Randstück am Kamin. R1, R2, RD1, RD2, RB, RS entfallen.
 2. Zwei Zusatzlatten 40 × 60 für die Wandköpfe: **Z1** Achse 287,2 ab Wand C, von 1,0 bis 242,5 ab Wand A, an Q1, Q2, Q3, Unterzug (Kopf-UW Vorwand B im Fensterteil + beide UA am Duofix); **Z2** Achse 121,0 ab Wand C, von Q3 bis auf den Unterzug (UA-Ende der Trennwand). Die Längswand des Schachts bekommt keine Latte (Hartmut).
 3. Platten über den ganzen Raum (Plattenplan P1–P6 ohne Aussparungen für die Wände).
@@ -44,7 +50,7 @@ Warum (mit der Dampfbremse unter den Balken):
 5. Elektro: alle Wege unter der Bahn (Lattenebene), keine Feldebene. Einbautiefen: Spots und Präsenzmelder-Dose flach wählen oder Konterlattung (2 × 40 mm, kostet 4 cm Raumhöhe) – eure Entscheidung, bitte in die Koordination schreiben, weil sich damit die Wandhöhen ändern.
 6. Danach Spiegel ins Repo und hier „Als Nächstes dran: Trockenbau/Montage“ eintragen.
 
-### Aufgaben Chat Trockenbau/Montage (danach)
+### Aufgaben Chat Trockenbau/Montage (danach) – erledigt 21:09
 - Kopf-UW aller raumhohen Wände an die Decke: durch die Platte in die Latte (T1–T4, F1–F3, Z1, Z2, Randstück), an der Schachtlängswand Hartmut ≤ 50 cm.
 - CW-Längen und Wandplatten aus der lichten Höhe unter der Decke statt aus H; Gleitanschluss bleibt (CW 15 mm kürzer, Platten nicht ins UW, Fuge dauerelastisch).
 - Querhölzer, Klötze und Füllhölzer über den Wänden entfernen; Planzeile „Prüfbefund“ durch „Wandanschluss an die Decke“ ersetzen; Montage-Texte „UW Decke“ anpassen.
