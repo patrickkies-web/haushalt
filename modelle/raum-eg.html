@@ -24,6 +24,7 @@ input[type=range]{accent-color:#33574A}
 <h1>EG: Büro (unter dem Bad)</h1>
 <p class="sub">Einzelmodell zum Arbeiten. Dieselben Maße wie im Gesamtmodell: Änderungen hier stehen dort automatisch mit drin. Werte mit * sind Annahmen.</p>
 <div id="cv"></div>
+<div id="ytb" style="margin:8px 0 0"></div>
 <div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name und Maß des Bauteils · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
 <div id="pl"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -42,19 +43,7 @@ $('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></
 +r('Wand zum Kinderzimmer, ab Kamin','Kamin 31,0 · 40,8 · Durchbruch '+A('≈ '+cm(H.DB)+' *')+' · 71,0 · 12,1')
 +r('Durchbruch','bodengleich · Sturz 68,5 unter der Decke · Höhe '+A(cm(H.HE-685)+' *'))
 +r('Decke Büro','alte Putzdecke bleibt; neue Decke 18,0 unter dem alten Putz, Koffer an der Wand zur Küche 33,5 breit und 23,2 tief (aus dem Badmodell)')
-+(()=>{const Y=H.YT,f=v=>cm(v-1),pl=p=>p.map(v=>v===600?'ganz':'Passstück '+f(v)).join(' · ');
- return '<h2>Durchbruch zumauern (Porenbeton-Planstein PP4, 11,5)</h2>'
- +r('Steine',Y.need+' + '+Y.res+' Reserve = '+(Y.need+Y.res)+' Stück · Hornbach „Porenbeton Planstein PP4-0,5 600 × 115 × 249 mm“, Art. 5154637')
- +r('Warum 11,5','Wand 12,1 → Stein 11,5 mittig, je 3 mm Ausgleich im Putz; PP4 ist ein tragender Planstein')
- +r('Höhe',Y.L.length+' Lagen: Kimmschicht 1,5 · '+Y.n+' × 25,0 · oberste Lage auf '+cm(Y.ht)+' geschnitten · Fuge 1,5 unter den Sturz')
- +r('Lage A (1, 3, 5, 7)',pl(Y.L[0].p))+r('Lage B (2, 4, 6)',pl(Y.L[1].p))+r('Lage '+Y.L.length+' (oben)',pl(Y.L[Y.n].p)+', alles auf '+cm(Y.ht)+' Höhe')
- +r('Passstücke aus ganzen Steinen',Y.bars.map(b=>b.map(v=>cm(v)).join(' + ')).join(' · ')+' (je Stein, Sägeschnitt 2 mm)')
- +r('Fugenversatz',cm(Y.ov)+' (mindestens 0,4 × Steinhöhe = 10,0)')
- +r('Dünnbettmörtel','≈ '+Y.dbm+' kg (≈ 15 kg je Palette mit 78 Steinen) → kleinster Sack Porenbeton-Dünnbettmörtel')
- +r('Normalmörtel','≈ '+String(Y.nm).replace('.',',')+' l für Kimmschicht und oberste Fuge → 1 Sack Mauermörtel (Fertigmörtel)')
- +r('Flachanker','8 Edelstahl-Flachanker in den Lagerfugen unter Lage 2, 4, 6, 8, je Leibung einer, jeweils mit 2 Dübeln an den Sandstein')
- +r('Ablauf','1) Leibungen und Boden säubern, Boden auf Höhe prüfen · 2) Kimmschicht Normalmörtel ≈ 1,5 cm, erste Lage hinein, waagerecht und in der Flucht ausrichten · 3) ab Lage 2 Dünnbettmörtel mit der Zahnkelle 11,5 vollflächig, Stoßfugen bei Steinen ohne Nut und Feder ebenfalls · 4) jede Lage mit dem Schleifbrett abziehen · 5) Flachanker in jede 2. Lagerfuge · 6) oberste Lage passend schneiden, Fuge zum Sturz mit Mauermörtel satt ausstopfen · 7) Steine mittig: je 3 mm bis zur Putzflucht')
- +r('Erst messen','gerechnet mit '+A(cm(Y.W)+' × '+cm(Y.Ho)+' *')+': Breite unten, Mitte, oben und Höhe links, Mitte, rechts messen; mit den echten Maßen rechnet das Modell Steine und Passstücke neu')})()
++'<div id="ytp"></div>'
 +'<h2>Wandaufbau</h2>'
 +r('Außenwände (Fensterseite Bad, Küche, Büro, Kinderzimmer; Kinderzimmer seitlich)','zweischalig: Sandstein 12 · Luftschicht 7 · Klinker 12 = 31')+r('Außenwand Küche gegenüber der Bürotür','zweischalig: Sandstein 12 · Luftschicht 6 · Klinker 12 = 30')
 +r('Innenwände','Sandstein 12,1')
@@ -65,6 +54,24 @@ $('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></
 +r('Fensterwände',A('Küche, Büro und Kinderzimmer innen auf einer Linie'))
 +r('Lage übereinander',A('Fensterwand und Wand zur Küche in EG und Bad deckungsgleich'))
 +r('Alte Putzdecke',A('3,2 cm: Latten 1,7 gemessen + 1,5 Putz darunter angenommen'));
+const kgf=v=>String(v).replace('.',','),ytRows=()=>{const k=H.ytKey(),v=H.YTV[k],Y=v.P,f=w=>cm(w-1),pl=p=>p.map(w=>w===600?'ganz':'Passstück '+f(w)).join(' · ');
+ $('ytb').innerHTML=Object.keys(H.YTV).map(q=>'<button data-k="'+q+'" style="margin:0 6px 6px 0;'+(q===k?'background:#E6EBE6;border-color:#33574A;color:#33574A':'')+'">'+H.YTV[q].n+'</button>').join('');
+ $('ytb').querySelectorAll('button').forEach(b=>b.onclick=()=>{H.ytSet(b.dataset.k);ytRows()});
+ $('ytp').innerHTML='<h2>Durchbruch zumauern: '+v.n+'</h2>'
+ +r('Steine',Y.need+' + '+Y.res+' Reserve = '+(Y.need+Y.res)+' Stück · Hornbach „Porenbeton Planstein PP4-0,5 600 × 115 × 249 mm“, Art. 5154637, 11,5 kg je Stein')
+ +r('Gewicht','eingebaut ≈ '+Y.kg+' kg (Steine '+Y.kgS+' + Mörtel '+Y.kgM+') · ≈ '+Y.qm+' kg je Meter Wand auf dem Boden · zum Transport '+(Y.need+Y.res)+' × 11,5 = '+Y.kgBuy+' kg')
+ +r('Breite',cm(Y.W)+(v.fr?' ab der Leibung am Kamin · Restöffnung '+cm(H.DB-Y.W)+' zur Fensterseite · freie Kante mit Eckschutzschiene':' = ganze Öffnung'))
+ +r('Warum 11,5','Wand 12,1 → Stein 11,5 mittig, je 3 mm Ausgleich im Putz; PP4 ist ein tragender Planstein (4 N/mm², Nut und Feder)')
+ +r('Höhe',Y.L.length+' Lagen: Kimmschicht 1,5 · '+Y.n+' × 25,0 · oberste Lage auf '+cm(Y.ht)+' geschnitten · Fuge 1,5 unter den Sturz')
+ +r('Lage A (1, 3, 5, 7)',pl(Y.L[0].p)+(v.fr?' (von der freien Kante aus)':' (von der Fensterseite aus)'))+r('Lage B (2, 4, 6)',pl(Y.L[1].p))+r('Lage '+Y.L.length+' (oben)',pl(Y.L[Y.n].p)+', alles auf '+cm(Y.ht)+' Höhe')
+ +r('Passstücke aus ganzen Steinen',Y.bars.map(b=>b.map(w=>cm(w)).join(' + ')).join(' · ')+' (je Stein, Sägeschnitt 2 mm)')
+ +r('Fugenversatz',cm(Y.ov)+' (mindestens 0,4 × Steinhöhe = 10,0)')
+ +r('Dünnbettmörtel','≈ '+Y.dbm+' kg (≈ 15 kg je Palette mit 78 Steinen) → kleinster Sack Porenbeton-Dünnbettmörtel')
+ +r('Normalmörtel','≈ '+kgf(Y.nm)+' l für Kimmschicht und oberste Fuge → 1 Sack Mauermörtel (Fertigmörtel)')
+ +r('Flachanker',(v.fr?'4 Edelstahl-Flachanker nur an der Leibung am Kamin':'8 Edelstahl-Flachanker, je Leibung einer')+' in den Lagerfugen unter Lage 2, 4, 6, 8, je Anker 2 Dübel in den Sandstein')
+ +r('Ablauf','1) Leibung und Boden säubern, Boden auf Höhe prüfen · 2) Kimmschicht Normalmörtel ≈ 1,5 cm, erste Lage hinein, waagerecht und in der Flucht ausrichten · 3) ab Lage 2 Dünnbettmörtel mit der Zahnkelle 11,5 vollflächig auf die Lagerfuge; Nut und Feder knirsch, glatte Stirnseiten (Passstücke, Leibung) mit Dünnbettmörtel · 4) jede Lage mit dem Schleifbrett abziehen · 5) Flachanker in jede 2. Lagerfuge · 6) oberste Lage passend schneiden, Fuge zum Sturz mit Mauermörtel satt ausstopfen'+(v.fr?' · 7) freie Kante: Steine bündig übereinander, beim Putzen Eckschutzschiene':''))
+ +r('Erst messen','gerechnet mit Durchbruch '+A(cm(H.DB)+' × '+cm(Y.Ho)+' *')+': Breite unten, Mitte, oben und Höhe links, Mitte, rechts messen; mit den echten Maßen rechnet das Modell Steine und Passstücke neu')};
+ytRows();
 })();
 </script>
 </main>

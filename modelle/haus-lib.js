@@ -35,15 +35,29 @@ function skq(g,fa,fb,y0,y1,z0,z1,m,t){const ys=[y0];if(y0<YM&&y1>YM)ys.push(YM);
 function lab(g,txt,x,y,z,sc){const c=document.createElement('canvas'),f=34,k=c.getContext('2d');k.font=f+'px sans-serif';const w=Math.ceil(k.measureText(txt).width)+22;c.width=w;c.height=f+16;const q=c.getContext('2d');q.fillStyle='rgba(255,255,255,0.94)';q.fillRect(0,0,w,c.height);q.strokeStyle='#888';q.strokeRect(0.5,0.5,w-1,c.height-1);q.fillStyle='#1f1f1f';q.font=f+'px sans-serif';q.textBaseline='middle';q.fillText(txt,11,c.height/2);
  const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));const h=(sc||1)*0.17;sp.scale.set(h*w/c.height,h,1);sp.position.copy(V(x,y,z));sp.renderOrder=9;g.add(sp);return sp}
 // ---------- Durchbruch Büro/Kinderzimmer zumauern: Porenbeton-Planstein PP4 600 × 115 × 249 im Verband ----------
-const YT=(()=>{const W=DB1-DB0,Ho=HE-685,KM=15,TJ=15,R=250,SH=249,n=Math.floor((Ho-KM-TJ)/R),ht=Ho-KM-TJ-n*R,L=[];
- const mk=f=>{const p=[f];let s=f;while(W-s>600){p.push(600);s+=600}const r=W-s;if(r<115)return null;p.push(r);return p},jn=p=>{let s=0;return p.slice(0,-1).map(v=>s+=v)};
+const ytPlan=W=>{const Ho=HE-685,KM=15,TJ=15,R=250,SH=249,n=Math.floor((Ho-KM-TJ)/R),ht=Ho-KM-TJ-n*R,L=[];
+ const mk=f=>{const p=[f];let s=f;while(W-s>600){p.push(600);s+=600}const r=W-s;if(r<115)return r===0?p:null;p.push(r);return p},jn=p=>{let s=0;return p.slice(0,-1).map(v=>s+=v)};
  let best=null;[600,500,450,400,350,300,250,200].forEach(fa=>[300,250,350,200,400,450,150,500].forEach(fb=>{const A=mk(fa),B=mk(fb);if(!A||!B)return;let o=1e9;jn(A).forEach(i=>jn(B).forEach(j=>{o=Math.min(o,Math.abs(i-j))}));const sc=Math.min(o,300)*10-A.filter(v=>v!==600).length-B.filter(v=>v!==600).length;if(!best||sc>best.sc)best={A,B,sc}}));
  for(let k=0;k<=n;k++){const b=k%2===1,p=(b?best.B:best.A).slice(),js=jn(p);L.push({k,b,p,js,z0:KM+k*R,h:k<n?SH:ht})}
  let ov=1e9;for(let k=1;k<L.length;k++)L[k].js.forEach(j=>L[k-1].js.forEach(i=>{ov=Math.min(ov,Math.abs(i-j))}));
- let full=0;const cut=[];L.forEach(l=>l.p.forEach(v=>{if(l.k===n)full++;else if(v===600)full++;else cut.push(v-1)}));
- const bars=[];cut.sort((a,b)=>b-a).forEach(c=>{const i=bars.findIndex(r=>r.reduce((t,v)=>t+v+2,0)+c<=599);if(i>=0)bars[i].push(c);else bars.push([c])});
- const need=full+bars.length;return{W,Ho,KM,TJ,n,ht,L,ov,need,res:3,bars,dbm:Math.ceil(need*15/78),nm:Math.round(W*115*(KM+TJ)/1e6*10)/10}})();
-// ---------- Räume: Hülle (h), Details (d), Maße (m) ----------
+ let full=0,vol=0;const cut=[];L.forEach(l=>l.p.forEach(v=>{vol+=(v-1)*115*l.h/1e9;if(l.k===n)full++;else if(v===600)full++;else cut.push(v-1)}));
+ const bars=[];cut.sort((a,b)=>b-a).forEach(c=>{const i=bars.findIndex(r=>r.reduce((t,v)=>t+v+2,0)+c<=601);if(i>=0)bars[i].push(c);else bars.push([c])});
+ const need=full+bars.length,res=W>2000?3:2,dbm=Math.ceil(need*15/78),nm=Math.round(W*115*(KM+TJ)/1e6*10)/10,RHO=11.5/(0.599*0.115*0.249),kgS=Math.round(vol*RHO),kgM=Math.round(nm*1.8+dbm),kg=kgS+kgM;
+ return{W,Ho,KM,TJ,n,ht,L,ov,need,res,bars,dbm,nm,kgS,kgM,kg,kgBuy:Math.round((need+res)*11.5),qm:Math.round(kg/(W/1000))}};
+const YTV={ganz:{n:'Ganz zumauern',y0:DB0,y1:DB1,fr:0},mitte:{n:'Bis zur Mitte (Kaminseite)',y0:DB1-Math.round((DB1-DB0)/2),y1:DB1,fr:1},m120:{n:'1,20 m (Kaminseite)',y0:DB1-1200,y1:DB1,fr:1}};
+Object.values(YTV).forEach(v=>{v.P=ytPlan(v.y1-v.y0)});
+let YTK='ganz';const YTR={};
+function ytDraw(){if(!YTR.d)return;if(YTR.g){YTR.d.remove(YTR.g);YTR.m.remove(YTR.l)}const g=new THREE.Group(),lg=new THREE.Group();YTR.d.add(g);YTR.m.add(lg);YTR.g=g;YTR.l=lg;
+ const v=YTV[YTK],P=v.P,D0=v.y0,D1=v.y1,yf=M(0xf6f4ee),yc=M(0xf0d49a),mo=M(0x9b968c),fa=M(0x7d8a96),ek=M(0x3f8f5a),xa=y=>Bx(y)+3,xb=y=>Bx(y)+118;
+ boxm(g,xa(D0),xb(D0),D0,D1,0,P.KM,mo,'Kimmschicht Normalmörtel ≈ 1,5 cm unter der 1. Lage: Höhenausgleich, waagerecht abziehen');
+ P.L.forEach(l=>{let pos=0;l.p.forEach((w,i)=>{const y0=D0+pos,y1=D0+pos+w-1,top=l.k===P.n,cut=w!==600;
+   boxm(g,xa(y0),xb(y0),y0,y1,l.z0,l.z0+l.h,cut||top?yc:yf,'Lage '+(l.k+1)+' ('+(l.b?'B':'A')+'), Stein '+(i+1)+' von '+l.p.length+(v.fr?' (Stein 1 = freie Kante)':'')+': '+(cut?'Passstück '+cm(w-1)+' cm lang':'ganzer Planstein 59,9 cm')+(top?', auf '+cm(l.h)+' cm Höhe geschnitten':', 24,9 hoch')+' · '+(Math.round((w-1)*115*l.h/1e9*11.5/(0.599*0.115*0.249)*10)/10).toString().replace('.',',')+' kg');pos+=w});
+   lab(lg,'Lage '+(l.k+1)+' '+(l.b?'B':'A'),Bx(D0)-60,D0+120,l.z0+l.h/2,0.4);
+   if(l.b){const an=v.fr?[[D1-250,D1]]:[[D0,D0+250],[D1-250,D1]];an.forEach(([a,c])=>boxm(g,xa(a)+46,xa(a)+69,a,c,l.z0-1.5,l.z0,fa,'Flachanker Edelstahl in der Lagerfuge unter Lage '+(l.k+1)+': mit 2 Dübeln an die Leibung (Sandstein), 25 cm ins neue Mauerwerk'))}});
+ boxm(g,xa(D0),xb(D0),D0,D1,P.Ho-P.TJ,P.Ho,mo,'Oberste Fuge ≈ 1,5 cm: Mauermörtel satt unter den Sturz stopfen, damit die Wand unter dem Trägerende wieder trägt und oben gehalten ist');
+ if(v.fr){[xa(D0)-4,xb(D0)].forEach(x=>boxm(g,x,x+4,D0-2,D0+18,P.KM,P.Ho-P.TJ,ek,'Freie Kante: Eckschutzschiene im Putz, beidseitig'));lab(lg,'Restöffnung '+cm(D0-DB0)+' · freie Kante',Bx(DB0)-80,(DB0+D0)/2,1100,0.5)}
+ lab(lg,v.n+': '+P.need+' Plansteine + '+P.res+' Reserve · eingebaut ≈ '+P.kg+' kg · gelb = Passstück',Bx(D0)-80,(D0+D1)/2,P.Ho+120,0.55)}
+// ---------- Räume: Hülle (h), Details (d), Maße (m) ----------// ---------- Räume: Hülle (h), Details (d), Maße (m) ----------
 const has=k=>(cfg.rooms||['eg','kind','kueche','decke','bad']).includes(k);
 const ROOMS={
  eg:{name:'EG: Büro (unter dem Bad)',build(h,d,m){
@@ -62,14 +76,7 @@ const ROOMS={
   L('Wand D 301,3',1300,LC-60,HE+150,'D');L('Tür 93,0, Sturz 68 unter Decke *',1567,LC-60,HE-580,'D');
   L('Durchbruch ≈ '+cm(DB1-DB0)+' * × '+cm(HE-685)+' *',2940,(DB0+DB1)/2,HE-500,'B');L('Kamin 26,7 × 31,0',Bx(KY)-140,KY-60,HE-300,'B');
   L('Raumhöhe '+cm(HE)+' *',300,300,HE/2);
-  {const yf=M(0xf6f4ee),yc=M(0xf0d49a),mo=M(0x9b968c),fa=M(0x7d8a96),xa=y=>Bx(y)+3,xb=y=>Bx(y)+118;
-   boxm(d,xa(DB0),xb(DB0),DB0,DB1,0,YT.KM,mo,'Kimmschicht Normalmörtel ≈ 1,5 cm unter der 1. Lage: Höhenausgleich, waagerecht abziehen');
-   YT.L.forEach(l=>{let pos=0;l.p.forEach((v,i)=>{const y0=DB0+pos,y1=DB0+pos+v-1,top=l.k===YT.n,cut=v!==600;
-     boxm(d,xa(y0),xb(y0),y0,y1,l.z0,l.z0+l.h,cut||top?yc:yf,'Lage '+(l.k+1)+' ('+(l.b?'B':'A')+'), Stein '+(i+1)+' von '+l.p.length+': '+(cut?'Passstück '+cm(v-1)+' cm lang':'ganzer Planstein 59,9 cm')+(top?', auf '+cm(l.h)+' cm Höhe geschnitten':', 24,9 hoch')+' · von '+cm(pos)+' bis '+cm(pos+v)+' cm ab der Leibung an der Fensterseite');pos+=v});
-     lab(m,'Lage '+(l.k+1)+' '+(l.b?'B':'A'),Bx(DB0)-60,DB0+120,l.z0+l.h/2,0.4);
-     if(l.b){[[DB0,DB0+250],[DB1-250,DB1]].forEach(([a,c])=>boxm(d,xa(a)+46,xa(a)+69,a,c,l.z0-1.5,l.z0,fa,'Flachanker Edelstahl in der Lagerfuge unter Lage '+(l.k+1)+': mit 2 Dübeln an die Leibung (Sandstein), 25 cm ins neue Mauerwerk'))}});
-   boxm(d,xa(DB0),xb(DB0),DB0,DB1,YT.Ho-YT.TJ,YT.Ho,mo,'Oberste Fuge ≈ 1,5 cm: Mauermörtel satt unter den Sturz stopfen, damit die Wand unter dem Trägerende wieder trägt');
-   lab(m,'Durchbruch zu: '+YT.need+' Plansteine PP4 11,5 + '+YT.res+' Reserve · '+YT.L.length+' Lagen · gelb = Passstück',Bx(DB0)-80,(DB0+DB1)/2,YT.Ho+120,0.55)}}},
+  YTR.d=d;YTR.m=m;ytDraw()}},
  kind:{name:'EG: Kinderzimmer (rechts vom Büro)',build(h,d,m){
   const LK=3980,K0=y=>Bx(y)+TI,K1=y=>K0(y)+3610,cK=[K0(2000)+1805,2000],PK=[[K0(0),0],[K1(0),0],[K1(LK),LK],[K0(LK),LK]];
   poly(h,PK,-60,0,MT.fob,'Fußboden Kinderzimmer (Höhe wie Büro angenommen)');
@@ -158,6 +165,6 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();st.rad=Math.max(0.6,Math.min(25,st.rad*(e.deltaY>0?1.1:0.9)));draw()},{passive:false});
 window.addEventListener('resize',draw);
 setV(Object.keys(VIEWS)[0]);vis();
-return {HE,DH,LC,WD,DB:DB1-DB0,cm,TI,YT};
+return {HE,DH,LC,WD,DB:DB1-DB0,cm,TI,YTV,ytKey:()=>YTK,ytSet:k=>{if(!YTV[k])return;YTK=k;ytDraw();vis()}};
 };
 })();
