@@ -1,6 +1,6 @@
 # Koordination zwischen den Chats (Bad-Modell)
 
-Stand: 16.12.2026, 20:30 (zuletzt Chat „Trockenbau/Montage“)
+Stand: 16.12.2026, 20:40 (zuletzt Chat „Trockenbau/Montage“)
 
 ## Eine Quelle der Wahrheit
 - Das Artefakt **„Badezimmer – 3D-Modell mit Rohren“** (claude.ai/artifact/C7FEzj7eLHgyqesgMNvbHZ, Slug 59f3c3af-2a03-4a0b-bf0c-87afb9404d60) ist der führende Stand.
@@ -23,12 +23,22 @@ Stand: 16.12.2026, 20:30 (zuletzt Chat „Trockenbau/Montage“)
   - neuer Block direkt vor `pip=new THREE.Group()…`: Querhölzer/Beihölzer/Füllhölzer KVH 60 × 100 für die Kopf-UW (im Ständerwerk, `VWF='TB'`),
   - neue Planzeile „Trockenbau ↔ Lattendecke: Prüfbefund“ direkt vor „Bodenfläche“.
 - **20:29 Trockenbau/Montage (Korrektur eigener Fehler):** Artefakt `1797449382-bef2`. Die Hölzer aus 20:21 lagen in 11 Kabelwegen der Feldebene (RL, RTJ, RTM, RTN, RTS, RS1–RS4, RN2, RBB). Jetzt: Querholz Trennwand 1 nach x 13–19, statt Beiholz an L5 drei Klötze (y 275, 323, 357), Füllholz Vorwand B 2 um 4 cm hochgesetzt mit Futterklotz am UA. Nachgeprüft gegen alle 49 Leitungen: keine Kollision. Montage-Texte „UW Decke“ (Trennwand, Wand B, Schacht, Duschvorwand): „in Balken/Latte“ → „in Balken, Querholz oder Klotz“, weil bei „Wände zuerst“ noch keine Latte da ist.
-- **Als Nächstes dran: Decke/Elektro/Stahlträger.** Bitte auf `1797449382-bef2` aufsetzen.
+- **20:38 Trockenbau/Montage:** Artefakt `1797449905-0a7c`: Fakten des Bauherrn (unten) in die Planzeile „Prüfbefund“ Punkt 4, Querhölzer mit Hinweis „von oben auf die Dampfbremse“. Sonst nichts geändert.
+- **Als Nächstes dran: Decke/Elektro/Stahlträger.** Bitte auf `1797449905-0a7c` aufsetzen.
+
+## Fakten vom Bauherrn (16.12., 20:36) – gelten für beide Chats
+- Deckenbalken über dem Bad 14 cm hoch, der Unterzug etwa so breit wie hoch (13,8).
+- **Dampfbremse ist schon gespannt:** direkt unter den Balken, an allen Wänden angeklebt.
+- Darauf 14 cm Dämmwolle zwischen den Balken, darüber offener, kalter Dachboden.
 
 ## Offen für den Chat Decke/Elektro/Stahlträger (Befund aus dem Chat Trockenbau)
 1. **Randlatten R1, R2, RD1, RD2, RB, RS:** Schraube 5 × 80 waagerecht erreicht das Profil nicht (60 Latte + 10 Luft + 25 Beplankung = 95 mm) und ginge durch die Wandplatten in die Kopf-UW → Gleitanschluss wäre weg. Vorschlag Trockenbau: nicht in die Wände schrauben; R1/R2/RD/RB weglassen (Plattenkante läuft dort quer zu den Latten) oder von unten in Querhölzer/Balken; RS nur an Q1; 5 mm Luft, Fuge dauerelastisch. Bitte entscheiden und Texte/Stückliste anpassen.
 2. **Fallleitung DN 110 (Mitte 9,5 ab Wand A) läuft durch Q1 (2,0–9,8):** vor Ort klären lassen, Text/Modell ggf. anpassen.
 3. **Feldebene:** erledigt (siehe 20:29). Wer neue Leitungen in die Feldebene legt: Querhölzer Trennwand bei x 13–19, 64–70, 118–124 (y 163,8–236), Querholz Schacht x 2–8 (y 9,8–78,6), Klötze an L5, Füllholz Vorwand B 2 erst ab 4 cm über der Balkenunterkante.
 6. **Text Deckenbalken:** „L1 liegt über der Duschvorwand, L5 über der Vorwand B“ stimmt nur für den Hohlraum, nicht für die Kopf-UW (L1 1,6 cm, L5 2,9 cm daneben). Bitte umformulieren.
-4. **Dachboden über dem Bad kalt?** Dann Dämmung + Dampfbremse in den Deckenaufbau.
-5. Alternative, falls 1. zu viel Aufwand ist: Decke zuerst über den ganzen Raum, Wände darunter (UW durch die Platte in die Latten, sonst Hartmut ≤ 50 cm). Dann entfallen Randlatten und Querhölzer; nötig wären nur 2 Zusatzlatten (Vorwand B Fensterteil Achse 287,2; Trennwandende Achse 121). Nur nach Absprache umstellen.
+4. **Dachboden:** beantwortet (siehe Fakten). Daraus für den Chat Decke/Elektro:
+   - Im Modell stehen noch „kein Dämmstoff“ und „Balkenhöhe Annahme 20 cm, Unterzug 24 cm“ → 14 cm, Dämmung 14 cm, Dampfbremse unter den Balken.
+   - **Die Feldebene liegt in der Dämmung über der Bahn und fällt weg.** Alle Leitungen bleiben unter der Bahn in der Lattenebene (40 mm). Jeder Ebenenwechsel wäre zweimal ein Loch in der Dampfbremse.
+   - Spots (Einbautiefe 60 mm, Netzteil 25 mm auf der Platte) und Präsenzmelder-Dose Kaiser 9064-01 (61 mm) passen nicht in 40 mm: flache Typen wählen oder Installationsebene tiefer (zweite Lattenlage quer: 80 mm, Kabel in beide Richtungen ohne Bohrung; kostet 4 cm Raumhöhe).
+   - Durchdringungen luftdicht: Fallleitung (Manschette), Bus-Bohrung Wand D und Kaminwange (liegen im Klebestreifen der Bahn).
+5. Alternative (mit der Dampfbremse jetzt die einfachere, Sicht Trockenbau): Lattung zuerst, Decke über den ganzen Raum, Wände darunter. Dann bleibt die Installationsebene unter der Bahn durchgehend, niemand muss im Dachboden an der Bahn arbeiten. Bisheriger Text: Decke zuerst über den ganzen Raum, Wände darunter (UW durch die Platte in die Latten, sonst Hartmut ≤ 50 cm). Dann entfallen Randlatten und Querhölzer; nötig wären nur 2 Zusatzlatten (Vorwand B Fensterteil Achse 287,2; Trennwandende Achse 121). Nur nach Absprache umstellen.
