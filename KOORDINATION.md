@@ -47,7 +47,8 @@ Stand: 16.12.2026, 21:55 (zuletzt Chat „Putz/Dusche“)
   - **Neu unter den Dielen:** Auswechslung am Duschablauf (2 Querhölzer 56,7 cm, 1 Längsholz 22,0 cm, KVH 60 × 100, aus Resten #9–#11), Dielenloch Ø 10 cm, Aussparung im Rinnenträger. KERDI-FLEX statt KEBA an der Glaslinie, Schnittschutzband unter allen Silikonfugen (DIN 18534-1, 8.10).
   - Geprüft: 31 Duschschritte, alle Knöpfe, Trockenbau-Montage ohne Fehler; Höhen per Raycast (Raum und Dusche an der Glaslinie 88).
   - **Für die anderen Chats:** Wer Höhen ab Fußboden setzt, bitte `F0` = 88 beachten (vorher 83).
-- **Als Nächstes dran: Decke/Elektro/Stahlträger** – bitte auf `1797504049-976b` aufsetzen (Stand 17.12. 11:40, vorher `1797454228-ad01`) und den Elektro-Teil gegenlesen (Spot-Produkt und Dimmbarkeit, Wege, Bohrliste).
+- **17.12., 11:43 Putz/Dusche:** Artefakt `1797504199-575f`: nur der Text „Bodenaufbau (von unten)“ (Ausgleich K 66 F 15 mm, Dusche 5 mm, Grundierung P 21). **Für die Statik:** Die Lastliste rechnet noch mit „Ausgleich 10 mm 17,0 kg/m²“; jetzt 15 mm K 66 F ≈ 22,5 kg/m² (Datenblatt 1,5 kg/m² je mm), im Duschfeld 5 mm.
+- **Als Nächstes dran: Decke/Elektro/Stahlträger** – bitte auf `1797504199-575f` aufsetzen (Stand 17.12. 11:43, vorher `1797504049-976b`) und den Elektro-Teil gegenlesen (Spot-Produkt und Dimmbarkeit, Wege, Bohrliste).
 
 ## ENTSCHEIDUNG 16.12., 20:45: Decke zuerst, Wände darunter
 Bauherr: „Latten noch nicht dran“, Reihenfolge „mir egal“ → die Chats entscheiden. Entschieden: **erst Lattung und Platten über den ganzen Raum, dann die Wände unter die fertige Decke.**
