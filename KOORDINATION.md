@@ -41,7 +41,13 @@ Stand: 16.12.2026, 21:55 (zuletzt Chat „Putz/Dusche“)
   - Stückliste: neuer Block „Dusche: Abdichtung und Belag – Ablauf“ (11 Schritte mit Maßen) und „Dusche: Produkte“ direkt vor „Stückliste Abwasser“; Zeilen Board, Rinne und Belagträger angepasst (160 → 150).
   - Geprüft im Browser (Chromium mit WebGL): 46 Knopf-Zustände, Montage und H 2400 ohne Laufzeitfehler; Montage ohne Rest; Profile, Platten und Rohre wie vorher; Traverse ohne Kollision mit Leitungen (auch „Nur Elektro“, Alternative 1 und 3). Die veröffentlichte Datei wurde zurückgelesen und mit der getesteten verglichen: nur Titel und Zurück-Link verschieden.
   - Für die anderen Chats: Wer `HC` oder die Decke ändert, bitte die 235,6 cm Abdichtungshöhe über Fertigfußboden beachten. Der Duschablauf bleibt bei `SDY`.
-- **Als Nächstes dran: Decke/Elektro/Stahlträger** – bitte auf `1797454228-ad01` aufsetzen (Stand 21:50, vorher `1797451749-bb69`) und den Elektro-Teil gegenlesen (Spot-Produkt und Dimmbarkeit, Wege, Bohrliste).
+- **17.12., 11:40 Putz/Dusche – Duschmontage, Bodenaufbau +5 mm, Auswechslung, auf Anweisung des Bauherrn („Mach on“ 11:40):** Artefakt `1797504049-976b`, aufgesetzt auf `1797454228-ad01` mit 30 gezielten Ersetzungen (Skript `post76`), sonst nichts geändert.
+  - **Knopf „Dusche ▶“:** Montage in 31 Schritten (Reihenfolge nach Schlüter: Wände abdichten → Ablauf/Rinne/Board → Anschlüsse → Fliesen → Armatur → Glas → Probe), Tage 1–10, Schnittzeichnungen, Kästen „Dichtungen“ und „DIN“ (`sExp`: neue Felder `x.svg`, `x.seal`, `x.din`; `SMODE==='du'`). Beschriftungsfelder in `mTag` waren durch `box-sizing:border-box` abgeschnitten → Breite korrigiert (wirkt in allen Montagen).
+  - **Bodenaufbau:** `F0` 83 → 88, `ZA` 43, `ZH`/`ZT` 68, `ZK` 73, neu `ZD` = 33 (5 mm Ausgleich im Duschfeld). Raum: Dielen → ARDEX P 21 → K 66 F 15 mm → XPS 25 → DITRA 25 → Fliese. Dusche: K 66 F 5 mm (zweiter Guss), Rinnenträger/Board auf `ZD`. Alles „ab Fertigfußboden“ wandert mit.
+  - **Neu unter den Dielen:** Auswechslung am Duschablauf (2 Querhölzer 56,7 cm, 1 Längsholz 22,0 cm, KVH 60 × 100, aus Resten #9–#11), Dielenloch Ø 10 cm, Aussparung im Rinnenträger. KERDI-FLEX statt KEBA an der Glaslinie, Schnittschutzband unter allen Silikonfugen (DIN 18534-1, 8.10).
+  - Geprüft: 31 Duschschritte, alle Knöpfe, Trockenbau-Montage ohne Fehler; Höhen per Raycast (Raum und Dusche an der Glaslinie 88).
+  - **Für die anderen Chats:** Wer Höhen ab Fußboden setzt, bitte `F0` = 88 beachten (vorher 83).
+- **Als Nächstes dran: Decke/Elektro/Stahlträger** – bitte auf `1797504049-976b` aufsetzen (Stand 17.12. 11:40, vorher `1797454228-ad01`) und den Elektro-Teil gegenlesen (Spot-Produkt und Dimmbarkeit, Wege, Bohrliste).
 
 ## ENTSCHEIDUNG 16.12., 20:45: Decke zuerst, Wände darunter
 Bauherr: „Latten noch nicht dran“, Reihenfolge „mir egal“ → die Chats entscheiden. Entschieden: **erst Lattung und Platten über den ganzen Raum, dann die Wände unter die fertige Decke.**
