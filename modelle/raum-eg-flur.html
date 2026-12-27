@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EFE9">
+<title>EG – Flur</title>
+<style>
+:root{--bg-accent:#E6EBE6;--text-accent:#33574A;--border-accent:#33574A;--bg-neutral:#EAE6DE;--border:#E2DCD1;--text-secondary:#6E675C;--text-primary:#16130F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F2EFE9;color:#16130F;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 6px}.top a{color:#33574A;text-decoration:none;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:4px 0 2px}.sub{color:#6E675C;font-size:13px;margin:0 0 6px}
+button{font:inherit;font-size:13px;color:#16130F;background:#FBFAF7;border:1px solid #E2DCD1;border-radius:999px;padding:5px 12px;cursor:pointer}
+input[type=range]{accent-color:#33574A}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+<style>#cv{position:relative;height:min(80vh,900px);min-height:480px;border-radius:14px;overflow:hidden;background:#FBFAF7;border:1px solid #E2DCD1;touch-action:none}#cv:fullscreen{height:100vh;border-radius:0}#cv canvas{display:block}#mo{font-size:13px;color:#6E675C;margin:6px 0 10px}h2{font-size:16px;font-weight:600;margin:18px 0 6px}.ck{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #E2DCD1;font-size:14px}.ck span:last-child{text-align:right}.an{color:#8a5a00}.lk{color:#33574A}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./" class="mnu" style="display:inline-block;padding:7px 16px;border:1px solid #33574A;border-radius:999px;background:#E6EBE6;color:#33574A;font-weight:600;text-decoration:none">☰ Alle 3D-Modelle</a></div>
+<h1>EG: Flur</h1>
+<p class="sub">Einzelmodell zum Arbeiten, mit Büro und Kinderzimmer als Bezug. Dieselben Maße wie im Gesamtmodell. Werte mit * sind Annahmen.</p>
+<div id="cv"></div>
+<div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name, Punkt und Ausdehnung in mm · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
+<div id="pl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="haus-lib.js"></script>
+<script>
+(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['eg','kind','ess','egflur','treppe','hwr','wc','keller'],details:{eg:false},dims:true,rad:12,views:{'Übersicht':[-0.6,0.75,12,[3.2,1.2,6.0]],'Von oben':[-0.02,1.45,13,[3.2,1.0,6.0]]}});
+const $=id=>document.getElementById(id),cm=H.cm,r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>',A=t=>'<span class="an">'+t+'</span>';
+$('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></p>'
++'<h2>Aufmaß vom 23.12.2026</h2>'
++r('Wand zwischen Bürotür und Kinderzimmertür','188,0 (gemessen) · im Modell aus den Raummaßen 188,2')
++r('Vor der Kinderzimmertür rechts','146,0 in einer Flucht bis zur Wand mit der Hauseingangstür, dort rechtwinklig')
++r('Wand mit der Hauseingangstür','130,0 = Flurbreite')
++'<h2>Aus deinem Grundriss vom 19.7. (Innenmaße)</h2>'
++r('Flur gesamt','13,9 m², L-Form: 130 breit vor Büro und Kinderzimmer, 207,6 breit zwischen Esszimmer und HWR')
++r('Links von der Bürotür','57,6 bis zur Wand zum Esszimmer')
++r('Wand zum Esszimmer, Flurseite','123,0 · Tür 92,5 · 221,5')
++r('Gegenüber Büro und Kinderzimmer','Wand 117,0 · Tür HWR 91,9 · Durchgang Garderobe 85,7')
++r('Wand zum HWR, Flurseite','307,1')
++r('Westwand (zum Anbau)','34,9 · Tür zum Anbau 90,9 (wird zugemauert, Bauherr 23.12.) · 81,9')
++r('Haustür-Element','130,0, im Plan verglast über die ganze Wand')+r('Weg zum Anbau (Bauherr)','am Ende des Flurs vor dem Esszimmer links, 3 Stufen runter, geradeaus die Anbautür (wird zugemauert, Verteiler 1 in der Nische); dort geht es in den Keller')+r('Treppe ins OG','halbgewendelt '+A('*')+': Antritt auf der HWR-Seite am Beginn des Treppenhauses, Wendelung in der Mitte, oben auf der Esszimmerseite (1 Uhr)')+r('Kopfhöhe','Weg und 3 Stufen 257,0 · Podest mindestens 217,8 unter der Treppe ins OG')
++r('Raumhöhe Flur','275,0 (Bauherr 23.12.)')+r('Fußboden Flur','Bezugshöhe 0 für das ganze Haus (Bauherr); Aufbau 11 auf der Steinkappendecke über dem Keller')
++'<h2>Annahmen (*)</h2>'
++r('Wand mit der Haustür',A('24 dick'))+r('Höhe Haustür-Element',A('bis 23,0 unter der Decke'));
+})();
+</script>
+</main>
+</body>
+</html>

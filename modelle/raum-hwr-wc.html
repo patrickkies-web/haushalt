@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EFE9">
+<title>EG – HWR und Gäste-WC</title>
+<style>
+:root{--bg-accent:#E6EBE6;--text-accent:#33574A;--border-accent:#33574A;--bg-neutral:#EAE6DE;--border:#E2DCD1;--text-secondary:#6E675C;--text-primary:#16130F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F2EFE9;color:#16130F;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 6px}.top a{color:#33574A;text-decoration:none;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:4px 0 2px}.sub{color:#6E675C;font-size:13px;margin:0 0 6px}
+button{font:inherit;font-size:13px;color:#16130F;background:#FBFAF7;border:1px solid #E2DCD1;border-radius:999px;padding:5px 12px;cursor:pointer}
+input[type=range]{accent-color:#33574A}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+<style>#cv{position:relative;height:min(80vh,900px);min-height:480px;border-radius:14px;overflow:hidden;background:#FBFAF7;border:1px solid #E2DCD1;touch-action:none}#cv:fullscreen{height:100vh;border-radius:0}#cv canvas{display:block}#mo{font-size:13px;color:#6E675C;margin:6px 0 10px}h2{font-size:16px;font-weight:600;margin:18px 0 6px}.ck{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #E2DCD1;font-size:14px}.ck span:last-child{text-align:right}.an{color:#8a5a00}.lk{color:#33574A}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./" class="mnu" style="display:inline-block;padding:7px 16px;border:1px solid #33574A;border-radius:999px;background:#E6EBE6;color:#33574A;font-weight:600;text-decoration:none">☰ Alle 3D-Modelle</a></div>
+<h1>EG: HWR und Gäste-WC</h1>
+<p class="sub">Einzelmodell zum Arbeiten. Maße aus deinem Grundriss vom 19.7.2026 (Innenmaße, selbst gemessen); wo wir eigene Aufmaße haben, gelten die. Werte mit * sind Annahmen.</p>
+<div id="cv"></div>
+<div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name, Punkt und Ausdehnung in mm · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
+<div id="pl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="haus-lib.js"></script>
+<script>
+(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['hwr','wc','waschkueche'],dims:true,rad:10,views:{'Übersicht':[-2.5,0.8,10,[4.7,0.6,6.9]],'Von oben':[-0.02,1.45,10,[4.7,0.4,6.9]],'Vom Flur':[-0.9,0.5,7,[4.7,1.0,6.9]],'Waschküche':[3.2,1.2,4.6,[3.65,0.3,7.0]]}});
+const $=id=>document.getElementById(id),cm=H.cm,r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>',A=t=>'<span class="an">'+t+'</span>';
+$('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></p>'
++r('Boden HWR und Gäste-WC','Rohboden 11 unter Flurhöhe auf der Steinkappendecke über dem Keller (Bauherr 23.12.), Raumhöhe 275,0 ab Flurhöhe')+'<h2>HWR</h2>'+r('Größe (Plan)','218,4 × 295,0 · 6,4 m² · im Modell 295,4')+r('Tür vom Flur (Plan)','91,9, ab Flurwand 117,0')+r('Fenster Westwand (Plan)','120,3 · Fenster 86,6 · 11,5 · Brüstung '+A('100,0 *'))+'<h2>HWR als Waschküche (Vorschlag)</h2>'+r('Ansicht','„Waschküche“ unter „☰ Räume“')+r('Rechte Wand','Schrankwand über die ganze Länge (Bauherr 24.12.): vorne 2 Hochschränke 60 × 60 × 210 · Tresen mit Becken in der Mitte · hinten an der Außenwand Waschmaschine + Trockner übereinander '+A('*'))+r('Dahinter','Leitungswand 17,6 tief mit allen Leitungen, auch nach oben zum Verteiler im OG '+A('*'))+r('Ecke hinten links','Kasten der WC-Entlüftung '+A('DN 100 *'))+r('Frei','vor Hochschränken 140, vor dem Tresen 138, vor der Waschsäule 122 · Tür und Fenster frei')+r('Leitungen','aus dem Keller durch die vorhandene Öffnung in der Kappendecke hinten rechts (Bauherr), im Modell „Alle 3D-Modelle“ mit Keller')+'<h2>Gäste-WC / Garderobe</h2>'+r('Größe (Plan)','168,2 × 295,0 · 5,0 m²')+r('Im Modell','170,1 breit: Außenwand in einer Flucht mit dem Kinderzimmer '+A('*'))+r('Durchgang vom Flur (Plan)','85,7 ohne Tür · Wand daneben 76,2')+r('Südwand (Plan)','77,2 · Fenster 60,3 · 9,2 · Fenster 60,0 · 88,3 · Brüstung '+A('120,0 *'))+'<h2>Annahmen (*)</h2>'+r('Außenwände West und Süd',A('zweischalig 30 bzw. 31 wie die gemessenen Außenwände'))+r('Fensterhöhen',A('Oberkante 23,0 unter der Decke wie die Küchenfenster'));
+})();
+</script>
+</main>
+</body>
+</html>

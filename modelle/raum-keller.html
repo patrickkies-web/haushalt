@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EFE9">
+<title>Keller</title>
+<style>
+:root{--bg-accent:#E6EBE6;--text-accent:#33574A;--border-accent:#33574A;--bg-neutral:#EAE6DE;--border:#E2DCD1;--text-secondary:#6E675C;--text-primary:#16130F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F2EFE9;color:#16130F;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 6px}.top a{color:#33574A;text-decoration:none;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:4px 0 2px}.sub{color:#6E675C;font-size:13px;margin:0 0 6px}
+button{font:inherit;font-size:13px;color:#16130F;background:#FBFAF7;border:1px solid #E2DCD1;border-radius:999px;padding:5px 12px;cursor:pointer}
+input[type=range]{accent-color:#33574A}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+<style>#cv{position:relative;height:min(80vh,900px);min-height:480px;border-radius:14px;overflow:hidden;background:#FBFAF7;border:1px solid #E2DCD1;touch-action:none}#cv:fullscreen{height:100vh;border-radius:0}#cv canvas{display:block}#mo{font-size:13px;color:#6E675C;margin:6px 0 10px}h2{font-size:16px;font-weight:600;margin:18px 0 6px}.ck{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #E2DCD1;font-size:14px}.ck span:last-child{text-align:right}.an{color:#8a5a00}.lk{color:#33574A}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./" class="mnu" style="display:inline-block;padding:7px 16px;border:1px solid #33574A;border-radius:999px;background:#E6EBE6;color:#33574A;font-weight:600;text-decoration:none">☰ Alle 3D-Modelle</a></div>
+<h1>Keller (teilunterkellert)</h1>
+<p class="sub">Nach deiner Beschreibung vom 23.12.2026: ein durchgehender Kellerraum unter dem ganzen Flur, der Garderobe/dem Gäste-WC und dem HWR; die Treppe wendelt weiter in den Keller. Zuerst ist nur der Keller sichtbar; die Räume darüber schaltest du über „☰ Räume“ ein. Werte mit * sind Annahmen.</p>
+<div id="cv"></div>
+<div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name, Punkt und Ausdehnung in mm · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
+<div id="pl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="haus-lib.js"></script>
+<script>
+(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['keller','treppe','wasser','eg','kind','egflur','hwr','wc'],off:['eg','kind','egflur','hwr','wc'],details:{eg:false},dims:true,rad:11,views:{'Übersicht':[-0.6,0.6,11,[3.6,-1.2,6.2]],'Von oben':[-0.02,1.45,11,[3.6,-1.6,6.2]],'Kellertreppe':[-0.9,0.35,6,[1.56,-1.2,7.2]],'Im Keller, Blick zur Treppe':[1.5708,0.1,5,[1.5,-1.2,5.0]],'Wasserleitung aus dem Kamin':[0.55,0.3,5.5,[2.9,-0.5,5.2]]}});
+const $=id=>document.getElementById(id),cm=H.cm,r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>',A=t=>'<span class="an">'+t+'</span>';
+$('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></p>'
++'<h2>Deine Beschreibung (23.12.)</h2>'
++r('Kellerraum','ein durchgehender Raum, Boden durchgehend, so lang wie der ganze Flur im EG')
++r('Unterkellert','Flur, Garderobe/Gäste-WC, HWR; das Haus ist teilunterkellert')
++r('Grenzen','Flurwand auf der Büro-/Kinderzimmerseite geht nach unten durch · Wand HWR/Treppenhaus geht nach unten durch · Außenwand links vom Eingang')
++r('Kellertreppe','vom Flur am Ende links 3 Stufen runter aufs Podest (dort die zugemauerte Anbautür mit Verteiler 1 in der Nische), von dort weiter nach unten in den Keller')
++'<h2>Im Modell</h2>'
++r('Kellerraum','577,8 lang (Ende des Flurs bis Eingangswand), 437,4 breit (Flurwand bis Westwand); unter dem Gäste-WC bis zur Außenwand 621,8')
++r('Kellertreppe','vom Podest (3 Stufen unter Flurhöhe = Gelände '+A('*')+') auf der HWR-Seite unter der Treppe ins OG Richtung Flur, 11 Steigungen à 17,6 '+A('*')+'; Kopfhöhe 174,8–213,8, an vier Stellen unter 2 m (unten unter der Kellerdecke, oben unter der Wendelung)')+r('Kellerdecke','Steinkappendecke (Bauherr 23.12.): Oberkante 11 unter Flurhöhe, Unterkante '+A('36 *'))+r('Trinkwasser','aus dem Kamin unter der Kellerdecke durch die Kellerwand, T-Stücke für den Waschtisch gleich dahinter, warm ≈ 2,5 m ab Kellerwand bis zum Speicher (deine Angabe 22.12., Richtung '+A('*')+'), kalt zum Zähler '+A('gleich weit *'))
++r('Wand HWR/Treppenhaus im Keller','wie oben ab Flur bis Westwand; davor (unter dem Flur) offen – dort gehst du von der Treppe zum Teil unter HWR und Gäste-WC')
++r('Kamin','steht direkt hinter der Kellerwand auf der Büro-/Kinderzimmerseite; dort kommen die Rohre vom Bad an '+A('*'))
++'<h2>Annahmen (*)</h2>'
++r('Höhen',A('Kappendecke 25 dick, lichte Höhe 210, Kellerboden 246 unter Flurhöhe'))
++r('Wände',A('Innenwände wie darüber (12,1 / 12,4 / 13,6), Außenwände 30, Wand unter der Eingangswand 24'))
++r('Unter Haustür und Windfang',A('nicht unterkellert'))
++r('Treppen',A('Laufbreite 100, Auftritt 24,7, Podest 53,9 unter EG'))
++'<h2>Offen</h2>'
++r('Kellerhöhe','Kellerboden bis Kellerdecke: im Modell '+A('210 *'));
+})();
+</script>
+</main>
+</body>
+</html>

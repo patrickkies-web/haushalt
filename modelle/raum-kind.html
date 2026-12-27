@@ -20,16 +20,16 @@ input[type=range]{accent-color:#33574A}
 </head>
 <body>
 <main>
-<div class="top"><a href="./">← Alle Modelle</a></div>
+<div class="top"><a href="./" class="mnu" style="display:inline-block;padding:7px 16px;border:1px solid #33574A;border-radius:999px;background:#E6EBE6;color:#33574A;font-weight:600;text-decoration:none">☰ Alle 3D-Modelle</a></div>
 <h1>EG: Kinderzimmer</h1>
 <p class="sub">Einzelmodell zum Arbeiten. Dieselben Maße wie im Gesamtmodell: Änderungen hier stehen dort automatisch mit drin. Werte mit * sind Annahmen.</p>
 <div id="cv"></div>
-<div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name und Maß des Bauteils · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
+<div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name, Punkt und Ausdehnung in mm · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
 <div id="pl"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="haus-lib.js"></script>
 <script>
-(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['kind'],dims:true,rad:7,views:{'Übersicht':[-0.75,0.55,8,[4.95,1.1,2.0]],'Von oben':[-0.02,1.45,8,[4.95,0.4,2.0]],'Innen, Blick zum Fenster':[-1.5708,0.03,0.7,[6.1,1.5,2.0]],'Innen, Blick zum Büro':[1.5708,0.03,0.7,[3.9,1.5,2.0]]}});
+(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['kind','boden'],dims:true,rad:7,views:{'Übersicht':[-0.75,0.55,8,[4.95,1.1,2.0]],'Von oben':[-0.02,1.45,8,[4.95,0.4,2.0]],'Innen, Blick zum Fenster':[-1.5708,0.03,0.7,[6.1,1.5,2.0]],'Innen, Blick zum Büro':[1.5708,0.03,0.7,[3.9,1.5,2.0]]}});
 const $=id=>document.getElementById(id),cm=H.cm,r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>',A=t=>'<span class="an">'+t+'</span>';
 $('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></p>'
 +'<h2>Kinderzimmer (rechts vom Büro)</h2>'
@@ -42,8 +42,8 @@ $('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></
 +'<h2>Wandaufbau</h2>'
 +r('Außenwände (Fensterseite Bad, Küche, Büro, Kinderzimmer; Kinderzimmer seitlich)','zweischalig: Sandstein 12 · Luftschicht 7 · Klinker 12 = 31')+r('Außenwand Küche gegenüber der Bürotür','zweischalig: Sandstein 12 · Luftschicht 6 · Klinker 12 = 30')
 +r('Innenwände','Sandstein 12,1')
++r('Raumhöhe EG','275,0 (Bauherr 23.12.)')+r('Fußboden','früher Kriechkeller 58–60 bis zum Erdreich; neu (Bauherr 25.12.): Glapor 32 · Sauberkeitsschicht 7 · Leitungsebene 7,5 · Tackerplatte 3 '+A('*')+' · Estrich 8 · Belag 1,5 '+A('*')+' = Flurhöhe')
 +'<h2>Annahmen (*)</h2>'
-+r('Raumhöhe EG, alle Räume gleich',A(cm(H.HE)+' cm'))
 +r('Türhöhen',A('Raumhöhe minus Sturzmaß 66 bzw. 68'))
 +r('Breite Durchbruch',A('398,2 − 31,0 − 40,8 − 71,0'))
 +r('Fensterwände',A('Küche, Büro und Kinderzimmer innen auf einer Linie'))

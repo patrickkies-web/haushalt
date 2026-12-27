@@ -20,16 +20,16 @@ input[type=range]{accent-color:#33574A}
 </head>
 <body>
 <main>
-<div class="top"><a href="./">← Alle Modelle</a></div>
+<div class="top"><a href="./" class="mnu" style="display:inline-block;padding:7px 16px;border:1px solid #33574A;border-radius:999px;background:#E6EBE6;color:#33574A;font-weight:600;text-decoration:none">☰ Alle 3D-Modelle</a></div>
 <h1>EG: Küche</h1>
 <p class="sub">Einzelmodell zum Arbeiten. Dieselben Maße wie im Gesamtmodell: Änderungen hier stehen dort automatisch mit drin. Werte mit * sind Annahmen.</p>
 <div id="cv"></div>
-<div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name und Maß des Bauteils · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
+<div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name, Punkt und Ausdehnung in mm · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
 <div id="pl"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="haus-lib.js"></script>
 <script>
-(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['kueche'],dims:true,rad:7,views:{'Übersicht':[-0.75,0.55,8,[-1.93,1.1,2.2]],'Von oben':[-0.02,1.45,8,[-1.93,0.4,2.2]],'Innen, Blick zum Fenster':[0,0.03,0.7,[-1.93,1.5,1.4]],'Innen, Blick zur Bürotür':[1.5708,0.03,0.7,[-1.0,1.5,2.0]]}});
+(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['kueche','ess','boden','kuecheinsel'],dims:true,rad:8,views:{'Übersicht':[0.6,0.85,13,[-2.5,0.6,4.7]],'Von oben':[-0.02,1.45,11,[-2.6,0.4,4.2]],'Innen, Blick zum Fenster':[0,0.03,0.7,[-1.93,1.5,1.4]],'Innen, Blick zur Bürotür':[1.5708,0.03,0.7,[-1.0,1.5,2.0]],'Innen, Blick von der Bürotür zum Fenster':[1.5708,0.03,2.7,[-3.4,1.4,1.674]],'Außenwand mit Terrassentür':[1.5708,0.35,5.5,[-3.7,1.2,6.4]]}});
 const $=id=>document.getElementById(id),cm=H.cm,r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>',A=t=>'<span class="an">'+t+'</span>';
 $('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></p>'
 +'<h2>Küche (links vom Büro)</h2>'
@@ -37,16 +37,16 @@ $('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></
 +r('Fenster Küche','Brüstung 82,0 · Oberkante 23,0 unter der Decke · Höhe '+A(cm(H.HE-230-820)+' *'))
 +r('Wand zum Büro, ab Fensterwand','121,0 · Tür 92,8 · 223,4 = 437,2 · 12,1 · Türsturz 66 unter der Decke')
 +r('Wand gegenüber dem Fenster, ab Wand zum Büro','90,0 · Tür 93,0 · 179,0 = 362,0 (1 cm mehr als die Fensterwand) · Türsturz 68 unter der Decke')
-+r('Außenwand gegenüber der Bürotür','435,5, also 1,7 cm kürzer als die Wand zum Büro: Raum leicht schief, im Modell an der hinteren Ecke ausgeglichen · zweischalig: Sandstein 12 · Luft 6 · Klinker 12 = 30')
-+'<h2>Wandaufbau</h2>'
++r('Außenwand gegenüber der Bürotür, ab Fensterwand','87,4 · Fenster 160,0 · 188,1 = 435,5 '+A('(Fenster mittig gegenüber der Bürotür *)')+', also 1,7 cm kürzer als die Wand zum Büro: Raum leicht schief, im Modell an der hinteren Ecke ausgeglichen · zweischalig: Sandstein 12 · Luft 6 · Klinker 12 = 30')+r('Fenster gegenüber der Bürotür','160,0 breit · Brüstung 82,0 · Oberkante 23,0 unter der Decke, gleiche Maße wie das Fenster in der Fensterwand')+'<h2>Esszimmer hinter der Küche</h2>'+r('Nordwand in einer Flucht mit der Küche (Aufmaß 23.12.)','123,0 · Terrassentür 164,0 (doppelflügelig, bodentief) · 113,0 = 400,0')+r('Wand Küche / Esszimmer','12,1 (gemessen) · aus der Küche gesehen links 81,0 · Durchgang 210,0 · rechts 70,0 (Bauherr) = 361,0 · Höhe wie Türen '+A('*'))+r('Esszimmer, übrige Maße','aus deinem Grundriss vom 19.7. (Innenmaße): <a class="lk" href="raum-esszimmer.html">eigenes Modell</a>')+r('Terrassentür, Höhe',A('Oberkante wie die Fenster 23,0 unter der Decke *'))+'<h2>Wandaufbau</h2>'
 +r('Außenwände (Fensterseite Bad, Küche, Büro, Kinderzimmer; Kinderzimmer seitlich)','zweischalig: Sandstein 12 · Luftschicht 7 · Klinker 12 = 31')+r('Außenwand Küche gegenüber der Bürotür','zweischalig: Sandstein 12 · Luftschicht 6 · Klinker 12 = 30')
 +r('Innenwände','Sandstein 12,1')
++r('Raumhöhe EG','275,0 (Bauherr 23.12.)')+r('Fußboden','früher Kriechkeller 58–60 bis zum Erdreich; neu (Bauherr 25.12.): Glapor 32 · Sauberkeitsschicht 7 · Leitungsebene 7,5 · Tackerplatte 3 '+A('*')+' · Estrich 8 · Belag 1,5 '+A('*')+' = Flurhöhe')+r('Kochinsel','90 × 180 mittig '+A('*')+' mit Kochfeld, Geschirrspüler und Becken · kalt 20 und warm 16 kommen von unten aus der Leitungsebene, das Abwasser geht unter der Erde zum Fallrohr im Büro (im Modell „Alle 3D-Modelle“)')
 +'<h2>Annahmen (*)</h2>'
-+r('Raumhöhe EG, alle Räume gleich',A(cm(H.HE)+' cm'))
 +r('Türhöhen',A('Raumhöhe minus Sturzmaß 66 bzw. 68'))
 +r('Breite Durchbruch',A('398,2 − 31,0 − 40,8 − 71,0'))
 +r('Fensterwände',A('Küche, Büro und Kinderzimmer innen auf einer Linie'))
 +r('Lage übereinander',A('Fensterwand und Wand zur Küche in EG und Bad deckungsgleich'))
++r('Fenster gegenüber der Bürotür',A('mittig auf der Achse der Bürotür, Maß ab Ecke nicht gemessen'))
 +r('Alte Putzdecke',A('3,2 cm: Latten 1,7 gemessen + 1,5 Putz darunter angenommen'));
 })();
 </script>

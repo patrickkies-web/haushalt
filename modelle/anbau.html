@@ -19,7 +19,7 @@ input[type=range]{accent-color:#33574A}
 </head>
 <body>
 <main>
-<div class="top"><a href="./">← Alle Modelle</a></div>
+<div class="top"><a href="./" class="mnu" style="display:inline-block;padding:7px 16px;border:1px solid #33574A;border-radius:999px;background:#E6EBE6;color:#33574A;font-weight:600;text-decoration:none">☰ Alle 3D-Modelle</a></div>
 <h1>Anbau komplett</h1>
 <p class="sub">Mauern, Fußpfetten, 9 Holzbalken, 9 Dachschrägen bis zum First und die geplante Dämmung von Wand und Decke. Alle Maße in mm nach Aufmaß.</p>
 <h2 class="sr-only">Drehbares 3D-Modell des kompletten Anbaus mit Mauern, Fußpfetten, neun Holzbalken, neun Dachschrägen bis zum First und der geplanten Innendämmung von Wand und Decke, alle Maße in Millimetern nach Aufmaß</h2>
@@ -53,7 +53,10 @@ ren.setPixelRatio(DPR);ren.setClearColor(0,0);ren.outputEncoding=THREE.sRGBEncod
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.02,80);
 scene.add(new THREE.HemisphereLight(0xffffff,0xb9b0a3,0.75));const sun=new THREE.DirectionalLight(0xfff3e2,0.65);sun.position.set(-4,9,-3);scene.add(sun);const fill=new THREE.DirectionalLight(0xffffff,0.25);fill.position.set(5,3,8);scene.add(fill);
 const M=(c,o)=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:o!==undefined,opacity:o===undefined?1:o,depthWrite:o===undefined||o>0.6});
-const MT={stone:M(0xb9ae9d),stoneT:M(0xb9ae9d,0.35),mortar:M(0x9d978d),wood:M(0xc89b62),joist:M(0xbf8f57),raft:M(0xa9773f),floor:M(0xd9d3c9),house:M(0xcfc6b8,0.28),fib:M(0x9a7a4c,0.8),fibT:M(0xa98a5c,0.42),plaster:M(0xf3efe7,0.85),gk:M(0xf6f4ef,0.9),bahn:M(0x5b93c4,0.75)};
+const MT={stone:M(0xb9ae9d),stoneT:M(0xb9ae9d,0.35),mortar:M(0x9d978d),wood:M(0xc89b62),joist:M(0xbf8f57),raft:M(0xa9773f),floor:M(0xd9d3c9),house:M(0xcfc6b8,0.28),fib:M(0x9a7a4c,0.8),fibT:M(0xa98a5c,0.42),plaster:M(0xf3efe7,0.85),gk:M(0xf6f4ef,0.9),bahn:M(0x5b93c4,0.75),glas:M(0x9cc3da,0.4),rahmen:M(0xf2f2f2),nb:M(0xcbbfa8,0.55)};
+// Planung 23.12.: Dreifachfenster 3500 mittig in Wand A, Brüstung 900 *, Oberkante 2300 * über dem neuen Boden; Hebeschiebetür in Wand B 3000 breit *, mittig *, Höhe 2300 *
+// Boden wird 200 über Gelände angehoben (Bauherr 23.12.); z = 0 ist der heutige Boden (Gelände *), dort beginnen die Aufmaßhöhen
+const ZNB=200,FA=[-1750,1750],ZFB=ZNB+900,ZFO=ZNB+2300,HY=[(LB-3000)/2,(LB+3000)/2],ZHU=ZNB,ZHO=ZNB+2300;
 const V=(x,y,z)=>new THREE.Vector3(x*S,z*S,y*S);
 let grp=null,rf=null,ins=null,wl=null,dm=null,lb=null;
 function boxm(g,x0,x1,y0,y1,z0,z1,m){const o=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1-x0)*S,Math.abs(z1-z0)*S,Math.abs(y1-y0)*S),m);o.position.copy(V((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));g.add(o);return o}
@@ -69,11 +72,15 @@ function build(){if(grp){scene.remove(grp);grp.traverse(o=>{if(o.geometry)o.geom
 wl=new THREE.Group();g.add(wl);rf=new THREE.Group();g.add(rf);ins=new THREE.Group();g.add(ins);dm=new THREE.Group();g.add(dm);
 plan(g,[[XB,0],[XC,0],[XC,LC],[XB,LB]],-20,0,MT.floor);
 // Mauern
-boxm(wl,XB-TW,XC+TW,-TW,0,0,ZK,MT.stone);boxm(wl,XB-TW,XB,0,LB,0,ZK,MT.stone);boxm(wl,XC,XC+TW,0,LC,0,ZK,MT.stone);
+boxm(wl,XB-TW,FA[0],-TW,0,0,ZK,MT.stone);boxm(wl,FA[1],XC+TW,-TW,0,0,ZK,MT.stone);boxm(wl,FA[0],FA[1],-TW,0,0,ZFB,MT.stone);boxm(wl,FA[0],FA[1],-TW,0,ZFO,ZK,MT.stone);
+boxm(wl,FA[0],FA[1],-TW/2-10,-TW/2+10,ZFB,ZFO,MT.glas);[FA[0]+1167,FA[0]+2333].forEach(x=>boxm(wl,x-30,x+30,-TW/2-35,-TW/2+35,ZFB,ZFO,MT.rahmen));
+boxm(wl,XB-TW,XB,0,HY[0],0,ZK,MT.stone);boxm(wl,XB-TW,XB,HY[1],LB,0,ZK,MT.stone);boxm(wl,XB-TW,XB,HY[0],HY[1],ZHO,ZK,MT.stone);boxm(wl,XB-TW,XB,HY[0],HY[1],0,ZHU,MT.stone);
+boxm(wl,XB-TW/2-10,XB-TW/2+10,HY[0],HY[1],ZHU,ZHO,MT.glas);boxm(wl,XB-TW/2-35,XB-TW/2+35,(HY[0]+HY[1])/2-30,(HY[0]+HY[1])/2+30,ZHU,ZHO,MT.rahmen);
+plan(wl,[[XB,0],[XC,0],[XC,LC],[XB,LB]],0,ZNB,MT.nb);boxm(wl,XC,XC+TW,0,LC,0,ZK,MT.stone);
 const zt=x=>x<XR?ZP1+(x-PB[1])*t+v:ZP1+(PC[0]-x)*t+v;
 prism(wl,[[XB-TW,ZK],[XC+TW,ZK],[XC+TW,Math.max(ZK,zt(XC+TW))],[XR,zt(XR)],[XB-TW,Math.max(ZK,zt(XB-TW))]],-TW,TW,MT.stoneT);
 plan(wl,[[XC+TW,LC],[XB-TW,LB],[XB-TW,LB+300],[XC+TW,LC+300]],0,G.zr+400,MT.house);
-lab(wl,'Wand A (Giebel, Garten), innen 5260',0,-TW,ZK+250,0.85);lab(wl,'Wand B, innen 7050',XB-TW,3500,ZK+250,0.85);lab(wl,'Wand C, innen 6960',XC+TW,3500,ZK+250,0.85);lab(wl,'Wohnhaus',0,(LC+LB)/2+150,3600,0.85);lab(wl,'Giebeldreieck (Aufbau offen, Annahme)',XR,-TW,4300,0.7);
+lab(wl,'Wand A (Giebel, Garten), innen 5260',0,-TW,ZK+250,0.85);lab(wl,'Dreifachfenster 3500 mittig (geplant), Höhen *',0,-TW,ZFO+150,0.75);lab(wl,'Hebeschiebetür 3000 * (geplant)',XB-TW,LB/2,ZHO+150,0.75);lab(wl,'Wand B, innen 7050',XB-TW,3500,ZK+250,0.85);lab(wl,'Wand C, innen 6960',XC+TW,3500,ZK+250,0.85);lab(wl,'Wohnhaus',0,(LC+LB)/2+150,3600,0.85);lab(wl,'Giebeldreieck (Aufbau offen, Annahme)',XR,-TW,4300,0.7);
 // Mörtelbett, Mörtelstreifen, Fußpfetten
 boxm(g,PB[0],PB[1],0,LB,ZK,ZP0,MT.mortar);boxm(g,PC[0],PC[1],0,LC,ZK,ZP0,MT.mortar);boxm(g,XC,PC[0],0,LC,ZK,ZP1,MT.mortar);
 boxm(g,PB[0],PB[1],0,LB,ZP0,ZP1,MT.wood);boxm(g,PC[0],PC[1],0,LC,ZP0,ZP1,MT.wood);
@@ -82,10 +89,10 @@ lab(g,'Fußpfette B 140 × 65, bündig',PB[0],600,ZP1+120,0.7);lab(g,'Fußpfette
 J.forEach((j,i)=>{boxm(g,PB[0],PC[1],j[0],j[1],ZP1,ZJ1,MT.joist);lab(g,'Balken '+(i+1),0,(j[0]+j[1])/2,ZJ1+120,0.65)});
 // Dachschrägen 70 × 140, Unterkante durch innere Oberkante Fußpfette, waagerechter Sitz auf der Pfette
 R.forEach((r,i)=>{const xsB=PB[1]-v/t,xsC=PC[0]+v/t;prism(rf,[[xsB,ZP1],[PB[1],ZP1],[XR,G.zr],[XR,G.zr+v],[xsB,ZP1]],r[0],r[1]-r[0],MT.raft);prism(rf,[[xsC,ZP1],[PC[0],ZP1],[XR,G.zr],[XR,G.zr+v],[xsC,ZP1]],r[0],r[1]-r[0],MT.raft);if(i===4||i===8)lab(rf,'Schräge '+(i+1)+' 70 × 140',XB+700,(r[0]+r[1])/2,ZP1+700*t+300,0.65)});
-lab(rf,'First: UK '+mm(G.zr)+', Mitte '+mm(G.zr+v/2)+', OK '+mm(G.zr+v)+' über FFB',XR,3500,G.zr+v+250,0.8);
+lab(rf,'First: UK '+mm(G.zr)+', Mitte '+mm(G.zr+v/2)+', OK '+mm(G.zr+v)+' über heutigem Boden',XR,3500,G.zr+v+250,0.8);
 // geplante Innendämmung und Decke
 const fields=[[0,J[0][0]]];for(let i=0;i<J.length-1;i++)fields.push([J[i][1],J[i+1][0]]);fields.push([J[8][1],LC]);
-boxm(ins,XB,XB+160,0,LB,0,ZP1,MT.fibT);boxm(ins,XB+160,XB+FB,0,LB,0,ZP1,MT.plaster);boxm(ins,XC-140,XC,0,LC,0,ZP1,MT.fibT);boxm(ins,XC-FC,XC-140,0,LC,0,ZP1,MT.plaster);
+[[0,HY[0],0,ZP1],[HY[1],LB,0,ZP1],[HY[0],HY[1],ZHO,ZP1]].forEach(([y0,y1,z0,z1])=>{boxm(ins,XB,XB+160,y0,y1,z0,z1,MT.fibT);boxm(ins,XB+160,XB+FB,y0,y1,z0,z1,MT.plaster)});boxm(ins,XC-140,XC,0,LC,0,ZP1,MT.fibT);boxm(ins,XC-FC,XC-140,0,LC,0,ZP1,MT.plaster);
 const xw0=XB+FB,xw1=XC-FC;
 fields.forEach(([a,b])=>{boxm(ins,XB,XB+160,a,b,ZP1,ZJ1,MT.fibT);boxm(ins,XC-140,XC,a,Math.min(b,LC),ZP1,ZJ1,MT.fibT);
 boxm(ins,xw0,xw1,a,b,ZP1+120,ZP1+132.5,MT.gk);boxm(ins,xw0,xw1,a,b,ZP1+162.5,ZJ1,MT.fib);boxm(ins,xw0,xw1,a,b,ZP1+161.5,ZP1+162.5,MT.bahn)});
@@ -117,7 +124,7 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.a
 cv.addEventListener('wheel',e=>{e.preventDefault();rad=Math.max(0.6,Math.min(30,rad*(e.deltaY>0?1.1:0.9)));draw()},{passive:false});
 function ui(){['S','I','O','Q'].forEach(v=>$('v'+v).classList.toggle('sel',v===view));[['tM',wallOn],['tD',roofOn],['tI',insOn],['tL',dimOn],['tB',labOn]].forEach(([i,b])=>$(i).classList.toggle('sel',b));[0,1,2].forEach(i=>$('d'+i).classList.toggle('sel',i===DI));
 const G=geo(),r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>';let tb='';J.forEach((j,i)=>{tb+=r('Balken '+(i+1)+' / Schräge '+(i+1),mm(j[0])+'–'+mm(j[1])+' / '+mm(R[i][0])+'–'+mm(R[i][1])+(i===4||i===5?' (Feld unsicher)':''))});
-$('pl').innerHTML=r('<b>Anbau komplett</b>','Maße in mm nach Aufmaß; längs ab Innenfläche Wand A, gemessen an Wand C')+r('Grundriss','Wand A innen 5260, Wand B 7050, Wand C 6960, Mauer 250 Naturstein; Seite zum Wohnhaus dadurch schräg')+r('Höhen über FFB','Mauerkrone 2730, Mörtelbett 15 (Annahme), Fußpfette 140 × 65 bis 2810, Holzbalken 140 × 240 bis 3050')+r('Dachneigung '+String(G.deg).replace('.',',')+'°','gerechnet aus 4040 Schrägenlänge (Mittellinie Fußpfette–First); Bandbreite 46,0–48,7° je nach Ansatzpunkt, Kontrollmaß offen')+r('First','Unterkante '+mm(G.zr)+', Oberkante '+mm(G.zr+G.v)+'; 37 aus der Raummitte Richtung Wand C')+tb+r('Rest an Wand C','424 bis Wohnhaus-Innenwand nach Kette (6989); Wand C gemessen 6960: 29 mm ungeklärt')+r('Dämmung geplant (siehe Anschlussmodell)','Wand B Holzfaser 160 + 8, Wand C 140 + 8, Decke 120 Balken sichtbar, GK 12,5 auf Rahmen 30, Bahn in Schlaufen, 77,5 + 2 × 80 Dämmung, U ≈ 0,18')+r('Offen','Feld vor Balken 6; Kontrollmaß 29 mm; Balkenlage an Wand B (parallel zu Wand A angenommen); Breite am Wohnhaus-Ende und Diagonale; Wand A (Giebel) und Anschluss Wohnhaus noch nicht geplant')}
+$('pl').innerHTML=r('<b>Anbau komplett</b>','Maße in mm nach Aufmaß; längs ab Innenfläche Wand A, gemessen an Wand C')+r('Grundriss','Wand A innen 5260, Wand B 7050, Wand C 6960, Mauer 250 Naturstein; Seite zum Wohnhaus dadurch schräg')+r('Höhen über heutigem Boden','Mauerkrone 2730, Mörtelbett 15 (Annahme), Fußpfette 140 × 65 bis 2810, Holzbalken 140 × 240 bis 3050 · neuer Boden 200 über Gelände (Bauherr 23.12.): von dort bis Mauerkrone 2530')+r('Dachneigung '+String(G.deg).replace('.',',')+'°','gerechnet aus 4040 Schrägenlänge (Mittellinie Fußpfette–First); Bandbreite 46,0–48,7° je nach Ansatzpunkt, Kontrollmaß offen')+r('First','Unterkante '+mm(G.zr)+', Oberkante '+mm(G.zr+G.v)+'; 37 aus der Raummitte Richtung Wand C')+tb+r('Rest an Wand C','424 bis Wohnhaus-Innenwand nach Kette (6989); Wand C gemessen 6960: 29 mm ungeklärt')+r('Öffnungen geplant (23.12.)','Dreifachfenster 3500 mittig in Wand A, drei Elemente aneinander; Hebeschiebetür in Wand B (links beim Hineingehen), Breite 3000 und Lage mittig angenommen; Höhen angenommen: Fenster Brüstung 900, Oberkante 2300, Tür 2300; Zugang vom Esszimmer über geplanten Durchbruch 2049')+r('Dämmung geplant (siehe Anschlussmodell)','Wand B Holzfaser 160 + 8, Wand C 140 + 8, Decke 120 Balken sichtbar, GK 12,5 auf Rahmen 30, Bahn in Schlaufen, 77,5 + 2 × 80 Dämmung, U ≈ 0,18')+r('Offen','Feld vor Balken 6; Kontrollmaß 29 mm; Balkenlage an Wand B (parallel zu Wand A angenommen); Breite am Wohnhaus-Ende und Diagonale; Wand A (Giebel) und Anschluss Wohnhaus noch nicht geplant')}
 $('vS').onclick=()=>setView('S');$('vI').onclick=()=>setView('I');$('vO').onclick=()=>setView('O');$('vQ').onclick=()=>setView('Q');
 const tog=(id,f)=>$(id).onclick=()=>{f();ui();draw()};
 tog('tM',()=>{wallOn=!wallOn;wl.visible=wallOn});tog('tD',()=>{roofOn=!roofOn;rf.visible=roofOn});tog('tI',()=>{insOn=!insOn;ins.visible=insOn});tog('tL',()=>{dimOn=!dimOn;dm.visible=dimOn});tog('tB',()=>{labOn=!labOn;LBL.forEach(s=>s.visible=labOn)});

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EFE9">
+<title>OG – Flur und Treppenhaus</title>
+<style>
+:root{--bg-accent:#E6EBE6;--text-accent:#33574A;--border-accent:#33574A;--bg-neutral:#EAE6DE;--border:#E2DCD1;--text-secondary:#6E675C;--text-primary:#16130F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F2EFE9;color:#16130F;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 6px}.top a{color:#33574A;text-decoration:none;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:4px 0 2px}.sub{color:#6E675C;font-size:13px;margin:0 0 6px}
+button{font:inherit;font-size:13px;color:#16130F;background:#FBFAF7;border:1px solid #E2DCD1;border-radius:999px;padding:5px 12px;cursor:pointer}
+input[type=range]{accent-color:#33574A}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+<style>#cv{position:relative;height:min(80vh,900px);min-height:480px;border-radius:14px;overflow:hidden;background:#FBFAF7;border:1px solid #E2DCD1;touch-action:none}#cv:fullscreen{height:100vh;border-radius:0}#cv canvas{display:block}#mo{font-size:13px;color:#6E675C;margin:6px 0 10px}h2{font-size:16px;font-weight:600;margin:18px 0 6px}.ck{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #E2DCD1;font-size:14px}.ck span:last-child{text-align:right}.an{color:#8a5a00}.lk{color:#33574A}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./" class="mnu" style="display:inline-block;padding:7px 16px;border:1px solid #33574A;border-radius:999px;background:#E6EBE6;color:#33574A;font-weight:600;text-decoration:none">☰ Alle 3D-Modelle</a></div>
+<h1>OG: Flur und Treppenhaus</h1>
+<p class="sub">Einzelmodell zum Arbeiten, mit dem Bad als Bezug. Dieselben Maße wie im Gesamtmodell. Werte mit * sind Annahmen, rot = Messpunkt mit offener Frage.</p>
+<div id="cv"></div>
+<div id="mo">1 Finger: drehen · 2 Finger: zoomen und verschieben · Antippen: Name, Punkt und Ausdehnung in mm · Doppeltipp: Ansicht zurück · „☰ Räume“: Räume, Details und Maße ein- und ausschalten.</div>
+<div id="pl"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="haus-lib.js"></script>
+<script>
+(function(){const H=HausModell({el:document.getElementById('cv'),rooms:['bad','ogflur','egflur','treppe','dach'],off:['dach'],dims:true,rad:7,views:{'Übersicht':[-0.6,0.65,6.5,[1.57,3.7,6.6]],'Blick zur Badtür':[0,0.22,3.6,[1.57,4.0,4.9]],'Von oben':[-0.02,1.45,8.5,[1.57,3.0,6.6]],'Schnitt von der Schlafzimmerseite':[-1.5708,0.05,10,[1.57,4.1,6.95]]}});
+const $=id=>document.getElementById(id),cm=H.cm,r=(k,v)=>'<div class="ck"><span>'+k+'</span><span>'+v+'</span></div>',A=t=>'<span class="an">'+t+'</span>';
+$('pl').innerHTML='<p><a class="lk" href="haus.html">→ Gesamtmodell Haus</a></p>'
++'<h2>Aufmaß vom 21.12.2026 (Stand in der Badtür, Rücken zum Badfenster)</h2>'
++r('Badwand (Wand D)','12,1 · Badtür 91,6')
++r('Links (9 Uhr), Kinderzimmer','ab Badtür-Leibung 47,3 entlang der Badwand · Ecke 90° · 22,0 · Tür 92,0')
++r('Rechts (3 Uhr), Schlafzimmer','ab Badtür-Leibung 70,2 entlang der Badwand · Ecke 90° · 50,5 · Tür 91,0 · in einer Flucht bis 436,5 ab Badwand (141,5 = 50,5 + Tür 91,0, dann 114,0 + 181,0) zur Treppenhauswand')
++r('Flurbreite (gerechnet)','47,3 + 91,6 + 70,2 = 209,1')
++r('Deckenhöhe Flur','254,0')
++r('Türsturz unter der Decke','Schlafzimmer 41,5 → Tür 212,5 hoch · Kinderzimmer 42,7 → Tür 211,3 hoch')
++r('Beginn der Schräge an der Decke','rechts 87,5 hinter der Schlafzimmertür = 229,0 ab Badwand · links 100,0 hinter der Kinderzimmertür = 214,0 ab Badwand')
++r('Geländer','beginnt 163,0 ab Badwand (12 Uhr)')
++r('Treppe','Abgang auf etwa 1 Uhr, wendelt einmal links herum ins EG · im Modell '+A('halbgewendelt, 16 Steigungen à 18,9, Auftritt 24,7, Läufe 100 breit; Kopfhöhe mindestens 272,9 *'))
++'<h2>Gerechnet</h2>'
++r('Badwand bis Treppenhauswand','436,5 (OG, gemessen) · im EG laut Grundriss 435,9 → passt auf 6 mm')
++r('Ende der Schräge','auf der Fußpfette der Treppenhauswand, Höhe OG-Fußboden (Bauherr 23.12.), 207,5 hinter dem Beginn an der Decke → Neigung '+A('≈ 50,8° *'))
++r('Treppenloch','über dem EG-Flur zwischen Esszimmer und HWR: Schlafzimmerwand steht auf der Wand zum Esszimmer, Kinderzimmerwand auf der Wand zum HWR (je ≈ 1 cm)')
++'<h2>Annahmen (*)</h2>'
++r('Wände Kinderzimmer und Schlafzimmer',A('12,1 wie die anderen Innenwände'))
++r('Flurboden',A('3,0 über Balkenoberkante im Bad'))
++r('Schräge',A('Neigung ≈ 50,8° aus 254,0 Höhe auf 207,5, endet auf der Fußpfette in Fußbodenhöhe, läuft parallel zur Badwand; im Modell nach dem rechten Maß (229,0)'))
++r('Wand Kinderzimmer',A('läuft wie rechts bis zur Treppenhauswand'))
++r('Geländer',A('163,0 ab der Flurseite der Badwand; Höhe 90; nur über dem unteren Lauf, am Austritt (1 Uhr) offen; Treppenloch über die ganze Flurbreite bis zur Treppenhauswand'))
++r('Treppenhauswand',A('30 dick wie die Außenwand zum Anbau im EG darunter'));
+})();
+</script>
+</main>
+</body>
+</html>
