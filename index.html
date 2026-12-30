@@ -953,6 +953,20 @@
     }
     .plan-move { padding: 20px 16px 18px; }
     .plan-move ~ .plan-move { border-top: 1px solid var(--line); }
+    /* Mit Zusammenfassung sind die beiden Richtungen nur der Weg dorthin */
+    .plan-card.netted .plan-move:not(.plan-sum) { padding: 15px 16px 14px; }
+    .plan-card.netted .plan-move:not(.plan-sum) .plan-do { margin-bottom: 7px; }
+    .plan-card.netted .plan-move:not(.plan-sum) .plan-amt { font-size: 22px; letter-spacing: -.02em; }
+    .plan-card.netted .plan-move:not(.plan-sum) .plan-route { margin-top: 9px; font-size: 13.5px; color: var(--faint); }
+    .plan-card.netted .plan-move:not(.plan-sum) .plan-to { color: var(--muted); font-weight: 400; }
+    .plan-sum { background: var(--bg-2); }
+    .plan-sum .plan-do { color: var(--ink); }
+    .plan-sum .plan-amt.nil { font-size: 22px; letter-spacing: -.02em; line-height: 1.2; }
+    .plan-also {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px;
+    }
+    .plan-also b { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .plan-amt {
       font-size: 38px; font-weight: 500; letter-spacing: -.03em; line-height: 1;
       font-variant-numeric: tabular-nums; color: var(--ink);
@@ -1207,7 +1221,6 @@
     }
     .ps-box { flex: none; width: calc(4.2 * var(--mm)); height: calc(4.2 * var(--mm)); border: calc(.4 * var(--mm)) solid var(--p-dim); border-radius: calc(1.2 * var(--mm)); }
     .ps-tile-top { display: flex; align-items: center; justify-content: space-between; gap: calc(2 * var(--mm)); }
-    .ps-tile-top small { margin-right: auto; font-size: calc(8 * var(--pt)); color: var(--p-mut); white-space: nowrap; }
     .ps-tile-top b { font-size: calc(13 * var(--pt)); letter-spacing: -.025em; white-space: nowrap; }
     .ps-way {
       display: grid; grid-template-columns: calc(2.1 * var(--mm)) 1fr; column-gap: calc(2 * var(--mm)); align-items: center;
@@ -5307,11 +5320,13 @@ function depotRemove(i) {
 
 // Die Überweisungen eines Monats rund ums Rotierkonto. Startseite, Monatsplan
 // und Monatsblatt lesen alle von hier, damit überall dieselben Zahlen stehen.
-// Hin und zurück wird bewusst nicht verrechnet, es sind zwei Schritte:
+// Erst die beiden Richtungen einzeln, damit klar ist, woher die Zahlen kommen:
 // load:  am 1. vom Geld des Monats aufs Rotierkonto
 // backs: je Konto, von dem abgebucht wird, eine Überweisung zurück, spätestens
 //        am Tag vor der ersten Abbuchung (by), damit das Geld dann da ist
 // direct ist, was gleich vom Rotierkonto selbst abgebucht wird.
+// moves: was davon wirklich zu überweisen ist. Hin und zurück zwischen Gehalts-
+// und Rotierkonto ist dabei zu einer Überweisung am 1. verrechnet (netted).
 function rotMove(plan, P) {
   const { S, rate, cushion, soll } = plan;
   const sum    = list => list.reduce((a, c) => a + c.amount, 0);
@@ -5337,8 +5352,16 @@ function rotMove(plan, P) {
     b.sum += c.amount;
     b.items.push({ ...c, open: !known.has(c.payer) });
   });
-  return { before, balFor, pass, items, direct, backs, start, end, corr,
-    load: base + sum(pass) + corr,
+  const load   = base + sum(pass) + corr;
+  // Auf den Cent gerundet verrechnet, damit es zu den angezeigten Beträgen passt
+  const cent   = v => Number(v.toFixed(2));
+  const same   = backs.find(b => b.to === JOINT);
+  const net    = cent(cent(load) - (same ? cent(same.sum) : 0));
+  const netted = !!same && Math.abs(load) > 0.005;
+  const moves  = [
+    ...(net ? [{ from: net > 0 ? JOINT : ROT, to: net > 0 ? ROT : JOINT, amount: Math.abs(net), by: netted || !same ? 1 : same.by }] : []),
+    ...backs.filter(b => b !== same).map(b => ({ from: ROT, to: b.to, amount: b.sum, by: b.by, items: b.items }))];
+  return { before, balFor, pass, items, direct, backs, same, netted, moves, start, end, corr, load,
     need: start + base + sum(pass),   // liegt nach dem Aufladen drauf
     out:  sum(items) };
 }
@@ -5356,16 +5379,17 @@ function planCardHtml(plan) {
   const signed = v => `${v < 0 ? '−' : '+'}${eur.format(Math.abs(v))}`;
   const why = (label, val, cls, sub) => `<div class="plan-why${cls ? ' ' + cls : ''}">
       <span>${label}${sub ? `<small>${sub}</small>` : ''}</span>${val ? `<b>${val}</b>` : ''}</div>`;
-  const step = (head, v, from, to) => `<div class="plan-move">
-      <div class="plan-do">${head}</div>
-      <div class="plan-amt">${eur.format(Math.abs(v))}</div>
+  const way  = (v, from, to) => `<div class="plan-amt">${eur.format(Math.abs(v))}</div>
       <div class="plan-route" role="img" aria-label="Von: ${from}. An: ${to}">
         <span class="plan-from">${from}</span><i class="plan-arrow"></i><span class="plan-to">${to}</span>
-      </div>
+      </div>`;
+  const step = (head, v, from, to) => `<div class="plan-move">
+      <div class="plan-do">${head}</div>
+      ${way(v, from, to)}
     </div>`;
   // Lange Listen bleiben zugeklappt, damit die Überweisungen im Blick bleiben
   const list = (rows, label) => !rows.length ? ''
-    : rows.length > 5
+    : rows.length > (mv.netted ? 2 : 5)
     ? `<details class="plan-whys plan-parts"><summary>${rows.length} ${label}</summary>${rows.join('')}</details>`
     : `<div class="plan-whys">${rows.join('')}</div>`;
 
@@ -5393,16 +5417,33 @@ function planCardHtml(plan) {
   const on = c => c.day ? `Abbuchung am ${day(c.on)}` : `ohne Datum, gerechnet mit dem ${day(c.on)}`;
   const down = mv.backs.map(b =>
     step(`Für ${mon} ${b.by > 1 ? 'bis' : 'am'} ${day(b.by)} wieder zurück`, b.sum, 'Rotierkonto', esc(accLabel(b.to)))
-    + list(b.items.map(c => why(esc(c.name), eur.format(c.amount), '', on(c) + (c.open ? ', Konto noch offen' : ''))), 'Abbuchungen')).join('');
+    + list(b.items.map(c => why(esc(c.name), eur.format(c.amount), '', on(c) + (c.open ? ', Konto noch offen' : ''))),
+        `Abbuchungen${b.items.some(c => c.open) ? `, bei ${b.items.filter(c => c.open).length} fehlt das Konto` : ''}`)).join('');
   const direct = mv.direct.length
     ? `<div class="plan-whys">${why('Geht direkt vom Rotierkonto ab', '', 'cap')}${mv.direct.map(c => why(esc(c.name), eur.format(c.amount), '', on(c))).join('')}</div>` : '';
+
+  // 3. Zusammengefasst: das ist die Überweisung, die man wirklich macht
+  const accName = id => id === ROT ? 'Rotierkonto' : esc(accLabel(id));
+  const [one, more] = [mv.moves.filter(m => !m.items), mv.moves.filter(m => m.items)];
+  const calc = !mv.same ? '' : mv.load < 0
+    ? `${eur.format(-mv.load)} plus ${eur.format(mv.same.sum)} zurück`
+    : !one.length ? 'Aufladen und zurück heben sich genau auf.'
+    : one[0].to === JOINT
+    ? `${eur.format(mv.same.sum)} zurück minus ${eur.format(mv.load)} aufladen`
+    : `${eur.format(mv.load)} aufladen minus ${eur.format(mv.same.sum)} zurück`;
+  const total = !mv.netted ? '' : `<div class="plan-move plan-sum">
+      ${one.length ? `<div class="plan-do">Zusammengefasst am ${day(1)} ${more.length ? '' : 'nur'}</div>${way(one[0].amount, accName(one[0].from), accName(one[0].to))}`
+        : `<div class="plan-do">Zusammengefasst</div><div class="plan-amt nil">Nichts zu überweisen</div>`}
+      <div class="plan-when">${calc}</div>
+      ${more.map(m => `<div class="plan-also"><span>Dazu ${m.by > 1 ? 'bis' : 'am'} ${day(m.by)} vom Rotierkonto ${esc(accSay(m.to, 'auf', 'aufs'))}</span><b>${eur.format(m.amount)}</b></div>`).join('')}
+    </div>`;
 
   // Ohne eingetragenen Stand baut die Rechnung darauf, dass der Plan stimmt
   const trust = mv.balFor === null && !mv.before && mv.start > 0.005
     ? `<div class="plan-whys">${why(`Dafür müssen am ${day(1)} schon ${money(mv.start)} auf dem Rotierkonto liegen. Ist es anders, trag unten den Stand ein, dann rechnet sich der Betrag oben neu.`, '', 'quiet')}</div>` : '';
-  return `<div class="plan-card">
+  return `<div class="plan-card${mv.netted ? ' netted' : ''}">
       ${up}${list(loads, 'Posten, aus denen sich das ergibt')}
-      ${down}${direct}
+      ${down}${direct}${total}
       <div class="plan-foot"><span>${mv.before ? `Muss am ${first} drauf sein` : `Bleibt im ${mon} auf dem Rotierkonto`}</span><b>${money(mv.end)}</b></div>
       ${trust}
     </div>`;
@@ -5566,11 +5607,18 @@ function monthSheetHtml(P) {
         : inRhythm ? [[`Anteil für ${plan.parts.length === 1 ? plan.parts[0].name : plan.parts.length + ' Rechnungen'}`, plan.rate * sign]] : []),
       ...few([...mv.pass].sort((a, b) => b.amount - a.amount).map(c => [c.name, c.amount * sign]), 3, 'weitere'),
       ...(!zero(mv.corr) ? [[mv.before ? 'liegt schon drauf' : 'Ausgleich Soll-Stand', mv.corr * sign]] : [])];
-    if (zero(mv.load)) notes.push(`Vom Geld für ${mon(P)} ist nichts aufs Rotierkonto aufzuladen.`);
-    else moves.push({ from: mv.load > 0 ? JOINT : ROT, to: mv.load > 0 ? ROT : JOINT, amount: Math.abs(mv.load),
-      why: why.sort((a, b) => b[1] - a[1]), tag: mv.before && !mv.pass.length ? `bis ${first(plan.S)}` : `am ${dm(1)}` });
-    mv.backs.forEach(b => moves.push({ from: ROT, to: b.to, amount: b.sum, last: true,
-      why: few(b.items.map(c => [`${c.name} am ${dm(c.on)}`, c.amount]), 4, 'weitere'), tag: `${b.by > 1 ? 'bis' : 'am'} ${dm(b.by)}` }));
+    const detail = b => few(b.items.map(c => [`${c.name} am ${dm(c.on)}`, c.amount]), 4, 'weitere');
+    const when   = m => `${m.by > 1 ? 'bis' : 'am'} ${dm(m.by)}`;
+    if (!mv.moves.some(m => !m.items)) notes.push(mv.netted
+      ? `Rotierkonto: ${money(mv.load)} aufladen und zurück heben sich auf, dafür ist nichts zu überweisen.`
+      : `Vom Geld für ${mon(P)} ist nichts aufs Rotierkonto aufzuladen.`);
+    mv.moves.forEach(m => moves.push({ from: m.from, to: m.to, amount: m.amount, last: m.from === ROT,
+      why: m.items ? detail(m)
+        // Hin und zurück verrechnet: beide Beträge zeigen, dann geht die Rechnung auf
+        : mv.netted ? [['aufzuladen', mv.load * (m.to === ROT ? 1 : -1)], [`${mv.same.items.length === 1 ? 'eine Abbuchung' : mv.same.items.length + ' Abbuchungen'}`, mv.same.sum * (m.to === ROT ? -1 : 1)]].sort((a, b) => b[1] - a[1])
+        : mv.same ? detail(mv.same)
+        : why.sort((a, b) => b[1] - a[1]),
+      tag: mv.before && !mv.pass.length ? `bis ${first(plan.S)}` : when(m) }));
   }
   if (has && s.rest < -0.005)
     notes.push(`Der Monat geht nicht auf: es fehlen ${money(-s.rest)}.`);
@@ -5583,7 +5631,7 @@ function monthSheetHtml(P) {
 
   // Eine Kachel je Überweisung, bis zu vier nebeneinander
   const tile = v => { const f = acct(v.from), t = acct(v.to); return `<div class="ps-tile">
-      <div class="ps-tile-top"><i class="ps-box"></i>${v.tag ? `<small>${esc(v.tag)}</small>` : ''}<b>${money(v.amount)}</b></div>
+      <div class="ps-tile-top"><i class="ps-box"></i><b>${money(v.amount)}</b></div>
       <div class="ps-way">
         <i class="ps-dot t-${f.tone}"></i><span><small>von</small>${esc(f.name)}</span>
         <i class="ps-down"></i><span></span>
@@ -5591,7 +5639,7 @@ function monthSheetHtml(P) {
       </div>
       <div class="ps-why">${v.why.map(([l, x, cls], i) => x === null
         ? `<div class="txt"><span>${esc(l)}</span></div>`
-        : `<div${cls ? ` class="${cls}"` : ''}><span>${esc(l)}</span><em>${v.plain ? '' : x < 0 ? '−' : i ? '+' : ''}${money(Math.abs(x))}</em></div>`).join('')}</div>
+        : `<div${cls ? ` class="${cls}"` : ''}><span>${esc(l)}</span><em>${v.plain ? '' : x < 0 ? '−' : i ? '+' : ''}${money(Math.abs(x))}</em></div>`).join('')}${v.tag ? `<div class="strong"><span>${esc(v.tag)}</span></div>` : ''}</div>
     </div>`; };
   const secMoves = `<section class="ps-sec">
       <header><h2>Vom Geld für ${mon(P)}: Überweisungen</h2>${moves.length ? `<em class="ps-count">${moves.length}</em>` : ''}</header>
@@ -7750,11 +7798,11 @@ function renderHome() {
       const P = planMk();
       const m = new Date(Math.floor(P / 12), P % 12, 1).toLocaleDateString('de-DE', { month: 'long' });
       const line = (head, text) => `<span class="home-next"><small>${head}:</small> ${text}</span>`;
-      rot = line(`Vom Geld für ${m}`, Math.abs(mv.load) < 0.005 ? 'nichts aufzuladen'
-          : mv.load > 0 ? `${eur.format(mv.load)} aufs Rotierkonto`
-          : `${eur.format(-mv.load)} vom Rotierkonto aufs ${esc(hhJointName())}`)
-        + mv.backs.map(b => line(`${b.by > 1 ? 'Bis' : 'Am'} ${String(b.by).padStart(2, '0')}.${String(P % 12 + 1).padStart(2, '0')}.`,
-            `${eur.format(b.sum)} zurück ${esc(accSay(b.to, 'auf', 'aufs'))}`)).join('');
+      const dm = d => `${String(d).padStart(2, '0')}.${String(P % 12 + 1).padStart(2, '0')}.`;
+      rot = mv.moves.map(x => x.to === ROT
+          ? line(`Vom Geld für ${m}`, `${eur.format(x.amount)} aufs Rotierkonto`)
+          : line(`Für ${m} ${x.by > 1 ? 'bis' : 'am'} ${dm(x.by)}`, `${eur.format(x.amount)} vom Rotierkonto ${esc(accSay(x.to, 'auf', 'aufs'))}`)).join('')
+        || line(`Vom Geld für ${m}`, 'nichts zu überweisen');
     }
   } catch (e) {}
 
