@@ -1,7 +1,176 @@
 {
  "product": "line6-hx-stomp",
- "updatedAt": "2026-12-31T06:45:00+01:00",
+ "updatedAt": "2027-01-01T06:45:00+01:00",
  "ads": [
+  {
+   "kaCondition": "Sehr Gut",
+   "shipping": "versand",
+   "shippingNote": "Versand ab 1,99 €",
+   "securePay": "",
+   "sellerType": "privat",
+   "sellerSince": "2014-12-20",
+   "sellerBadges": [
+    "TOP Zufriedenheit",
+    "Freundlich",
+    "Besonders zuverlässig"
+   ],
+   "id": "3612374433",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp/3612374433-74-6893",
+   "title": "Line 6 HX Stomp",
+   "place": "96049 Bamberg",
+   "price": 420,
+   "priceType": "vb",
+   "postedAt": "2026-12-31",
+   "photos": 2,
+   "summary": "HX Stomp laut Text in Top-Zustand, wie neu, funktioniert einwandfrei; mit Thomann-Rechnung, Originalnetzteil und Zubehör, Versand möglich. Zahlung nur bar vor Ort oder per PayPal Freunde, Privatverkauf ohne Garantie und Rücknahme.",
+   "criteria": {
+    "variante": {
+     "v": "standard",
+     "src": "text"
+    },
+    "zustand": {
+     "v": "4",
+     "src": "text"
+    },
+    "netzteil": {
+     "v": "ja",
+     "src": "text"
+    },
+    "rechnung": {
+     "v": "ja",
+     "src": "text"
+    },
+    "funktion": {
+     "v": "ja",
+     "src": "text"
+    },
+    "garantie": {
+     "v": "nein",
+     "src": "text"
+    },
+    "vertrauen": {
+     "v": "1",
+     "src": "text"
+    }
+   },
+   "productId": "line6-hx-stomp",
+   "capturedAt": "2027-01-01T06:45:00+01:00",
+   "checks": [
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 420
+    }
+   ],
+   "rev": 2
+  },
+  {
+   "kaCondition": "Gut",
+   "shipping": "versand",
+   "shippingNote": "Versand ab 1,99 €, Abholung möglich",
+   "securePay": "",
+   "sellerType": "privat",
+   "sellerSince": "2016-02-06",
+   "sellerBadges": [
+    "TOP Zufriedenheit",
+    "Sehr freundlich",
+    "Sehr zuverlässig"
+   ],
+   "id": "3612326398",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-helix/3612326398-74-9234",
+   "title": "Line 6 HX Stomp / Helix",
+   "place": "74248 Ellhofen",
+   "price": 390,
+   "priceType": "fest",
+   "postedAt": "2026-12-31",
+   "photos": 3,
+   "summary": "HX Stomp, wegen Systemwechsel abgegeben; live genutzt, funktioniert technisch einwandfrei, kleinere optische Gebrauchsspuren. Originalnetzteil dabei, aber am Kabelübergang leicht beschädigt und laut Text besser zu ersetzen; keine Herstellergarantie mehr, zu OVP und Rechnung sagt der Text nichts.",
+   "criteria": {
+    "variante": {
+     "v": "standard",
+     "src": "text"
+    },
+    "zustand": {
+     "v": "3",
+     "src": "text"
+    },
+    "netzteil": {
+     "v": "ja",
+     "src": "text"
+    },
+    "funktion": {
+     "v": "ja",
+     "src": "text"
+    },
+    "garantie": {
+     "v": "nein",
+     "src": "text"
+    }
+   },
+   "productId": "line6-hx-stomp",
+   "capturedAt": "2027-01-01T06:45:00+01:00",
+   "checks": [
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 390
+    }
+   ],
+   "rev": 2
+  },
+  {
+   "kaCondition": "Sehr Gut",
+   "shipping": "versand",
+   "shippingNote": "Versand ab 1,99 €",
+   "securePay": "",
+   "sellerType": "privat",
+   "sellerSince": "2024-05-29",
+   "sellerBadges": [
+    "TOP Zufriedenheit",
+    "Freundlich",
+    "Zuverlässig"
+   ],
+   "id": "3612017904",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-xl-limited-edition/3612017904-74-1520",
+   "title": "Line 6 HX stomp XL limited edition",
+   "place": "51789 Lindlar",
+   "price": 550,
+   "priceType": "vb",
+   "postedAt": "2026-12-31",
+   "photos": 4,
+   "summary": "HX Stomp XL als Limited Edition laut Titel, Farbe nicht genannt; abgegeben wegen Umstieg auf ein anderes Gerät. Funktioniert laut Text einwandfrei, OVP vorhanden, dazu ein Harley-Benton-Board mit Tasche; zu Spuren, Netzteil und Rechnung sagt der Text nichts.",
+   "criteria": {
+    "variante": {
+     "v": "xl",
+     "src": "text"
+    },
+    "ovp": {
+     "v": "ja",
+     "src": "text"
+    },
+    "funktion": {
+     "v": "ja",
+     "src": "text"
+    },
+    "zubehoer": {
+     "v": [
+      "tasche",
+      "sonstiges"
+     ],
+     "src": "text"
+    }
+   },
+   "productId": "line6-hx-stomp",
+   "capturedAt": "2027-01-01T06:45:00+01:00",
+   "checks": [
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 550
+    }
+   ],
+   "rev": 2
+  },
   {
    "kaCondition": "Sehr Gut",
    "shipping": "versand",
@@ -105,6 +274,11 @@
      "at": "2026-12-31T06:45:00+01:00",
      "online": true,
      "price": 520
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 520
     }
    ],
    "rev": 2
@@ -175,6 +349,11 @@
      "at": "2026-12-31T06:45:00+01:00",
      "online": true,
      "price": 444
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 444
     }
    ],
    "rev": 2,
@@ -189,6 +368,64 @@
      "note": "gesehen, geändert seit dem letzten Abruf"
     }
    ]
+  },
+  {
+   "kaCondition": "Sehr Gut",
+   "shipping": "abholung",
+   "shippingNote": "Laut Text vorerst nur Abholung ab der ersten Januarwoche, Test vor Ort möglich",
+   "securePay": "",
+   "sellerType": "privat",
+   "sellerSince": "2015-08-23",
+   "sellerBadges": [
+    "TOP Zufriedenheit",
+    "Sehr freundlich",
+    "Sehr zuverlässig"
+   ],
+   "id": "3610031426",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/hx-stomp-xl-gebraucht/3610031426-74-9485",
+   "title": "HX STOMP XL - gebraucht",
+   "place": "22083 Hamburg Barmbek-Süd",
+   "price": 550,
+   "priceType": "fest",
+   "postedAt": "2026-12-28",
+   "photos": 1,
+   "summary": "HX Stomp XL, abgegeben wegen Umstieg auf Quad Cortex; im August 2024 in Großbritannien gekauft, Rechnung kann beigelegt werden, OVP vorhanden. Technisch einwandfrei, optisch bis auf einen Aufkleber keine nennenswerten Mängel; zu Netzteil und Zahlung sagt der Text nichts.",
+   "criteria": {
+    "variante": {
+     "v": "xl",
+     "src": "text"
+    },
+    "zustand": {
+     "v": "3",
+     "src": "text"
+    },
+    "ovp": {
+     "v": "ja",
+     "src": "text"
+    },
+    "rechnung": {
+     "v": "ja",
+     "src": "text"
+    },
+    "funktion": {
+     "v": "ja",
+     "src": "text"
+    },
+    "kaufjahr": {
+     "v": "2024",
+     "src": "text"
+    }
+   },
+   "productId": "line6-hx-stomp",
+   "capturedAt": "2027-01-01T06:45:00+01:00",
+   "checks": [
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 550
+    }
+   ],
+   "rev": 2
   },
   {
    "kaCondition": "",
@@ -245,6 +482,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 450
     }
@@ -318,6 +560,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 450
     }
@@ -398,6 +645,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 550
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 550
     }
@@ -488,6 +740,11 @@
      "at": "2026-12-31T06:45:00+01:00",
      "online": true,
      "price": 420
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 420
     }
    ],
    "rev": 2
@@ -564,9 +821,18 @@
      "at": "2026-12-27T06:45:00+01:00",
      "online": true,
      "price": 460
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": false
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "status": "archiv",
+   "lastSeenAt": "2026-12-27T06:45:00+01:00",
+   "removedAt": "2027-01-01T06:45:00+01:00",
+   "removedApprox": true,
+   "removedReason": "weg"
   },
   {
    "kaCondition": "Neu",
@@ -615,9 +881,18 @@
      "at": "2026-12-23T06:45:00+01:00",
      "online": true,
      "price": 275
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": false
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "status": "archiv",
+   "lastSeenAt": "2026-12-23T06:45:00+01:00",
+   "removedAt": "2027-01-01T06:45:00+01:00",
+   "removedApprox": true,
+   "removedReason": "weg"
   },
   {
    "kaCondition": "Sehr Gut",
@@ -635,7 +910,7 @@
    "url": "https://www.kleinanzeigen.de/s-anzeige/helix-stomp-line6-hx-multi-effektpedal/3605708505-74-3158",
    "title": "Helix Stomp Line6 HX Multi-Effektpedal",
    "place": "30659 Hannover Bothfeld-Vahrenheide",
-   "price": 450,
+   "price": 410,
    "priceType": "fest",
    "postedAt": "2026-12-22",
    "sellerAds": 3,
@@ -692,10 +967,26 @@
      "at": "2026-12-31T06:45:00+01:00",
      "online": true,
      "price": 450
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 410
     }
    ],
    "rev": 2,
-   "relistOf": "3587413836"
+   "relistOf": "3587413836",
+   "prices": [
+    {
+     "price": 450,
+     "at": "2026-12-22T12:00:00+01:00"
+    },
+    {
+     "price": 410,
+     "at": "2027-01-01T06:45:00+01:00",
+     "note": "gesehen, geändert seit dem letzten Abruf"
+    }
+   ]
   },
   {
    "kaCondition": "Gut",
@@ -784,6 +1075,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 420
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 420
     }
@@ -915,9 +1211,18 @@
      "at": "2026-12-23T06:45:00+01:00",
      "online": true,
      "price": 440
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": false
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "status": "archiv",
+   "lastSeenAt": "2026-12-23T06:45:00+01:00",
+   "removedAt": "2027-01-01T06:45:00+01:00",
+   "removedApprox": true,
+   "removedReason": "weg"
   },
   {
    "kaCondition": "Sehr Gut",
@@ -1077,6 +1382,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 425
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 425
     }
@@ -1644,6 +1954,11 @@
      "at": "2026-12-31T06:45:00+01:00",
      "online": true,
      "price": 455
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 455
     }
    ],
    "rev": 2,
@@ -1912,6 +2227,11 @@
      "at": "2026-12-31T06:45:00+01:00",
      "online": true,
      "price": 448
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 448
     }
    ],
    "rev": 2,
@@ -2042,6 +2362,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 420
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 420
     }
@@ -2184,9 +2509,18 @@
      "at": "2026-12-30T06:45:00+01:00",
      "online": true,
      "price": 469
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": false
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "status": "archiv",
+   "lastSeenAt": "2026-12-30T06:45:00+01:00",
+   "removedAt": "2027-01-01T06:45:00+01:00",
+   "removedApprox": true,
+   "removedReason": "weg"
   },
   {
    "kaCondition": "Sehr Gut",
@@ -2394,6 +2728,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 395
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 395
     }
@@ -2701,6 +3040,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 450
     }
@@ -3180,6 +3524,11 @@
      "at": "2026-12-31T06:45:00+01:00",
      "online": true,
      "price": 420
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 420
     }
    ],
    "rev": 2,
@@ -3383,6 +3732,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 409
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 409
     }
@@ -3750,6 +4104,11 @@
      "at": "2026-12-29T06:50:00+01:00",
      "online": true,
      "price": 650
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 650
     }
    ],
    "rev": 2
@@ -4085,6 +4444,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 470
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 470
     }
@@ -4741,6 +5105,11 @@
      "at": "2026-12-31T06:45:00+01:00",
      "online": true,
      "price": 479
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 479
     }
    ],
    "rev": 2
@@ -5132,6 +5501,11 @@
      "at": "2026-12-31T06:45:00+01:00",
      "online": true,
      "price": 500
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 500
     }
    ],
    "rev": 2
@@ -5299,6 +5673,11 @@
      "at": "2026-12-31T06:45:00+01:00",
      "online": true,
      "price": 580
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 580
     }
    ],
    "rev": 2
@@ -5440,6 +5819,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 525
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 525
     }
@@ -7006,9 +7390,18 @@
      "at": "2026-12-21T06:50:00+01:00",
      "online": true,
      "price": 429
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
+     "online": false
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "status": "archiv",
+   "lastSeenAt": "2026-12-21T06:50:00+01:00",
+   "removedAt": "2027-01-01T06:45:00+01:00",
+   "removedApprox": true,
+   "removedReason": "weg"
   },
   {
    "id": "3442249394",
@@ -7191,6 +7584,11 @@
     },
     {
      "at": "2026-12-31T06:45:00+01:00",
+     "online": true,
+     "price": 480
+    },
+    {
+     "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 480
     }
