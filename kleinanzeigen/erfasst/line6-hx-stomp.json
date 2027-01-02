@@ -1,7 +1,62 @@
 {
  "product": "line6-hx-stomp",
- "updatedAt": "2027-01-01T06:45:00+01:00",
+ "updatedAt": "2027-01-02T06:45:00+01:00",
  "ads": [
+  {
+   "kaCondition": "Sehr Gut",
+   "shipping": "abholung",
+   "shippingNote": "Nur Abholung (Hürth oder Pulheim); laut Text Versand gegen Vorkasse möglich, Versandkosten trägt der Käufer",
+   "securePay": "",
+   "sellerType": "privat",
+   "sellerSince": "2018-12-17",
+   "sellerBadges": [
+    "TOP Zufriedenheit",
+    "Freundlich",
+    "Zuverlässig"
+   ],
+   "id": "3613083351",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-xl-multieffekt-amp-modeler/3613083351-74-1891",
+   "title": "Line 6 HX Stomp XL, Multieffekt & Amp-Modeler",
+   "place": "50354 Hürth",
+   "price": 575,
+   "priceType": "vb",
+   "postedAt": "2027-01-01",
+   "sellerAds": 4,
+   "photos": 1,
+   "summary": "Gebrauchter HX Stomp XL, laut Text voll funktionsfähig mit normalen Gebrauchsspuren, Display von Anfang an geschützt; mit Original-Netzteil. Abholung bei Köln, Versand nur gegen Vorkasse; Privatverkauf ohne Garantie und Rücknahme.",
+   "criteria": {
+    "variante": {
+     "v": "xl",
+     "src": "text"
+    },
+    "zustand": {
+     "v": "3",
+     "src": "text"
+    },
+    "netzteil": {
+     "v": "ja",
+     "src": "text"
+    },
+    "funktion": {
+     "v": "ja",
+     "src": "text"
+    },
+    "garantie": {
+     "v": "nein",
+     "src": "text"
+    }
+   },
+   "productId": "line6-hx-stomp",
+   "capturedAt": "2027-01-02T06:45:00+01:00",
+   "checks": [
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 575
+    }
+   ],
+   "rev": 2
+  },
   {
    "kaCondition": "Sehr Gut",
    "shipping": "versand",
@@ -60,6 +115,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 420
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 420
     }
    ],
    "rev": 2
@@ -114,6 +174,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 390
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 390
     }
    ],
    "rev": 2
@@ -165,6 +230,11 @@
    "checks": [
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 550
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 550
     }
@@ -279,6 +349,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 520
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 520
     }
    ],
    "rev": 2
@@ -354,6 +429,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 444
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 444
     }
    ],
    "rev": 2,
@@ -423,6 +503,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 550
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 550
     }
    ],
    "rev": 2
@@ -487,6 +572,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 450
     }
@@ -565,6 +655,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 450
     }
@@ -650,6 +745,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 550
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 550
     }
@@ -743,6 +843,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 420
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 420
     }
@@ -972,6 +1077,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 410
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 410
     }
    ],
    "rev": 2,
@@ -1080,6 +1190,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 420
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 420
     }
@@ -1959,6 +2074,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 455
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 455
     }
    ],
    "rev": 2,
@@ -2232,6 +2352,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 448
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 448
     }
    ],
    "rev": 2,
@@ -2367,6 +2492,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 420
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 420
     }
@@ -2735,6 +2865,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 395
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 395
     }
    ],
    "rev": 2,
@@ -3045,6 +3180,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 450
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 450
     }
@@ -3529,6 +3669,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 420
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 420
     }
    ],
    "rev": 2,
@@ -3737,6 +3882,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 409
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 409
     }
@@ -4109,6 +4259,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 650
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 650
     }
    ],
    "rev": 2
@@ -4449,6 +4604,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 470
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 470
     }
@@ -4937,7 +5097,7 @@
    "productId": "line6-hx-stomp",
    "url": "https://www.kleinanzeigen.de/s-anzeige/line-6-hx-stomp-xl-amp-effektprozessor-netzteil-usb-kabel/3584343557-74-798",
    "title": "Line 6 HX Stomp XL Amp & Effektprozessor + Netzteil + USB-Kabel",
-   "price": 479,
+   "price": 469,
    "priceType": "vb",
    "place": "22846 Norderstedt",
    "postedAt": "2026-11-28",
@@ -5110,9 +5270,25 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 479
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 469
     }
    ],
-   "rev": 2
+   "rev": 2,
+   "prices": [
+    {
+     "price": 479,
+     "at": "2026-11-28T12:00:00+01:00"
+    },
+    {
+     "price": 469,
+     "at": "2027-01-02T06:45:00+01:00",
+     "note": "gesehen, geändert seit dem letzten Abruf"
+    }
+   ]
   },
   {
    "id": "3582874229",
@@ -5506,6 +5682,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 500
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 500
     }
    ],
    "rev": 2
@@ -5678,6 +5859,11 @@
      "at": "2027-01-01T06:45:00+01:00",
      "online": true,
      "price": 580
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
+     "online": true,
+     "price": 580
     }
    ],
    "rev": 2
@@ -5824,6 +6010,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 525
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 525
     }
@@ -7589,6 +7780,11 @@
     },
     {
      "at": "2027-01-01T06:45:00+01:00",
+     "online": true,
+     "price": 480
+    },
+    {
+     "at": "2027-01-02T06:45:00+01:00",
      "online": true,
      "price": 480
     }
